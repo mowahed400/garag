@@ -24,9 +24,9 @@ class AdminSeederTest extends TestCase
         $this->get('/forgot-password')->assertNotFound();
     }
 
-    public function test_splash_screen_is_the_home_page()
+    public function test_splash_screen_is_the_admin_entry_page()
     {
-        $this->get(route('home'))
+        $this->get(route('admin.splash'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page->component('auth/Splash'));
     }

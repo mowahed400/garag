@@ -1,8 +1,14 @@
 import { router, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import { update as updateLocale } from '@/routes/locale';
-import ar from './ar';
-import en from './en';
+import adminAr from './ar';
+import adminEn from './en';
+import siteAr from './site/ar';
+import siteEn from './site/en';
+
+// Admin dashboard copy + public website (مَوقِف) copy, one key space.
+const ar = { ...adminAr, ...siteAr };
+const en = { ...adminEn, ...siteEn };
 
 export type Locale = 'ar' | 'en';
 export type TranslationKey = keyof typeof ar;

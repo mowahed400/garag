@@ -204,6 +204,22 @@
     --radius-site-tile: 13px;
 }
 
+/* Website content column: 1280px inside the 1440 frame (80px gutters). */
+@utility site-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: calc(1280px + 2 * 80px);
+    padding-inline: 20px;
+
+    @media (width >= 48rem) {
+        padding-inline: 40px;
+    }
+
+    @media (width >= 80rem) {
+        padding-inline: 80px;
+    }
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;
