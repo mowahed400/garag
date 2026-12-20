@@ -23,12 +23,12 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 | Frame                                              | Node    | URL                                  | Route name                 | Status |
 | -------------------------------------------------- | ------- | ------------------------------------ | -------------------------- | ------ |
 | المستخدمون                                         | 23:982  | `/users`                             | `users.index`              | todo   |
-| ملف المستخدم (tab النشاط)                          | 23:1090 | `/users/{user}`                      | `users.show`               | todo   |
-| ملف المستخدم · السيارات                            | 23:5700 | `/users/{user}/vehicles`             | `users.vehicles`           | todo   |
-| ملف المستخدم · الحجوزات                            | 23:5888 | `/users/{user}/bookings`             | `users.bookings`           | todo   |
-| ملف المستخدم · الغرامات                            | 23:6083 | `/users/{user}/fines`                | `users.fines`              | todo   |
-| ملف المستخدم · الاشتراكات                           | 23:6305 | `/users/{user}/subscriptions`        | `users.subscriptions`      | todo   |
-| ملف المستخدم · المدفوعات                           | 23:6494 | `/users/{user}/payments`             | `users.payments`           | todo   |
+| ملف المستخدم (tab النشاط)                          | 23:1090 | `/users/{user}`                      | `users.show`               | done   |
+| ملف المستخدم · السيارات                            | 23:5700 | `/users/{user}/vehicles`             | `users.vehicles`           | done   |
+| ملف المستخدم · الحجوزات                            | 23:5888 | `/users/{user}/bookings`             | `users.bookings`           | done   |
+| ملف المستخدم · الغرامات                            | 23:6083 | `/users/{user}/fines`                | `users.fines`              | done   |
+| ملف المستخدم · الاشتراكات                           | 23:6305 | `/users/{user}/subscriptions`        | `users.subscriptions`      | done   |
+| ملف المستخدم · المدفوعات                           | 23:6494 | `/users/{user}/payments`             | `users.payments`           | done   |
 | الشركات والبلديات                                  | 23:1198 | `/companies`                         | `companies.index`          | todo   |
 | الكراجات                                           | 23:1306 | `/garages`                           | `garages.index`            | todo   |
 | تفاصيل الكراج (tab نظرة عامة)                      | 23:1414 | `/garages/{garage}`                  | `garages.show`             | todo   |

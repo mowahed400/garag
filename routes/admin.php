@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,7 +23,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('analytics', 'admin/Analytics')->name('analytics');
 
     // 02 · الحسابات والتشغيل
-    Route::inertia('users', 'admin/Placeholder', $placeholder('nav.users'))->name('users.index');
+    Route::inertia('users', 'admin/users/Index')->name('users.index');
+
+    // ملف المستخدم: one page, one route per tab (النشاط is the default).
+    $userTabs = [
+        'show' => '',
+        'vehicles' => '/vehicles',
+        'bookings' => '/bookings',
+        'fines' => '/fines',
+        'subscriptions' => '/subscriptions',
+        'payments' => '/payments',
+    ];
+    foreach ($userTabs as $tab => $suffix) {
+        Route::get("users/{user}{$suffix}", fn (string $user) => Inertia::render('admin/users/Show', [
+            'userId' => $user,
+            'tab' => $tab === 'show' ? 'activity' : $tab,
+        ]))->where('user', 'U-[0-9]+')->name("users.{$tab}");
+    }
     Route::inertia('companies', 'admin/Placeholder', $placeholder('nav.companies'))->name('companies.index');
     Route::inertia('garages', 'admin/Placeholder', $placeholder('nav.garages'))->name('garages.index');
     Route::inertia('fuel-stations', 'admin/Placeholder', $placeholder('nav.fuelStations'))->name('fuel-stations.index');

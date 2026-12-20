@@ -34,16 +34,18 @@ export function useI18n() {
         key: TranslationKey,
         params: Record<string, string | number> = {},
     ): string {
-        let text = dictionaries[locale.value][key] ?? ar[key] ?? key;
+        const text = dictionaries[locale.value][key] ?? ar[key] ?? key;
 
-        for (const [name, value] of Object.entries(params)) {
-            text = text.replaceAll(
-                `:${name}`,
-                typeof value === 'number' ? n(value) : value,
-            );
-        }
+        // One pass over whole placeholder names, so :to never eats :total.
+        return text.replace(/:([A-Za-z]+)/g, (match, name: string) => {
+            const value = params[name];
 
-        return text;
+            if (value === undefined) {
+                return match;
+            }
+
+            return typeof value === 'number' ? n(value) : value;
+        });
     }
 
     /** Format a number with the locale's digits and grouping. */

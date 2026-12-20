@@ -36,4 +36,15 @@ class AdminNavigationTest extends TestCase
             $this->get(route($route))->assertOk();
         }
     }
+
+    public function test_user_profile_tabs_render()
+    {
+        $this->actingAs(User::factory()->create());
+
+        foreach (['show', 'vehicles', 'bookings', 'fines', 'subscriptions', 'payments'] as $tab) {
+            $this->get(route("users.{$tab}", 'U-10428'))->assertOk();
+        }
+
+        $this->get('/users/not-an-id')->assertNotFound();
+    }
 }

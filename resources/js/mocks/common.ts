@@ -22,3 +22,11 @@ export const sources = {
     companiesPortal: { ar: 'لوحة الشركات', en: 'Companies portal' },
     garajy: { ar: 'كراجي', en: 'Garajy' },
 } satisfies Record<string, Localized>;
+
+export const garageNames = {
+    mansour: { ar: 'كراج المنصور', en: 'Al-Mansour Garage' },
+    jadriya: { ar: 'كراج الجادرية', en: 'Al-Jadriya Garage' },
+    karrada: { ar: 'كراج الكرادة', en: 'Al-Karrada Garage' },
+    shatt: { ar: 'كراج الشط', en: 'Al-Shatt Garage' },
+    nahr: { ar: 'كراج النهر', en: 'Al-Nahr Garage' },
+} satisfies Record<string, Localized>;

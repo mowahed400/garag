@@ -13,14 +13,14 @@ Static pages (no backend) under `resources/js/pages/site/`, wrapped automaticall
 | الموقع العام (home)              | 12:42  | `/`                 | `home`                 | done   |
 | استكشف المواقع · بغداد           | 13:2   | `/explore/baghdad`  | `site.explore`         | done   |
 | استكشف المواقع · البصرة          | 13:86  | `/explore/basra`    | `site.explore`         | done   |
-| المحافظات                         | 13:44  | `/governorates`     | `site.governorates`    | done   |
-| الخدمات                           | 13:128 | `/services`         | `site.services`        | done   |
-| ليش كراجي؟                        | 13:170 | `/why-garajy`       | `site.why`             | done   |
-| تحميل التطبيقات                   | 14:304 | `/apps`             | `site.apps`            | done   |
-| سياسة الخصوصية                    | 12:57  | `/privacy`          | `site.privacy`         | done   |
+| المحافظات                        | 13:44  | `/governorates`     | `site.governorates`    | done   |
+| الخدمات                          | 13:128 | `/services`         | `site.services`        | done   |
+| ليش كراجي؟                       | 13:170 | `/why-garajy`       | `site.why`             | done   |
+| تحميل التطبيقات                  | 14:304 | `/apps`             | `site.apps`            | done   |
+| سياسة الخصوصية                   | 12:57  | `/privacy`          | `site.privacy`         | done   |
 | شروط الاستخدام                    | 12:60  | `/terms`            | `site.terms`           | done   |
-| التسجيل (garage sign-up)          | 12:51  | `/garage/register`  | `site.garage.register` | done   |
-| دخول الكراج                       | 12:54  | `/garage/login`     | `site.garage.login`    | done   |
+| التسجيل (garage sign-up)         | 12:51  | `/garage/register`  | `site.garage.register` | done   |
+| دخول الكراج                      | 12:54  | `/garage/login`     | `site.garage.login`    | done   |
 | مساعد المحادثة (assistant panel) | 13:443 | every page (widget) | n/a                    | done   |
 
 `/explore` redirects to `/explore/baghdad`; other governorates are 404. The admin splash (شاشة البداية) moved from `/`

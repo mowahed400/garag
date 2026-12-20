@@ -59,6 +59,16 @@ Figma account the MCP uses). Page node 16:665.
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## L. Users (prompt 03)
+
+- Figma calls: the Starter plan limit was reached; screens are built from `docs/figma/masteradmin-page-16-665.xml`
+  (full layer tree of the page: texts, sizes, node ids) plus the confirmed component patterns. Read that file first.
+- `users.show|vehicles|bookings|fines|subscriptions|payments` → `admin/users/Show` with a `tab` prop. Only U-10428 has
+  a detailed profile (the design); other users show the header from list data and a "limited demo data" box.
+- إرسال إشعار / إرسال رسالة are inactive until messaging (prompt 10). Which one is primary is inferred (both 38px, no
+  border): رسالة = primary, إشعار = soft.
+- `t()` replaces whole placeholder names (`:total` is no longer eaten by `:to`).
+
 ## K. Overview & analytics (prompt 02)
 
 - Numbers: chart value labels use the locale digits (the design shows Western digits there, e.g. "1.3", "34", while the
