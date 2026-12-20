@@ -15,7 +15,11 @@ defineOptions({
     },
 });
 
-defineProps<{ status?: string }>();
+defineProps<{
+    status?: string;
+    /** Admin e-mail when demo login is enabled (local/dev only), else null. */
+    demoLogin?: string | null;
+}>();
 
 const { t } = useI18n();
 </script>
@@ -71,5 +75,26 @@ const { t } = useI18n();
         <AuthButton :processing="processing" data-test="login-button">
             {{ t('auth.login.submit') }}
         </AuthButton>
+    </Form>
+
+    <!-- Demo login: local/development environments only (not in the design) -->
+    <Form
+        v-if="demoLogin"
+        action="/demo-login"
+        method="post"
+        v-slot="{ processing }"
+        class="flex flex-col gap-2"
+    >
+        <AuthButton
+            variant="secondary"
+            :processing="processing"
+            data-test="demo-login-button"
+        >
+            {{ t('auth.login.demo') }}
+        </AuthButton>
+        <p class="text-center text-small font-medium text-ink-muted">
+            {{ t('auth.login.demoHint') }}
+            <bdi dir="ltr">{{ demoLogin }}</bdi>
+        </p>
     </Form>
 </template>

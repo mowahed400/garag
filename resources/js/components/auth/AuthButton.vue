@@ -3,13 +3,19 @@ import { Link } from '@inertiajs/vue3';
 import type { InertiaLinkProps } from '@inertiajs/vue3';
 import { Spinner } from '@/components/ui/spinner';
 
-defineProps<{
+const props = defineProps<{
     href?: InertiaLinkProps['href'];
     processing?: boolean;
+    /** Secondary: white with a border (not in the design; used for demo login). */
+    variant?: 'primary' | 'secondary';
 }>();
 
-const classes =
-    'flex w-full items-center justify-center gap-2 rounded-cta bg-brand p-3 text-body font-bold text-white transition-colors hover:bg-brand/90 disabled:opacity-70';
+const classes = [
+    'flex w-full items-center justify-center gap-2 rounded-cta p-3 text-body font-bold transition-colors disabled:opacity-70',
+    props.variant === 'secondary'
+        ? 'border border-line bg-white text-ink hover:bg-canvas'
+        : 'bg-brand text-white hover:bg-brand/90',
+];
 </script>
 
 <template>

@@ -33,6 +33,13 @@ Public registration and self-service password reset are disabled. `php artisan d
 Change `ADMIN_PASSWORD` before deploying. Re-running the seeder updates the same account
 (including the password) instead of creating another one.
 
+### Demo login (local / development only)
+
+When `APP_ENV` is `local`, `development` or `dev` (see `config/admin.php`), the login screen
+shows a **دخول تجريبي / Demo login** button that signs in as the admin above in one click,
+skipping the password and two-factor steps. In any other environment the `POST /demo-login`
+route is not registered and the button is not rendered.
+
 ## Sign-in flow
 
 `/` (شاشة البداية) → `/login` (تسجيل الدخول) → `/two-factor-challenge` (التحقق الثنائي) → `/dashboard` (نظرة عامة).

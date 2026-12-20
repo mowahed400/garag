@@ -60,6 +60,8 @@ const en: Record<keyof typeof ar, string> = {
     'auth.login.emailPlaceholder': 'admin@garajy.example',
     'auth.login.password': 'Password',
     'auth.login.submit': 'Continue',
+    'auth.login.demo': 'Demo login',
+    'auth.login.demoHint': 'Development only · signs in as',
     'auth.login.forgot': 'Forgot your password? Contact the permissions admin.',
 
     'auth.twoFactor.title': 'Verify your identity',

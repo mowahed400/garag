@@ -9,17 +9,17 @@ use Illuminate\Database\Seeder;
  * Creates (or updates) the single master admin account. Public registration
  * is disabled, so this is the only way to get an account.
  *
- * Credentials: ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD in .env.
+ * Credentials: config/admin.php (ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD in .env).
  */
 class AdminSeeder extends Seeder
 {
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@garajy.test')],
+            ['email' => config('admin.email')],
             [
-                'name' => env('ADMIN_NAME', 'مسؤول المنصة'),
-                'password' => env('ADMIN_PASSWORD', 'password'),
+                'name' => config('admin.name'),
+                'password' => config('admin.password'),
                 'email_verified_at' => now(),
             ],
         );

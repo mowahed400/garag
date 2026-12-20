@@ -68,7 +68,9 @@ Figma account the MCP uses). Page node 16:665.
   an authenticator-app subtitle and a "use a recovery code" link. Arabic-Indic digits are accepted in the code field.
 - Self-service password reset is disabled (design: "نسيت كلمة المرور؟ تواصل مع مسؤول الصلاحيات."). Passkey sign-in and
   "remember me" are not on the login screen (not in the design); passkeys still work for password confirmation.
-- `AdminSeeder` creates the admin from `ADMIN_*` env vars (README). Server messages in Arabic: `lang/ar`, `lang/ar.json`.
+- `AdminSeeder` creates the admin from `config/admin.php` (`ADMIN_*` env vars, README).
+- Demo login (not in the design): secondary button under the login form, only in `config('admin.demo_login_environments')`
+  (local/development/dev); `POST /demo-login` signs in as the admin, skipping password and 2FA. Server messages in Arabic: `lang/ar`, `lang/ar.json`.
 - Settings pages (`/settings/*`, where 2FA is enabled) are not in the design and still use the starter-kit layout.
 
 ## H. Foundation (prompt 00)

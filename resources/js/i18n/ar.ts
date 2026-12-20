@@ -64,6 +64,8 @@ export default {
     'auth.login.emailPlaceholder': 'admin@garajy.example',
     'auth.login.password': 'كلمة المرور',
     'auth.login.submit': 'متابعة تسجيل الدخول',
+    'auth.login.demo': 'دخول تجريبي',
+    'auth.login.demoHint': 'بيئة التطوير فقط · الدخول كـ',
     'auth.login.forgot': 'نسيت كلمة المرور؟ تواصل مع مسؤول الصلاحيات.',
 
     // التحقق الثنائي (Fortify TOTP: the design's e-mail copy is adapted)
