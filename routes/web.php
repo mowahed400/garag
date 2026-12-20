@@ -3,7 +3,8 @@
 use App\Http\Controllers\LocaleController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome')->name('home');
+// شاشة البداية (Figma 23:662)
+Route::inertia('/', 'auth/Splash')->name('home');
 
 Route::put('locale', [LocaleController::class, 'update'])->name('locale.update');
 

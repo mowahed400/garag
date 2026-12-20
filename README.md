@@ -1,27 +1,59 @@
-# Laravel + Vue Starter Kit
+# Garajy (كراجي) Master Admin
 
-## Introduction
+Central admin panel of the Garajy garage/parking booking platform, built from the Figma
+"Masteradmin dashboard" design. Laravel 13 + Inertia 3 + Vue 3 (TypeScript) + Tailwind 4.
 
-Our Vue starter kit provides a robust, modern starting point for building Laravel applications with a Vue frontend using [Inertia](https://inertiajs.com).
+- Arabic (default, right-to-left) and English, switchable from the top bar or the sign-in screens.
+- Authentication is real (Laravel Fortify). Every other screen is static and renders mock data.
+- Design brief and per-screen checklist: [docs/masteradmin-brief.md](docs/masteradmin-brief.md),
+  [docs/masteradmin-checklist.md](docs/masteradmin-checklist.md).
 
-Inertia allows you to build modern, single-page Vue applications using classic server-side routing and controllers. This lets you enjoy the frontend power of Vue combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+## Setup
 
-This Vue starter kit utilizes Vue 3 and the Composition API, TypeScript, Tailwind, and the [shadcn-vue](https://www.shadcn-vue.com) component library.
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install
+npm run build        # or: composer run dev
+```
 
-## Official Documentation
+## Admin account
 
-Documentation for all Laravel starter kits can be found on the [Laravel website](https://laravel.com/docs/starter-kits).
+Public registration and self-service password reset are disabled. `php artisan db:seed`
+(or `php artisan db:seed --class=AdminSeeder`) creates the single admin account from `.env`:
 
-## Contributing
+| Variable         | Default           |
+| ---------------- | ----------------- |
+| `ADMIN_NAME`     | مسؤول المنصة      |
+| `ADMIN_EMAIL`    | admin@garajy.test |
+| `ADMIN_PASSWORD` | password          |
 
-Thank you for considering contributing to our starter kit! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Change `ADMIN_PASSWORD` before deploying. Re-running the seeder updates the same account
+(including the password) instead of creating another one.
 
-All contributions to the Starter Kits from now on should be made through [Maestro](https://github.com/laravel/maestro).
+## Sign-in flow
 
-## Code of Conduct
+`/` (شاشة البداية) → `/login` (تسجيل الدخول) → `/two-factor-challenge` (التحقق الثنائي) → `/dashboard` (نظرة عامة).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Two-factor authentication uses an authenticator app (TOTP). The 2FA step only appears once
+the admin has turned it on: sign in, open `/settings/security`, enable two-factor
+authentication, scan the QR code and confirm with a code. Keep the recovery codes; they
+can be used on the 2FA screen instead of an app code.
 
-## License
+## Languages
 
-The Laravel + Vue starter kit is open-sourced software licensed under the MIT license.
+The locale is stored in the session (`PUT /locale`, values `ar` / `en`); Arabic is the
+default regardless of the browser language. Interface copy lives in
+`resources/js/i18n/ar.ts` (source of truth, copied from Figma) and `en.ts`; server-side
+messages in `lang/ar`.
+
+## Checks
+
+```bash
+npm run check          # lint + format
+npm run types:check
+vendor/bin/pint --test
+php artisan test       # needs the pdo_sqlite PHP extension (phpunit.xml uses in-memory SQLite)
+```

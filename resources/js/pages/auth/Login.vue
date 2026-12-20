@@ -1,104 +1,75 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
-import InputError from '@/components/InputError.vue';
-import PasswordInput from '@/components/PasswordInput.vue';
-import TextLink from '@/components/TextLink.vue';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
+import AuthButton from '@/components/auth/AuthButton.vue';
+import AuthField from '@/components/auth/AuthField.vue';
+import AuthInput from '@/components/auth/AuthInput.vue';
+import { useI18n } from '@/i18n';
 import { store } from '@/routes/login';
-import { request } from '@/routes/password';
-import PasskeyVerify from '@/components/PasskeyVerify.vue';
 
+// تسجيل الدخول (Figma 23:693) → التحقق الثنائي (if enabled) → نظرة عامة
 defineOptions({
     layout: {
-        title: 'Log in to your account',
-        description: 'Enter your email and password below to log in',
+        title: 'auth.login.title',
+        description: 'auth.login.subtitle',
+        footnote: 'auth.login.forgot',
     },
 });
 
-defineProps<{
-    status?: string;
-    canResetPassword: boolean;
-}>();
+defineProps<{ status?: string }>();
+
+const { t } = useI18n();
 </script>
 
 <template>
-    <Head title="Log in" />
+    <Head :title="t('auth.login.title')" />
 
-    <div
-        v-if="status"
-        class="mb-4 text-center text-sm font-medium text-green-600"
-    >
+    <p v-if="status" class="text-label font-bold text-success">
         {{ status }}
-    </div>
-
-    <PasskeyVerify />
+    </p>
 
     <Form
         v-bind="store.form()"
         :reset-on-success="['password']"
         v-slot="{ errors, processing }"
-        class="flex flex-col gap-6"
+        class="flex flex-col gap-4"
     >
-        <div class="grid gap-6">
-            <div class="grid gap-2">
-                <Label for="email">Email address</Label>
-                <Input
-                    id="email"
-                    type="email"
-                    name="email"
-                    required
-                    v-focus
-                    :tabindex="1"
-                    autocomplete="email"
-                    placeholder="email@example.com"
-                />
-                <InputError :message="errors.email" />
-            </div>
+        <AuthField
+            :label="t('auth.login.email')"
+            for="email"
+            :error="errors.email"
+        >
+            <AuthInput
+                id="email"
+                type="email"
+                name="email"
+                dir="ltr"
+                required
+                v-focus
+                autocomplete="email"
+                :placeholder="t('auth.login.emailPlaceholder')"
+                :aria-invalid="!!errors.email || undefined"
+                class="rtl:text-right"
+            />
+        </AuthField>
 
-            <div class="grid gap-2">
-                <div class="flex items-center justify-between">
-                    <Label for="password">Password</Label>
-                    <TextLink
-                        v-if="canResetPassword"
-                        :href="request()"
-                        class="text-sm"
-                        :tabindex="5"
-                    >
-                        Forgot your password?
-                    </TextLink>
-                </div>
-                <PasswordInput
-                    id="password"
-                    name="password"
-                    required
-                    :tabindex="2"
-                    autocomplete="current-password"
-                    placeholder="Password"
-                />
-                <InputError :message="errors.password" />
-            </div>
+        <AuthField
+            :label="t('auth.login.password')"
+            for="password"
+            :error="errors.password"
+        >
+            <AuthInput
+                id="password"
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••••"
+                :aria-invalid="!!errors.password || undefined"
+            />
+        </AuthField>
 
-            <div class="flex items-center justify-between">
-                <Label for="remember" class="flex items-center space-x-3">
-                    <Checkbox id="remember" name="remember" :tabindex="3" />
-                    <span>Remember me</span>
-                </Label>
-            </div>
-
-            <Button
-                type="submit"
-                class="mt-4 w-full"
-                :tabindex="4"
-                :disabled="processing"
-                data-test="login-button"
-            >
-                <Spinner v-if="processing" />
-                Log in
-            </Button>
-        </div>
+        <AuthButton :processing="processing" data-test="login-button">
+            {{ t('auth.login.submit') }}
+        </AuthButton>
     </Form>
 </template>

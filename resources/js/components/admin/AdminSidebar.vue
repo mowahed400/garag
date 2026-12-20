@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link, router } from '@inertiajs/vue3';
 import AppIcon from '@/components/admin/AppIcon.vue';
+import BrandMark from '@/components/admin/BrandMark.vue';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -39,21 +40,8 @@ function signOut(): void {
         :aria-label="t('shell.mainNav')"
     >
         <!-- رأس القائمة -->
-        <Link
-            :href="dashboard()"
-            class="flex items-center gap-2.5 self-start p-1"
-        >
-            <span class="flex rounded-info bg-brand-soft p-[9px]">
-                <AppIcon name="parking" />
-            </span>
-            <span class="flex flex-col items-start whitespace-nowrap">
-                <span class="text-logo font-extrabold text-ink">
-                    {{ t('app.name') }}
-                </span>
-                <span class="text-tag font-bold text-brand" dir="ltr">
-                    {{ t('app.tagline') }}
-                </span>
-            </span>
+        <Link :href="dashboard()" class="self-start p-1">
+            <BrandMark />
         </Link>
 
         <nav

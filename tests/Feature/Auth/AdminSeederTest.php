@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Laravel\Fortify\Features;
 use Tests\TestCase;
 
@@ -15,6 +16,19 @@ class AdminSeederTest extends TestCase
     {
         $this->assertFalse(Features::enabled(Features::registration()));
         $this->get('/register')->assertNotFound();
+    }
+
+    public function test_password_reset_is_disabled()
+    {
+        $this->assertFalse(Features::enabled(Features::resetPasswords()));
+        $this->get('/forgot-password')->assertNotFound();
+    }
+
+    public function test_splash_screen_is_the_home_page()
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('auth/Splash'));
     }
 
     public function test_seeder_creates_a_single_verified_admin()

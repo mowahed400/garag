@@ -12,9 +12,9 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 
 | Frame          | Node   | URL                     | Route name                   | Status |
 | -------------- | ------ | ----------------------- | ---------------------------- | ------ |
-| شاشة البداية   | 23:662 | `/`                     | `home`                       | todo   |
-| تسجيل الدخول   | 23:693 | `/login`                | `login` (Fortify)            | todo   |
-| التحقق الثنائي | 23:730 | `/two-factor-challenge` | `two-factor.login` (Fortify) | todo   |
+| شاشة البداية   | 23:662 | `/`                     | `home`                       | done   |
+| تسجيل الدخول   | 23:693 | `/login`                | `login` (Fortify)            | done   |
+| التحقق الثنائي | 23:730 | `/two-factor-challenge` | `two-factor.login` (Fortify) | done   |
 | نظرة عامة      | 23:765 | `/dashboard`            | `dashboard`                  | todo   |
 | تحليلات المنصة  | 23:873 | `/analytics`            | `analytics`                  | todo   |
 

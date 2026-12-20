@@ -59,6 +59,18 @@ Figma account the MCP uses). Page node 16:665.
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## I. Auth (prompt 01)
+
+- `/` شاشة البداية (`auth/Splash`) → `/login` → `/two-factor-challenge` → `/dashboard`. Layout: `AuthLayout` →
+  `layouts/auth/AuthBrandLayout.vue` (navy brand panel + form panel); pages pass translation keys as layout props
+  (`title`, `description`, `footnote`).
+- Fortify 2FA is TOTP (authenticator app). The design's "code sent to your work e-mail / resend in 24s" copy is replaced by
+  an authenticator-app subtitle and a "use a recovery code" link. Arabic-Indic digits are accepted in the code field.
+- Self-service password reset is disabled (design: "نسيت كلمة المرور؟ تواصل مع مسؤول الصلاحيات."). Passkey sign-in and
+  "remember me" are not on the login screen (not in the design); passkeys still work for password confirmation.
+- `AdminSeeder` creates the admin from `ADMIN_*` env vars (README). Server messages in Arabic: `lang/ar`, `lang/ar.json`.
+- Settings pages (`/settings/*`, where 2FA is enabled) are not in the design and still use the starter-kit layout.
+
 ## H. Foundation (prompt 00)
 
 - **Tokens** (`resources/css/app.css` `@theme`): colors `ink` #181630, `ink-muted` #565672, `icon` #14211d, `canvas` #f4f5fa,

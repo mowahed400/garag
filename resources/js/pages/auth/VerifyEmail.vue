@@ -1,47 +1,47 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
-import TextLink from '@/components/TextLink.vue';
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { Form, Head, Link } from '@inertiajs/vue3';
+import AuthButton from '@/components/auth/AuthButton.vue';
+import { useI18n } from '@/i18n';
 import { logout } from '@/routes';
 import { send } from '@/routes/verification';
 
+// Not in the design: Fortify's e-mail verification prompt, same layout.
 defineOptions({
     layout: {
-        title: 'Email verification',
-        description:
-            'Please verify your email address by clicking on the link we just emailed to you.',
+        title: 'auth.verify.title',
+        description: 'auth.verify.subtitle',
     },
 });
 
-defineProps<{
-    status?: string;
-}>();
+defineProps<{ status?: string }>();
+
+const { t } = useI18n();
 </script>
 
 <template>
-    <Head title="Email verification" />
+    <Head :title="t('auth.verify.title')" />
 
-    <div
+    <p
         v-if="status === 'verification-link-sent'"
-        class="mb-4 text-center text-sm font-medium text-green-600"
+        class="text-label font-bold text-success"
     >
-        A new verification link has been sent to the email address you provided
-        during registration.
-    </div>
+        {{ t('auth.verify.sent') }}
+    </p>
 
     <Form
         v-bind="send.form()"
-        class="space-y-6 text-center"
+        class="flex flex-col gap-4"
         v-slot="{ processing }"
     >
-        <Button :disabled="processing" variant="secondary">
-            <Spinner v-if="processing" />
-            Resend verification email
-        </Button>
-
-        <TextLink :href="logout()" as="button" class="mx-auto block text-sm">
-            Log out
-        </TextLink>
+        <AuthButton :processing="processing">
+            {{ t('auth.verify.resend') }}
+        </AuthButton>
+        <Link
+            :href="logout()"
+            as="button"
+            class="self-start text-label font-medium text-brand hover:underline"
+        >
+            {{ t('shell.logout') }}
+        </Link>
     </Form>
 </template>
