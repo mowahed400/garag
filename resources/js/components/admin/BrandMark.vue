@@ -6,7 +6,7 @@ const { t } = useI18n();
 </script>
 
 <template>
-    <!-- هوية كراجي: parking mark + "كراجي / MASTER ADMIN" -->
+    <!-- Garajy brand: parking mark + "Garajy / MASTER ADMIN" -->
     <span class="flex items-center gap-2.5">
         <span class="flex rounded-info bg-brand-soft p-[9px]">
             <AppIcon name="parking" />

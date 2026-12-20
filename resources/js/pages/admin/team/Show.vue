@@ -12,7 +12,7 @@ import { useI18n } from '@/i18n';
 import { memberProfiles, teamMembers } from '@/mocks/team';
 
 /**
- * ملف عضو الفريق (Figma 23:1738). Only حسن جاسم (IN-032) is designed;
+ * Team member profile (Figma 23:1738). Only Hassan Jassim (IN-032) is designed;
  * other members show their header from the team list.
  */
 const props = defineProps<{ memberId: string }>();

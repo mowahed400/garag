@@ -4,7 +4,7 @@ import AuthButton from '@/components/auth/AuthButton.vue';
 import { useI18n } from '@/i18n';
 import { login } from '@/routes';
 
-// شاشة البداية (Figma 23:662) → تسجيل الدخول
+// Splash screen (Figma 23:662) → login
 defineOptions({
     layout: {
         title: 'auth.splash.title',

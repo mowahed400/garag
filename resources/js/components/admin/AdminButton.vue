@@ -11,7 +11,7 @@ const props = withDefaults(
         type?: 'button' | 'submit';
         /**
          * The design shows the button but has no screen behind it
-         * (e.g. إضافة جهة). It keeps its look but does nothing.
+         * (e.g. Add entity). It keeps its look but does nothing.
          */
         inactive?: boolean;
         disabled?: boolean;

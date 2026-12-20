@@ -12,7 +12,7 @@ import { useAssistantStore } from '@/stores/assistant';
 import SiteIcon from './SiteIcon.vue';
 
 /**
- * فتح مساعد مَوقِف (Figma 13:439) + مَوقِف | مساعد المحادثة (13:443).
+ * Open Mawqif assistant (Figma 13:439) + Mawqif | chat assistant (13:443).
  * A scripted helper: topics answer from the mock data; typed questions get
  * a fixed reply. Nothing leaves the browser.
  */
@@ -76,7 +76,7 @@ onKeyStroke('Escape', () => assistant.close());
                 :aria-label="t('site.assistant.name')"
                 class="flex max-h-[min(560px,calc(100dvh-100px))] w-[min(360px,calc(100vw-28px))] flex-col overflow-hidden rounded-site-card border border-site-line bg-white shadow-2xl"
             >
-                <!-- رأس المساعد -->
+                <!-- Assistant header -->
                 <header
                     class="flex items-center justify-between gap-3 border-b border-site-line px-4 py-3.5"
                 >
@@ -109,7 +109,7 @@ onKeyStroke('Escape', () => assistant.close());
                     </button>
                 </header>
 
-                <!-- المحادثة والمواضيع -->
+                <!-- Conversation and topics -->
                 <div
                     ref="log"
                     class="flex flex-1 flex-col gap-[11px] overflow-y-auto p-4"

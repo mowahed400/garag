@@ -5,7 +5,7 @@ import PageIntro from '@/components/site/PageIntro.vue';
 import { useI18n } from '@/i18n';
 import { privacySections } from '@/mocks/site';
 
-// مَوقِف | سياسة الخصوصية (12:57)
+// Mawqif | Privacy policy (12:57)
 const { t } = useI18n();
 </script>
 

@@ -5,7 +5,7 @@ import PageIntro from '@/components/site/PageIntro.vue';
 import { useI18n } from '@/i18n';
 import { termsSections } from '@/mocks/site';
 
-// مَوقِف | شروط الاستخدام (12:60)
+// Mawqif | Terms of use (12:60)
 const { t } = useI18n();
 </script>
 

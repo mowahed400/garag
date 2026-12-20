@@ -18,8 +18,8 @@ import { teamKpis as kpi, teamMembers, teamStatus } from '@/mocks/team';
 import { index, show, staff, supervisors } from '@/routes/team';
 
 /**
- * الفريق والمراقبون: كل الفريق (23:1630), موظفو الكراج (25:2545),
- * المراقبون (25:2786). One page, one route per tab; rows open ملف عضو الفريق.
+ * Team & supervisors: all team (23:1630), garage staff (25:2545),
+ * supervisors (25:2786). One page, one route per tab; rows open the team member profile.
  */
 const props = defineProps<{ tab: 'all' | 'staff' | 'supervisors' }>();
 

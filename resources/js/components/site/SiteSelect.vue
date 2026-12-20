@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Native select styled as the design's "اختَر المحافظة ▾" field (14:470).
+ * Native select styled as the design's "Choose governorate ▾" field (14:470).
  */
 defineProps<{
     options: { value: string; label: string }[];

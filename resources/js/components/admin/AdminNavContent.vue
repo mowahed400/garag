@@ -34,9 +34,9 @@ function signOut(): void {
 </script>
 
 <template>
-    <!-- التنقل الرئيسي (Figma 27:4405): rendered in the desktop aside and the mobile drawer -->
+    <!-- Main navigation (Figma 27:4405): rendered in the desktop aside and the mobile drawer -->
     <div class="flex flex-col gap-3 p-4" :aria-label="t('shell.mainNav')">
-        <!-- رأس القائمة -->
+        <!-- Menu header -->
         <Link :href="dashboard()" class="self-start p-1">
             <BrandMark />
         </Link>
@@ -66,7 +66,7 @@ function signOut(): void {
             </Link>
         </nav>
 
-        <!-- حساب الإدارة -->
+        <!-- Admin account -->
         <DropdownMenu :dir="dir">
             <DropdownMenuTrigger
                 class="flex w-full flex-col items-start gap-[3px] rounded-control bg-canvas p-2.5 text-start"

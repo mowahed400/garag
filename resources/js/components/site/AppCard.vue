@@ -5,8 +5,8 @@ import SiteCard from './SiteCard.vue';
 import SiteIcon from './SiteIcon.vue';
 
 /**
- * App card of "تطبيقات المستخدم والكراج" (12:303): details + store buttons
- * beside a small phone preview (معاينة تطبيق …, 12:334 / 12:367).
+ * App card of "User and garage apps" (12:303): details + store buttons
+ * beside a small phone preview (app preview …, 12:334 / 12:367).
  * Store links are not available yet, so the buttons are inactive.
  */
 defineProps<{ app: App }>();

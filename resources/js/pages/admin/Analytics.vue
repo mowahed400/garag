@@ -19,7 +19,7 @@ import {
     signupsByGovernorate,
 } from '@/mocks/analytics';
 
-// تحليلات المنصة (Figma 23:873)
+// Platform analytics (Figma 23:873)
 defineOptions({ layout: { breadcrumbs: ['nav.analytics'] } });
 
 const { t, tl, n, date } = useI18n();
@@ -106,7 +106,7 @@ const rows = computed(() =>
         />
     </StatGrid>
 
-    <!-- تحليل التسجيلات -->
+    <!-- Sign-up analysis -->
     <div class="grid gap-3 xl:grid-cols-2">
         <SectionCard
             :title="t('analytics.byGovernorate.title')"

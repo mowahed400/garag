@@ -20,7 +20,7 @@ import {
 } from '@/mocks/garages';
 import { create, profile, show } from '@/routes/garages';
 
-// الكراجات (Figma 23:1306): row 1 → تفاصيل الكراج, rows 2–5 → ملف كراج
+// Garages (Figma 23:1306): row 1 → garage details, rows 2–5 → garage profile
 defineOptions({ layout: { breadcrumbs: ['nav.garages'] } });
 
 const { t, tl, n, money } = useI18n();

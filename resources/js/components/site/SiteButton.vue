@@ -7,10 +7,10 @@ import SiteIcon from './SiteIcon.vue';
 import type { SiteIconName } from './SiteIcon.vue';
 
 /**
- * Buttons and button-links of the مَوقِف website.
- * - primary: green (سجّل كراجك)        - outline: white with border (دخول الكراج)
+ * Buttons and button-links of the Mawqif website.
+ * - primary: green (Register your garage)        - outline: white with border (Garage login)
  * - mint: bright green on the dark hero - ghost: outline on dark surfaces
- * - soft: pale-green pill-like action (استكشف بغداد)
+ * - soft: pale-green pill-like action (Explore Baghdad)
  * Sizes: md = 43px nav/form buttons, lg = 48px hero, sm = 36px chips.
  */
 const props = withDefaults(

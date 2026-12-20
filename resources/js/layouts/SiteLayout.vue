@@ -4,7 +4,7 @@ import SiteFooter from '@/components/site/SiteFooter.vue';
 import SiteHeader from '@/components/site/SiteHeader.vue';
 
 /**
- * Shell of the مَوقِف public website (pages under pages/site/):
+ * Shell of the Mawqif public website (pages under pages/site/):
  * header, page content, footer and the floating assistant.
  */
 </script>

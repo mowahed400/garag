@@ -6,7 +6,7 @@ export type DetailRow = {
     value: string;
     /** e.g. 'ltr' for phone numbers and e-mails. */
     dir?: 'ltr' | 'rtl';
-    /** 'danger' for negative values such as "لا" in equipment lists. */
+    /** 'danger' for negative values such as "No" in equipment lists. */
     tone?: 'danger';
 };
 

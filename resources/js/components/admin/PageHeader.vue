@@ -6,7 +6,7 @@ defineProps<{
 </script>
 
 <template>
-    <!-- عنوان الصفحة: title + description, actions at the end of the row -->
+    <!-- Page title: title + description, actions at the end of the row -->
     <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         <div class="flex min-w-0 flex-1 flex-col gap-[3px]">
             <h1

@@ -25,7 +25,7 @@ const products: { name: TranslationKey; desc: TranslationKey }[] = [
         right in Arabic and on the left in English.
     -->
     <div class="flex min-h-svh bg-white text-ink">
-        <!-- لوحة الهوية -->
+        <!-- Brand panel -->
         <aside
             class="hidden w-[590px] shrink-0 flex-col justify-center gap-4 bg-navy p-[60px] lg:flex"
         >
@@ -58,7 +58,7 @@ const products: { name: TranslationKey; desc: TranslationKey }[] = [
             </div>
         </aside>
 
-        <!-- خطوة الدخول -->
+        <!-- Login step -->
         <main
             class="relative flex min-w-0 flex-1 flex-col justify-center gap-4 p-8 lg:p-[84px]"
         >

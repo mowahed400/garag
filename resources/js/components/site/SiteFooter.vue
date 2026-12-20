@@ -5,7 +5,7 @@ import { footerColumns } from '@/navigation/site';
 import LocaleSwitch from './LocaleSwitch.vue';
 import SiteLogo from './SiteLogo.vue';
 
-// تذييل الموقع (Figma 12:50): brand + three link columns, then the signature row.
+// Site footer (Figma 12:50): brand + three link columns, then the signature row.
 const { t } = useI18n();
 </script>
 

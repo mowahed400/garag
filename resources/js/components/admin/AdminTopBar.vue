@@ -15,7 +15,7 @@ function label(part: BreadcrumbPart): string {
 </script>
 
 <template>
-    <!-- شريط علوي -->
+    <!-- Top bar -->
     <header
         class="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 bg-white px-4 sm:px-7 lg:static"
     >
@@ -35,7 +35,7 @@ function label(part: BreadcrumbPart): string {
             {{ [t('shell.root'), ...breadcrumbs.map(label)].join('  /  ') }}
         </p>
 
-        <!-- بحث عام -->
+        <!-- Global search -->
         <label
             class="hidden items-center gap-3 rounded-chip bg-canvas p-2 text-label font-medium text-ink-muted md:flex"
         >
@@ -57,7 +57,7 @@ function label(part: BreadcrumbPart): string {
             {{ t('locale.switch') }}
         </button>
 
-        <!-- إشعارات -->
+        <!-- Notifications -->
         <button
             type="button"
             class="flex rounded-chip bg-brand-soft p-2"

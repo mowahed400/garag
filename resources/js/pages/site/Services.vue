@@ -8,7 +8,7 @@ import { useI18n } from '@/i18n';
 import { services } from '@/mocks/site';
 import { explore } from '@/routes/site';
 
-// مَوقِف | الخدمات (13:128)
+// Mawqif | Services (13:128)
 const { t } = useI18n();
 </script>
 
@@ -44,7 +44,7 @@ const { t } = useI18n();
             </ServiceCard>
         </div>
 
-        <!-- فرق الموقع عن التطبيق -->
+        <!-- How the website differs from the app -->
         <SiteCard tone="surface" class="flex flex-col gap-2.5 p-[21px]">
             <h2 class="text-[26px] leading-[1.32] font-bold text-site-ink">
                 {{ t('site.servicesPage.diffTitle') }}

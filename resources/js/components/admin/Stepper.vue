@@ -7,7 +7,7 @@ withDefaults(
         /** Zero-based index of the current step. */
         current: number;
         /**
-         * إضافة كراج highlights the current step in ink; the transfer flow
+         * Add garage highlights the current step in ink; the transfer flow
          * uses brand purple text and a tighter gap.
          */
         tone?: 'ink' | 'brand';

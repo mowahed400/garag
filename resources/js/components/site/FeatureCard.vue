@@ -5,8 +5,8 @@ import IconTile from './IconTile.vue';
 import SiteCard from './SiteCard.vue';
 
 /**
- * Feature card. `row` = icon beside the text (نقاط الثقة, 12:240);
- * `stack` = icon above the text (مزايا تطبيق كراجي, 13:404).
+ * Feature card. `row` = icon beside the text (trust points, 12:240);
+ * `stack` = icon above the text (Garajy app features, 13:404).
  */
 withDefaults(defineProps<{ feature: Feature; layout?: 'row' | 'stack' }>(), {
     layout: 'row',

@@ -42,7 +42,7 @@ export type SiteIconName =
     | 'globe';
 
 /**
- * Icons of the مَوقِف website. car / bolt / fuel are the Figma exports
+ * Icons of the Mawqif website. car / bolt / fuel are the Figma exports
  * (resources/js/assets/icons/site, stroke → currentColor). The other glyphs
  * could not be exported (Figma MCP plan limit) and use the closest lucide
  * icon at the same stroke weight; see docs/website-checklist.md.

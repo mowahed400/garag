@@ -8,7 +8,7 @@ import { useI18n } from '@/i18n';
 import { store } from '@/routes/two-factor/login';
 
 /**
- * التحقق الثنائي (Figma 23:730) → نظرة عامة.
+ * Two-factor check (Figma 23:730) → overview.
  *
  * Fortify uses an authenticator app (TOTP), not the e-mailed code the design
  * describes, so the subtitle is adapted and the "resend in 24s" line becomes
@@ -19,7 +19,7 @@ const { t } = useI18n();
 const useRecovery = ref(false);
 const code = ref('');
 
-// Accept Arabic-Indic digits (٠١٢…) and spaces as typed on an Arabic keyboard.
+// Accept Arabic-Indic digits (U+0660–U+0669) and spaces as typed on an Arabic keyboard.
 const normalizedCode = computed(() =>
     code.value
         .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))

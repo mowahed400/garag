@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Section title block of the home page: "٠١ / الخدمات" + headline + lead.
+// Section title block of the home page: "01 / Services" + headline + lead.
 defineProps<{ eyebrow?: string; title: string; subtitle?: string }>();
 </script>
 

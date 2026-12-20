@@ -15,7 +15,7 @@ const props = withDefaults(
         maxHeight?: number;
         /** Highlight the last bar in brand purple (the current day). */
         highlightLast?: boolean;
-        /** Unit caption under the chart, e.g. "مليون د.ع". */
+        /** Unit caption under the chart, e.g. "million IQD". */
         unit?: string;
     }>(),
     { maxHeight: 110, highlightLast: true },

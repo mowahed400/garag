@@ -6,7 +6,7 @@ import SiteCard from './SiteCard.vue';
 import SitePill from './SitePill.vue';
 
 /**
- * A service card: home "بطاقات الخدمات" (12:141) and, with `detail`, the
+ * A service card: home "service cards" (12:141) and, with `detail`, the
  * services page cards (13:364) which add a footer slot.
  */
 const props = defineProps<{ service: Service; detail?: boolean }>();

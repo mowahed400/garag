@@ -18,8 +18,8 @@ import { fuelStations, isOpenAt, PREVIEW } from '@/mocks/fuelStations';
 import { create, show } from '@/routes/fuel-stations';
 
 /**
- * محطات الوقود (Figma 31:1988). The design titles the page
- * "دليل البانزيخانات" (kept as designed). Rows open تفاصيل محطة وقود.
+ * Fuel stations (Figma 31:1988). The design titles the page
+ * "Fuel stations directory" (kept as designed). Rows open station details.
  */
 defineOptions({ layout: { breadcrumbs: ['nav.fuelStations'] } });
 

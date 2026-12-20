@@ -6,7 +6,7 @@ import AuthInput from '@/components/auth/AuthInput.vue';
 import { useI18n } from '@/i18n';
 import { store } from '@/routes/login';
 
-// تسجيل الدخول (Figma 23:693) → التحقق الثنائي (if enabled) → نظرة عامة
+// Login (Figma 23:693) → two-factor check (if enabled) → overview
 defineOptions({
     layout: {
         title: 'auth.login.title',

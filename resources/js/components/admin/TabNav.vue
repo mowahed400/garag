@@ -25,7 +25,7 @@ const base =
 </script>
 
 <template>
-    <!-- التبويبات: route-based tabs -->
+    <!-- Tabs: route-based tabs -->
     <nav class="flex flex-wrap items-center gap-3" :aria-label="label">
         <template v-for="item in items" :key="item.label">
             <span

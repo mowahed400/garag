@@ -24,9 +24,9 @@ import {
 } from '@/routes/users';
 
 /**
- * ملف المستخدم (Figma 23:1090) with route-based tabs:
- * النشاط 23:1090 · السيارات 23:5700 · الحجوزات 23:5888 · الغرامات 23:6083 ·
- * الاشتراكات 23:6305 · المدفوعات 23:6494.
+ * User profile (Figma 23:1090) with route-based tabs:
+ * Activity 23:1090 · Vehicles 23:5700 · Bookings 23:5888 · Fines 23:6083 ·
+ * Subscriptions 23:6305 · Payments 23:6494.
  */
 type Tab =
     | 'activity'
@@ -54,7 +54,7 @@ const tabs = computed(() => [
     { label: t('users.tab.payments'), href: payments(props.userId) },
 ]);
 
-/** "٢٤ أيار · ١٠:٣٢", optionally with the year. */
+/** "24 May · 10:32" in Arabic month names and digits, optionally with the year. */
 function dateTime(iso: string, withYear = false): string {
     const day = date(iso, {
         day: 'numeric',
@@ -231,7 +231,7 @@ const paymentRows = computed(() =>
         />
 
         <template v-else>
-            <!-- ملف المستخدم: ملخص الاستخدام + الحساب -->
+            <!-- User profile: usage summary + account -->
             <div class="grid gap-3 lg:grid-cols-2">
                 <DetailCard
                     :title="t('users.profile.usage')"
@@ -245,7 +245,7 @@ const paymentRows = computed(() =>
 
             <TabNav :items="tabs" :label="t('users.profile')" />
 
-            <!-- النشاط -->
+            <!-- Activity -->
             <template v-if="tab === 'activity'">
                 <InfoBox
                     compact
@@ -274,7 +274,7 @@ const paymentRows = computed(() =>
                 </SectionCard>
             </template>
 
-            <!-- السيارات -->
+            <!-- Vehicles -->
             <template v-else-if="tab === 'vehicles'">
                 <SectionCard :title="t('users.vehicles.title')" dense>
                     <DataTable :columns="vehicleColumns" :rows="vehicleRows">
@@ -293,7 +293,7 @@ const paymentRows = computed(() =>
                 />
             </template>
 
-            <!-- الحجوزات -->
+            <!-- Bookings -->
             <template v-else-if="tab === 'bookings'">
                 <FilterBar>
                     <FilterChip :label="t('users.filter.periodAll')" dropdown />
@@ -317,7 +317,7 @@ const paymentRows = computed(() =>
                 />
             </template>
 
-            <!-- الغرامات -->
+            <!-- Fines -->
             <template v-else-if="tab === 'fines'">
                 <FilterBar>
                     <FilterChip :label="t('users.filter.periodAll')" dropdown />
@@ -344,7 +344,7 @@ const paymentRows = computed(() =>
                 />
             </template>
 
-            <!-- الاشتراكات (empty state from the design) -->
+            <!-- Subscriptions (empty state from the design) -->
             <template v-else-if="tab === 'subscriptions'">
                 <SectionCard :title="t('users.subscriptions.title')" dense>
                     <p class="text-body font-bold text-ink">
@@ -356,7 +356,7 @@ const paymentRows = computed(() =>
                 </SectionCard>
             </template>
 
-            <!-- المدفوعات -->
+            <!-- Payments -->
             <template v-else-if="tab === 'payments'">
                 <FilterBar>
                     <FilterChip :label="t('users.filter.periodAll')" dropdown />

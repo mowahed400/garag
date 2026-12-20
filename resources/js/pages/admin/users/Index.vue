@@ -22,7 +22,7 @@ import {
 } from '@/mocks/users';
 import { show } from '@/routes/users';
 
-// المستخدمون (Figma 23:982) → ملف المستخدم
+// Users (Figma 23:982) → user profile
 defineOptions({ layout: { breadcrumbs: ['nav.users'] } });
 
 const { t, tl, n, date } = useI18n();

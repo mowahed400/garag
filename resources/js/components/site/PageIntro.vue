@@ -5,13 +5,13 @@ import { useI18n } from '@/i18n';
 import { home } from '@/routes';
 
 /**
- * مقدمة الصفحة (e.g. 14:447): breadcrumb "الرئيسية / …", page title and lead.
+ * Page intro (e.g. 14:447): breadcrumb "Home / …", page title and lead.
  * Inner pages only; the home page has the hero instead.
  */
 defineProps<{
     title: string;
     subtitle?: string;
-    /** Trail after الرئيسية; the last item is the current page. */
+    /** Trail after Home; the last item is the current page. */
     trail: { label: string; href?: InertiaLinkProps['href'] }[];
 }>();
 

@@ -28,8 +28,8 @@ import { DAYS } from '@/mocks/garages';
 import { index, show } from '@/routes/fuel-stations';
 
 /**
- * إضافة محطة وقود (Figma 31:2380). With ?station=<slug> it is تعديل بيانات
- * المحطة, prefilled. Front-end only: saving shows a toast.
+ * Add fuel station (Figma 31:2380). With ?station=<slug> it is Edit
+ * station, prefilled. Front-end only: saving shows a toast.
  */
 const props = defineProps<{ station: StationSlug | null }>();
 

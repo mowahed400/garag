@@ -7,7 +7,7 @@ import { privacy, terms } from '@/routes/site';
 import SiteCard from './SiteCard.vue';
 
 /**
- * المقال والتنقّل القانوني (14:195): article with a draft note, and a sticky
+ * Legal article and navigation (14:195): article with a draft note, and a sticky
  * side nav linking the two legal pages and this page's sections.
  */
 defineProps<{ sections: LegalSection[] }>();

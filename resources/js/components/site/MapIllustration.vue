@@ -4,7 +4,7 @@ import { useI18n } from '@/i18n';
 import type { Garage } from '@/mocks/site';
 
 /**
- * Illustrative city map (خريطة بغداد من تطبيق مَوقِف, 12:89 / 13:247).
+ * Illustrative city map (Baghdad map from the Mawqif app, 12:89 / 13:247).
  * The Figma map artwork could not be exported, so the background is drawn
  * here after the frame render: land, the Tigris, main roads, district names.
  * Garage markers come from the mocks; with `selectable` they are buttons

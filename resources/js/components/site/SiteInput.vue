@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// 44px text input of the portal forms (حقل الاسم الكامل, 14:465).
+// 44px text input of the portal forms (full name field, 14:465).
 defineProps<{ invalid?: boolean }>();
 
 const model = defineModel<string>({ default: '' });

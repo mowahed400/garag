@@ -12,7 +12,7 @@ import AuthBrandLayout from '@/layouts/auth/AuthBrandLayout.vue';
 const props = defineProps<{
     title?: TranslationKey;
     description?: TranslationKey;
-    /** Line under the form; defaults to "وصول مخصّص للمسؤولين المخوّلين فقط." */
+    /** Line under the form; defaults to the "authorized admins only" notice (auth.restrictedNote). */
     footnote?: TranslationKey;
 }>();
 

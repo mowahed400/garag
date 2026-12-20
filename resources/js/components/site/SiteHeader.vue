@@ -12,7 +12,7 @@ import SiteIcon from './SiteIcon.vue';
 import SiteLogo from './SiteLogo.vue';
 
 /**
- * التنقّل الرئيسي (Figma 12:43). Desktop (xl+): logo · links · account
+ * Main navigation (Figma 12:43). Desktop (xl+): logo · links · account
  * buttons in one row, as in the 1440 frame. Smaller screens: logo + menu
  * button opening a drawer (state in the siteUi store).
  */

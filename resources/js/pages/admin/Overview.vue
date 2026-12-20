@@ -26,7 +26,7 @@ import { index as invoices } from '@/routes/invoices';
 import { index as financeTransfers } from '@/routes/finance/transfers';
 import { index as support } from '@/routes/support';
 
-// نظرة عامة (Figma 23:765)
+// Overview (Figma 23:765)
 defineOptions({ layout: { breadcrumbs: ['nav.overview'] } });
 
 const { t, tl, n, money, date } = useI18n();
@@ -112,7 +112,7 @@ const incomeBars = computed(() =>
         </template>
     </PageHeader>
 
-    <!-- مهام تستدعي إجراءً -->
+    <!-- Tasks that need action -->
     <section
         class="flex flex-col gap-[9px] rounded-card border border-line bg-white p-3.5"
     >
@@ -189,7 +189,7 @@ const incomeBars = computed(() =>
         />
     </StatGrid>
 
-    <!-- السياق وآخر النشاط -->
+    <!-- Context and latest activity -->
     <div class="grid gap-3 xl:grid-cols-2">
         <SectionCard :title="t('overview.activity.title')" dense>
             <DataTable

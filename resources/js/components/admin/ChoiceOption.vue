@@ -2,8 +2,8 @@
 import { computed } from 'vue';
 
 /**
- * A radio or checkbox option row (إضافة كراج: عقد الكراج، نوع الموقع،
- * التجهيزات والخدمات). Indicator at the start, label after it; the row turns
+ * A radio or checkbox option row (Add garage: garage contract, site type,
+ * equipment and services). Indicator at the start, label after it; the row turns
  * brand-soft when checked. Radios bind a string model and compare it with
  * `value`; checkboxes bind a boolean.
  */
@@ -14,7 +14,7 @@ const props = withDefaults(
         /** Radio value; also the input name's group via `name`. */
         value?: string;
         name?: string;
-        /** 30px rows (عقد الكراج) instead of 40px. */
+        /** 30px rows (garage contract) instead of 40px. */
         compact?: boolean;
         /** Checked rows turn brand-soft (off in the add-fuel-station form). */
         highlight?: boolean;

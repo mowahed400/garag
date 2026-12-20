@@ -7,8 +7,8 @@ import SiteCard from './SiteCard.vue';
 import SitePill from './SitePill.vue';
 
 /**
- * إرشادات بوابة الكراج (14:84 / 14:140): side card of the register and
- * login pages with a switch link and "تعرّف على كراجي".
+ * Garage portal guidance (14:84 / 14:140): side card of the register and
+ * login pages with a switch link and "Get to know Garajy".
  */
 defineProps<{
     title: string;

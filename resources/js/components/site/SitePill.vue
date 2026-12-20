@@ -3,7 +3,7 @@ import SiteIcon from './SiteIcon.vue';
 import type { SiteIconName } from './SiteIcon.vue';
 
 /**
- * Small rounded labels: قريباً، الخدمة الأساسية، عرض توضيحي، BG-014…
+ * Small rounded labels: Coming soon, Core service, Demo, BG-014…
  * sm = 28px (14px text), md = 36px (16px text).
  */
 withDefaults(

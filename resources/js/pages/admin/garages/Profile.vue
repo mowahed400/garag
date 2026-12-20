@@ -13,7 +13,7 @@ import { garageProfiles, garageStatus } from '@/mocks/garages';
 import { create } from '@/routes/garages';
 
 /**
- * ملف كراج الكرادة / الجادرية / الشط / النهر (Figma 25:5097, 25:5342,
+ * Garage profile of Karrada / Jadriya / Shatt / Nahr (Figma 25:5097, 25:5342,
  * 25:5587, 25:5826): one template, four data variants. No tabs.
  */
 const props = defineProps<{ garage: keyof typeof garageProfiles }>();
@@ -81,7 +81,7 @@ const equipmentRows = computed(() => {
         :title="tl(garage.name)"
         :subtitle="`${tl(garage.owner)} · ${tl(garage.address)}`"
     >
-        <!-- تعديل الكراج: the إضافة كراج wizard, prefilled -->
+        <!-- Edit garage: the Add garage wizard, prefilled -->
         <template #actions>
             <AdminButton :href="create({ query: { garage: props.garage } })">
                 {{ t('garage.edit') }}
@@ -89,7 +89,7 @@ const equipmentRows = computed(() => {
         </template>
     </PageHeader>
 
-    <!-- صورة الكراج وبياناته: photo · map · profile -->
+    <!-- Garage photo and details: photo · map · profile -->
     <div class="grid items-start gap-3 md:grid-cols-2 xl:grid-cols-3">
         <SectionCard
             :title="t('garage.photo')"

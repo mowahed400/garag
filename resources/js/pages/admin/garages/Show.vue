@@ -33,9 +33,9 @@ import {
 import { history } from '@/routes/garages/vehicles';
 
 /**
- * تفاصيل الكراج (Figma 23:1414) with route-based tabs:
- * نظرة عامة 23:1414 · الدخل 25:1179 · المركبات 37:2702 (+ السيارات السابقة
- * 25:1448) · الموظفون والمراقبون 25:1702 · الاشتراك والفواتير 25:1940.
+ * Garage details (Figma 23:1414) with route-based tabs:
+ * Overview 23:1414 · Income 25:1179 · Vehicles 37:2702 (+ previous vehicles
+ * 25:1448) · Staff & supervisors 25:1702 · Subscription & invoices 25:1940.
  */
 type Tab =
     | 'overview'
@@ -82,7 +82,7 @@ const vehicleScope = computed(() => [
     { label: t('garage.vehicles.previous'), href: history(slug.value) },
 ]);
 
-// نظرة عامة
+// Overview
 const profileRows = computed(() => [
     {
         label: t('garage.profile.status'),
@@ -107,7 +107,7 @@ const profileRows = computed(() => [
     { label: t('garage.profile.manager'), value: tl(garage.profile.manager) },
 ]);
 
-// الدخل
+// Income
 const incomeBars = computed(() =>
     garage.incomeTrend.map((day) => ({
         label: date(day.date, { day: 'numeric', month: 'long' }),
@@ -141,7 +141,7 @@ const movementRows = computed(() =>
     })),
 );
 
-// المركبات (current + previous share one table layout)
+// Vehicles (current + previous share one table layout)
 const sessionColumns = computed(() => [
     { key: 'plate', label: t('garage.col.plate'), emphasis: true },
     { key: 'booking', label: t('garage.col.booking') },
@@ -173,7 +173,7 @@ function sessionRows(list: ParkingSession[]) {
 const currentRows = computed(() => sessionRows(garage.currentVehicles));
 const previousRows = computed(() => sessionRows(garage.previousVehicles));
 
-// الموظفون والمراقبون
+// Staff & supervisors
 const teamColumns = computed(() => [
     { key: 'name', label: t('garage.staff.name'), emphasis: true },
     { key: 'id', label: t('garage.staff.id') },
@@ -191,7 +191,7 @@ const teamRows = computed(() =>
     })),
 );
 
-// الاشتراك والفواتير
+// Subscription & invoices
 const subscriptionRows = computed(() => [
     {
         label: t('garage.billing.plan'),
@@ -243,7 +243,7 @@ const invoiceRows = computed(() =>
         :title="tl(garage.name)"
         :subtitle="`${garage.id} · ${tl(garage.owner)} · ${tl(garage.address)}`"
     >
-        <!-- تعديل الكراج: the إضافة كراج wizard, prefilled -->
+        <!-- Edit garage: the Add garage wizard, prefilled -->
         <template #actions>
             <AdminButton :href="create({ query: { garage: 'mansour' } })">
                 {{ t('garage.edit') }}
@@ -253,7 +253,7 @@ const invoiceRows = computed(() =>
 
     <TabNav :items="tabs" :label="t('garage.details')" />
 
-    <!-- نظرة عامة -->
+    <!-- Overview -->
     <template v-if="tab === 'overview'">
         <StatGrid>
             <StatCard
@@ -284,7 +284,7 @@ const invoiceRows = computed(() =>
             />
         </StatGrid>
 
-        <!-- صورة الكراج وبياناته -->
+        <!-- Garage photo and details -->
         <div class="grid items-start gap-3 lg:grid-cols-2">
             <SectionCard
                 :title="t('garage.photo')"
@@ -307,7 +307,7 @@ const invoiceRows = computed(() =>
         <BranchesCard :owner="garage.owner" :branches="garage.branches" />
     </template>
 
-    <!-- الدخل -->
+    <!-- Income -->
     <template v-else-if="tab === 'income'">
         <FilterBar>
             <FilterChip :label="t('garage.filter.periodToday')" dropdown />
@@ -371,7 +371,7 @@ const invoiceRows = computed(() =>
         </SectionCard>
     </template>
 
-    <!-- المركبات: الموجودة حالياً / السيارات السابقة -->
+    <!-- Vehicles: currently parked / previous vehicles -->
     <template v-else-if="tab === 'vehicles' || tab === 'vehicles-history'">
         <TabNav :items="vehicleScope" :label="t('garage.tab.vehicles')" />
 
@@ -465,7 +465,7 @@ const invoiceRows = computed(() =>
         />
     </template>
 
-    <!-- الموظفون والمراقبون -->
+    <!-- Staff & supervisors -->
     <template v-else-if="tab === 'staff'">
         <FilterBar>
             <FilterChip :label="t('garage.staff.roleAll')" dropdown />
@@ -497,7 +497,7 @@ const invoiceRows = computed(() =>
         </SectionCard>
     </template>
 
-    <!-- الاشتراك والفواتير -->
+    <!-- Subscription & invoices -->
     <template v-else-if="tab === 'billing'">
         <div class="grid items-start gap-3 lg:grid-cols-2">
             <DetailCard

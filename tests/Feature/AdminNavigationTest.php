@@ -102,4 +102,51 @@ class AdminNavigationTest extends TestCase
             $this->get(route($route))->assertRedirect(route('login'));
         }
     }
+
+    public function test_team_tabs_and_member_profile_render()
+    {
+        $this->actingAs(User::factory()->create());
+
+        foreach (['team.index' => 'all', 'team.staff' => 'staff', 'team.supervisors' => 'supervisors'] as $route => $tab) {
+            $this->get(route($route))
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page->component('admin/team/Index')->where('tab', $tab));
+        }
+
+        $this->get(route('team.show', 'IN-032'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('admin/team/Show')->where('memberId', 'IN-032'));
+        $this->get('/team/not-a-member')->assertNotFound();
+    }
+
+    public function test_fuel_station_screens_render()
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get(route('fuel-stations.index'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('admin/fuel-stations/Index'));
+
+        foreach (['mansour', 'shatt', 'mosul'] as $station) {
+            $this->get(route('fuel-stations.show', $station))
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page->component('admin/fuel-stations/Show')->where('station', $station));
+            $this->get(route('fuel-stations.create', ['station' => $station]))
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page->component('admin/fuel-stations/Form')->where('station', $station));
+        }
+
+        $this->get(route('fuel-stations.create'))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('admin/fuel-stations/Form')->where('station', null));
+        $this->get('/fuel-stations/unknown')->assertNotFound();
+        $this->get(route('fuel-stations.create', ['station' => 'unknown']))->assertNotFound();
+    }
+
+    public function test_team_and_fuel_station_screens_require_login()
+    {
+        foreach (['/team/garage-staff', '/team/supervisors', '/team/IN-032', '/fuel-stations/mansour', '/fuel-stations/create'] as $url) {
+            $this->get($url)->assertRedirect(route('login'));
+        }
+    }
 }

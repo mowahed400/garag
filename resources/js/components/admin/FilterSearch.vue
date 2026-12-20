@@ -16,7 +16,7 @@ const model = defineModel<string>({ default: '' });
             v-model="model"
             type="search"
             :placeholder="placeholder"
-            class="[field-sizing:content] min-w-24 bg-transparent py-0.5 text-control font-bold text-ink outline-none placeholder:text-ink"
+            class="[field-sizing:content] h-6 min-w-24 bg-transparent py-0.5 text-control font-bold text-ink outline-none placeholder:text-ink"
         />
     </label>
 </template>

@@ -13,7 +13,7 @@ import { governorates } from '@/mocks/common';
 import { garageLogin } from '@/navigation/site';
 
 /**
- * مَوقِف | التسجيل (12:51). Static: the request is validated in the browser
+ * Mawqif | Register (12:51). Static: the request is validated in the browser
  * and a demo confirmation is shown; nothing is stored.
  */
 const { t, tl } = useI18n();
@@ -87,14 +87,14 @@ const error = (key: keyof typeof errors) =>
             class="max-lg:order-last"
         />
 
-        <!-- إنشاء حساب -->
+        <!-- Create account -->
         <SiteCard class="p-5 md:px-[29px] md:py-[25px]">
             <form
                 class="flex flex-col gap-3.5"
                 novalidate
                 @submit.prevent="submit"
             >
-                <!-- اختيار نوع الحساب: one type in the design -->
+                <!-- Account type choice: one type in the design -->
                 <div
                     class="flex items-start gap-3 rounded-site-tile border border-site-green bg-site-green-tint px-3.5 py-2.5"
                 >

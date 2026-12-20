@@ -5,7 +5,7 @@ withDefaults(
         subtitle?: string;
         /** Tables use a tighter 5px gap; other cards 9px. */
         dense?: boolean;
-        /** 6px gap and 14px vertical padding (إضافة كراج · عقد الكراج). */
+        /** 6px gap and 14px vertical padding (Add garage · garage contract). */
         tight?: boolean;
         /** 4px gaps, normal padding (add fuel station: opening hours). */
         snug?: boolean;

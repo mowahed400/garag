@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * معاينة خريطة توضيحية (Figma 33:2079): the same illustrative street map on
+ * Illustrative map preview (Figma 33:2079): the same illustrative street map on
  * every garage profile, redrawn as SVG from the frame export so the label
  * can be translated. Not a real map: no coordinates.
  */

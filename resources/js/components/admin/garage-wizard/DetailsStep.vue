@@ -21,7 +21,7 @@ import { EQUIPMENT_KEYS, garageManagers, garageStatus } from '@/mocks/garages';
 import type { ContractMode, GarageSlug, SiteType } from '@/mocks/garages';
 import { plan } from '@/routes/garages/create';
 
-/** Step 1 · البيانات والتشغيل (Figma 23:1522). */
+/** Step 1 · Details & operations (Figma 23:1522). */
 const props = defineProps<{ garage: GarageSlug | null }>();
 
 const { t, tl, locale } = useI18n();
@@ -114,7 +114,7 @@ const saveDraft = () => toast.success(t('garageWizard.toast.draft'));
 </script>
 
 <template>
-    <!-- بيانات الكراج -->
+    <!-- Garage details -->
     <SectionCard :title="t('garageWizard.details')">
         <div class="grid gap-x-3 gap-y-[9px] md:grid-cols-2">
             <FormField
@@ -219,7 +219,7 @@ const saveDraft = () => toast.success(t('garageWizard.toast.draft'));
         </div>
     </SectionCard>
 
-    <!-- تصنيف الموقع وتجهيزاته: نوع الموقع · التجهيزات · عقد الكراج -->
+    <!-- Site classification and equipment: site type · equipment · garage contract -->
     <div class="grid items-start gap-3 md:grid-cols-2 xl:grid-cols-3">
         <SectionCard
             :title="t('garageWizard.siteType')"

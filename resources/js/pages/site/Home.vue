@@ -27,7 +27,7 @@ import {
     governorates as governoratesPage,
 } from '@/routes/site';
 
-// مَوقِف | الموقع العام (Figma 12:42)
+// Mawqif | Public website (Figma 12:42)
 const { t, tl, n } = useI18n();
 
 const baghdad = garagesIn('baghdad');
@@ -38,13 +38,13 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
 <template>
     <Head :title="t('site.home.title')" />
 
-    <!-- الواجهة الرئيسية (12:44) -->
+    <!-- Hero (12:44) -->
     <section class="bg-site-night text-white">
         <div class="site-container pt-10 pb-7 md:pt-[62px]">
             <div
                 class="grid items-center gap-10 lg:grid-cols-[minmax(0,626fr)_minmax(0,590fr)] lg:gap-16"
             >
-                <!-- رسالة الواجهة -->
+                <!-- Hero message -->
                 <div class="flex flex-col items-start">
                     <SitePill
                         tone="night"
@@ -83,7 +83,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
                     </div>
                 </div>
 
-                <!-- معاينة دليل المواقع -->
+                <!-- Locations directory preview -->
                 <div
                     class="flex flex-col gap-3 rounded-site-card border border-site-night-line bg-site-night-raised p-[15px]"
                 >
@@ -120,7 +120,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
 
             <hr class="mt-7 border-site-night-line" />
 
-            <!-- ملخص التجربة -->
+            <!-- Experience summary -->
             <ul
                 class="mt-7 flex flex-wrap gap-x-[18px] gap-y-2 text-base font-bold text-site-night-fg"
             >
@@ -136,7 +136,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
         </div>
     </section>
 
-    <!-- ٠١ الخدمات (12:45) -->
+    <!-- 01 Services (12:45) -->
     <section class="site-container flex flex-col gap-[26px] py-12 md:py-[62px]">
         <SectionHeading
             :eyebrow="t('site.services.eyebrow')"
@@ -152,7 +152,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
         </div>
     </section>
 
-    <!-- ٠٢ دليل المواقع (12:46) -->
+    <!-- 02 Locations directory (12:46) -->
     <section class="bg-site-surface">
         <div class="site-container flex flex-col gap-6 py-12 md:py-[62px]">
             <SectionHeading
@@ -164,7 +164,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
             <div
                 class="grid gap-5 lg:grid-cols-[minmax(0,910fr)_minmax(0,350fr)]"
             >
-                <!-- كراجات بغداد -->
+                <!-- Baghdad garages -->
                 <SiteCard class="px-[21px] pt-[11px] pb-2.5">
                     <div
                         class="flex flex-wrap items-center justify-between gap-3 border-b border-site-line py-3"
@@ -202,7 +202,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
                     </ul>
                 </SiteCard>
 
-                <!-- المحافظات والتغطية -->
+                <!-- Governorates and coverage -->
                 <SiteCard tone="night" class="flex flex-col gap-4 p-[23px]">
                     <div class="flex items-center justify-between">
                         <IconTile name="pin" tone="night" />
@@ -241,7 +241,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
         </div>
     </section>
 
-    <!-- ٠٣ ليش الأمان ويّانا؟ (12:47) -->
+    <!-- 03 Why you're safe with us (12:47) -->
     <section class="site-container flex flex-col gap-[22px] py-12 md:py-14">
         <SectionHeading
             :eyebrow="t('site.trust.eyebrow')"
@@ -257,7 +257,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
         </div>
     </section>
 
-    <!-- ٠٤ لأصحاب الكراجات (12:48) -->
+    <!-- 04 For garage owners (12:48) -->
     <section class="site-container pb-12 md:pb-[18px]">
         <div
             class="grid items-center gap-8 rounded-site-card border border-site-green-line bg-site-green-band p-6 md:p-[34px_36px] lg:grid-cols-[minmax(0,718fr)_minmax(0,418fr)] lg:gap-[72px]"
@@ -290,7 +290,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
                 </div>
             </div>
 
-            <!-- خطوات تسجيل الكراج -->
+            <!-- Garage registration steps -->
             <ol class="flex flex-col gap-2">
                 <li
                     v-for="(step, i) in ownerSteps"
@@ -319,7 +319,7 @@ const baghdadName = governorates.find((g) => g.slug === 'baghdad')!.name;
         </div>
     </section>
 
-    <!-- ٠٥ تحميل التطبيقات (12:49) -->
+    <!-- 05 Download the apps (12:49) -->
     <section class="site-container flex flex-col gap-6 py-12 md:py-14">
         <SectionHeading
             :eyebrow="t('site.apps.eyebrow')"

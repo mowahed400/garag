@@ -8,7 +8,7 @@ import { useI18n } from '@/i18n';
 import { garajyFeatures } from '@/mocks/site';
 import { garageLogin, garageRegister } from '@/navigation/site';
 
-// مَوقِف | ليش كراجي؟ (13:170)
+// Mawqif | Why Garajy? (13:170)
 const { t } = useI18n();
 </script>
 
@@ -31,7 +31,7 @@ const { t } = useI18n();
             />
         </div>
 
-        <!-- ابدأ مع كراجي -->
+        <!-- Get started with Garajy -->
         <SiteCard
             tone="green"
             class="flex flex-col gap-4 p-[21px] md:flex-row md:items-center md:justify-between"

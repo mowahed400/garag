@@ -5,7 +5,7 @@ import type { TranslationKey } from '@/i18n';
 import { DAYS } from '@/mocks/garages';
 import type { WeekHours } from '@/mocks/garages';
 
-// ساعات التشغيل الأسبوعية: Saturday → Friday, Friday highlighted.
+// Weekly operating hours: Saturday → Friday, Friday highlighted.
 defineProps<{ hours: WeekHours; note: TranslationKey }>();
 
 const { t, date } = useI18n();

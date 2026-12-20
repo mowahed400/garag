@@ -12,7 +12,7 @@ import StatusBadge from '@/components/admin/StatusBadge.vue';
 import { useI18n } from '@/i18n';
 import { companies, companiesKpis as kpi, planLabel } from '@/mocks/companies';
 
-// الشركات والبلديات (Figma 23:1198)
+// Companies & municipalities (Figma 23:1198)
 defineOptions({ layout: { breadcrumbs: ['nav.companies'] } });
 
 const { t, tl, n } = useI18n();

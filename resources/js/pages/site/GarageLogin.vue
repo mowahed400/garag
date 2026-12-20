@@ -11,8 +11,8 @@ import { useI18n } from '@/i18n';
 import { garageRegister } from '@/navigation/site';
 
 /**
- * مَوقِف | دخول الكراج (12:54). Static: the garage dashboard is not part of
- * this project, so a valid form shows a demo notice. نسيت كلمة المرور؟ has
+ * Mawqif | Garage login (12:54). Static: the garage dashboard is not part of
+ * this project, so a valid form shows a demo notice. "Forgot password?" has
  * no screen in the design and stays inactive.
  */
 const { t } = useI18n();
@@ -54,7 +54,7 @@ const error = (key: keyof typeof errors) =>
             class="max-lg:order-last"
         />
 
-        <!-- الدخول إلى حساب الكراج -->
+        <!-- Sign in to the garage account -->
         <SiteCard class="p-5 md:px-[29px] md:py-[25px]">
             <form
                 class="flex flex-col gap-3.5"

@@ -11,7 +11,7 @@ import type { Localized, TranslationKey } from '@/i18n';
 export type BreadcrumbPart = TranslationKey | Localized;
 
 const props = defineProps<{
-    /** Segments after "الإدارة المركزية". */
+    /** Segments after "Central administration". */
     breadcrumbs?: BreadcrumbPart[];
 }>();
 
@@ -43,7 +43,7 @@ onUnmounted(stopListening);
                 <slot />
             </main>
         </div>
-        <!-- Toasts for front-end only actions (e.g. حفظ مسودة) -->
+        <!-- Toasts for front-end only actions (e.g. Save draft) -->
         <Toaster position="bottom-center" :dir="dir" rich-colors />
     </div>
 </template>

@@ -5,7 +5,7 @@ import PageIntro from '@/components/site/PageIntro.vue';
 import { useI18n } from '@/i18n';
 import { apps } from '@/mocks/site';
 
-// مَوقِف | تحميل التطبيقات (14:304)
+// Mawqif | Download the apps (14:304)
 const { t } = useI18n();
 </script>
 

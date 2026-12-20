@@ -12,7 +12,7 @@ import { EQUIPMENT_KEYS, garageManagers, garageStatus } from '@/mocks/garages';
 import type { GarageSlug } from '@/mocks/garages';
 import { plan } from '@/routes/garages/create';
 
-/** Step 3 · المراجعة (Figma 25:2361): read-only summary of steps 1–2. */
+/** Step 3 · Review (Figma 25:2361): read-only summary of steps 1–2. */
 const props = defineProps<{ garage: GarageSlug | null }>();
 
 const { t, tl, money, locale } = useI18n();
@@ -20,7 +20,7 @@ const { draft, query } = useGarageWizard(props.garage, locale.value);
 
 const dash = () => t('common.dash');
 
-/** Arabic counts floors as طابق واحد / طابقان / ٣ طوابق / ١١ طابقاً. */
+/** Arabic floor counts: one floor (singular) / two floors (dual) / 3–10 floors (plural) / 11+ floors (accusative singular). */
 function floorsText(count: number): string {
     if (count === 1) {
         return t('garageWizard.floors.one');
@@ -133,7 +133,7 @@ const submit = () => toast.success(t('garageWizard.toast.submitted'));
 </script>
 
 <template>
-    <!-- ملخص الطلب: بيانات الكراج · التجهيزات -->
+    <!-- Request summary: garage details · equipment -->
     <div class="grid items-start gap-3 lg:grid-cols-2">
         <SectionCard
             v-for="card in summaryCards"

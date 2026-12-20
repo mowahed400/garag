@@ -2,7 +2,7 @@
 import { useId } from 'vue';
 
 /**
- * Labelled form field of the garage portal forms (e.g. رقم الموبايل, 14:459):
+ * Labelled form field of the garage portal forms (e.g. mobile number, 14:459):
  * 22px label, 44px control, optional inline error (not in the design).
  * The default slot receives the generated id for the control.
  */

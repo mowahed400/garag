@@ -19,7 +19,7 @@ import { DAYS } from '@/mocks/garages';
 import { create } from '@/routes/fuel-stations';
 
 /**
- * تفاصيل محطة وقود (Figma 31:2184): designed for محطة وقود المنصور; the other
+ * Fuel station details (Figma 31:2184): designed for the Mansour station; the other
  * stations use the same template with their own data.
  */
 const props = defineProps<{ station: StationSlug }>();

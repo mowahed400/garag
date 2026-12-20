@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/vue3';
 import { useI18n } from '@/i18n';
 import { home } from '@/routes';
 
-// هوية مَوقِف (Figma 12:75): "P" mark + wordmark.
+// Mawqif brand (Figma 12:75): "P" mark + wordmark.
 withDefaults(defineProps<{ tone?: 'light' | 'dark'; mark?: boolean }>(), {
     tone: 'light',
     mark: true,

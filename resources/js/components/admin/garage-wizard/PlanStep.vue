@@ -13,7 +13,7 @@ import type { GarageSlug } from '@/mocks/garages';
 import { create } from '@/routes/garages';
 import { review } from '@/routes/garages/create';
 
-/** Step 2 · الاشتراك (Figma 25:2176). */
+/** Step 2 · Subscription (Figma 25:2176). */
 const props = defineProps<{ garage: GarageSlug | null }>();
 
 const { t, money, locale } = useI18n();
@@ -44,7 +44,7 @@ const selected = computed(() => planDetails[draft.plan]);
 </script>
 
 <template>
-    <!-- مقارنة الباقات: أساسي · احترافي · مؤسسي -->
+    <!-- Plan comparison: Basic · Pro · Enterprise -->
     <div
         role="radiogroup"
         :aria-label="t('garageWizard.field.plan')"
@@ -94,7 +94,7 @@ const selected = computed(() => planDetails[draft.plan]);
         </button>
     </div>
 
-    <!-- الاشتراك والفوترة -->
+    <!-- Subscription and billing -->
     <SectionCard :title="t('garageWizard.billing')">
         <div class="grid gap-x-3 gap-y-[9px] md:grid-cols-2">
             <FormField :label="t('garageWizard.field.plan')" for="garage-plan">

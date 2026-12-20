@@ -17,7 +17,7 @@ import { explore } from '@/routes/site';
 import { useExploreStore } from '@/stores/explore';
 
 /**
- * استكشف المواقع · بغداد (13:2) / · البصرة (13:86). The governorate is in
+ * Explore locations · Baghdad (13:2) / · Basra (13:86). The governorate is in
  * the URL; the selected garage is shared by the map and the list through
  * the explore store.
  */
@@ -33,7 +33,7 @@ const current = computed(() =>
 const results = computed(() => garagesIn(props.governorate));
 const name = computed(() => tl(current.value.name));
 
-// The switch shows بغداد first in Arabic reading order (as in the design).
+// The switch shows Baghdad first in Arabic reading order (as in the design).
 const switchOrder: GovernorateSlug[] = ['baghdad', 'basra'];
 
 watch(
@@ -53,7 +53,7 @@ watch(
     />
 
     <div class="site-container flex flex-col gap-4 pt-[31px] pb-8">
-        <!-- تصفية حسب المحافظة والخدمة -->
+        <!-- Filter by governorate and service -->
         <div class="flex flex-wrap items-center justify-between gap-4">
             <div
                 class="flex flex-wrap items-center gap-2"
@@ -103,11 +103,11 @@ watch(
             </div>
         </div>
 
-        <!-- الخريطة ونتائج المحافظة -->
+        <!-- Map and governorate results -->
         <div
             class="grid items-start gap-4 lg:grid-cols-[minmax(0,435fr)_minmax(0,829fr)]"
         >
-            <!-- نتائج الكراجات -->
+            <!-- Garage results -->
             <SiteCard class="flex flex-col gap-2.5 p-[21px]">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2
@@ -164,7 +164,7 @@ watch(
                 </div>
             </SiteCard>
 
-            <!-- لوحة الخريطة -->
+            <!-- Map panel -->
             <SiteCard class="flex flex-col gap-2.5 p-[21px]">
                 <div class="flex items-center justify-between gap-2">
                     <h2

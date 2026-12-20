@@ -63,7 +63,7 @@ function key(row: Row, index: number): string | number {
                 ]"
                 :style="{ minWidth }"
             >
-                <!-- رأس الجدول -->
+                <!-- Table header -->
                 <div
                     role="row"
                     :class="[

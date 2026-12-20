@@ -11,8 +11,8 @@ import { garageWizardSeeds } from '@/mocks/garages';
 import type { GarageSlug } from '@/mocks/garages';
 
 /**
- * إضافة كراج (23:1522) → اختيار الاشتراك (25:2176) → مراجعة البيانات
- * (25:2361). With ?garage=<slug> the same steps become تعديل الكراج,
+ * Add garage (23:1522) → Choose plan (25:2176) → Review details
+ * (25:2361). With ?garage=<slug> the same steps become Edit garage,
  * prefilled from that garage's mock data.
  */
 const props = defineProps<{

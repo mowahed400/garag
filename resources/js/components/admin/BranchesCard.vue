@@ -4,7 +4,7 @@ import type { Localized } from '@/i18n';
 import { useI18n } from '@/i18n';
 import type { Branch } from '@/mocks/garages';
 
-// الفروع والمواقع المرتبطة
+// Linked branches and locations
 defineProps<{ owner: Localized; branches: Branch[] }>();
 
 const { t, tl } = useI18n();

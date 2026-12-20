@@ -9,7 +9,7 @@ import { useI18n } from '@/i18n';
 import { garagesIn, governorates } from '@/mocks/site';
 import { explore } from '@/routes/site';
 
-// مَوقِف | المحافظات (13:44)
+// Mawqif | Governorates (13:44)
 const { t, tl } = useI18n();
 </script>
 
