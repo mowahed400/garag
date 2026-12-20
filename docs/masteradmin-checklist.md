@@ -15,8 +15,8 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 | شاشة البداية   | 23:662 | `/`                     | `home`                       | done   |
 | تسجيل الدخول   | 23:693 | `/login`                | `login` (Fortify)            | done   |
 | التحقق الثنائي | 23:730 | `/two-factor-challenge` | `two-factor.login` (Fortify) | done   |
-| نظرة عامة      | 23:765 | `/dashboard`            | `dashboard`                  | todo   |
-| تحليلات المنصة  | 23:873 | `/analytics`            | `analytics`                  | todo   |
+| نظرة عامة      | 23:765 | `/dashboard`            | `dashboard`                  | done   |
+| تحليلات المنصة  | 23:873 | `/analytics`            | `analytics`                  | done   |
 
 ## 02 · الحسابات والتشغيل (section 23:981)
 

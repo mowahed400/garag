@@ -18,8 +18,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     $placeholder = fn (string $navKey) => ['navKey' => $navKey];
 
     // 01 · الدخول والقيادة
-    Route::inertia('dashboard', 'admin/Placeholder', $placeholder('nav.overview'))->name('dashboard');
-    Route::inertia('analytics', 'admin/Placeholder', $placeholder('nav.analytics'))->name('analytics');
+    Route::inertia('dashboard', 'admin/Overview')->name('dashboard');
+    Route::inertia('analytics', 'admin/Analytics')->name('analytics');
 
     // 02 · الحسابات والتشغيل
     Route::inertia('users', 'admin/Placeholder', $placeholder('nav.users'))->name('users.index');
@@ -30,6 +30,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // 03 · الماليات والاشتراكات
     Route::inertia('finance', 'admin/Placeholder', $placeholder('nav.finance'))->name('finance.overview');
+    Route::inertia('finance/transfers', 'admin/Placeholder', $placeholder('nav.finance'))->name('finance.transfers.index');
     Route::inertia('subscriptions', 'admin/Placeholder', $placeholder('nav.subscriptions'))->name('subscriptions.index');
     Route::inertia('invoices', 'admin/Placeholder', $placeholder('nav.invoices'))->name('invoices.index');
     Route::inertia('fines', 'admin/Placeholder', $placeholder('nav.fines'))->name('fines.index');

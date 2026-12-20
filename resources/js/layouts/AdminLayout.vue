@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { router } from '@inertiajs/vue3';
+import { computed, onUnmounted, ref } from 'vue';
 import AdminSidebar from '@/components/admin/AdminSidebar.vue';
 import AdminTopBar from '@/components/admin/AdminTopBar.vue';
 import type { Localized, TranslationKey } from '@/i18n';
@@ -13,20 +14,28 @@ const props = defineProps<{
 }>();
 
 const breadcrumbs = computed(() => props.breadcrumbs ?? []);
+
+// Mobile navigation drawer; closes whenever a page is visited.
+const navOpen = ref(false);
+const stopListening = router.on('navigate', () => (navOpen.value = false));
+onUnmounted(stopListening);
 </script>
 
 <template>
     <!--
-        Shell of every admin screen (Figma frame 1440×960: sidebar 242px +
-        workspace). The sidebar is first in the DOM, so it sits on the right
-        in Arabic (RTL) and on the left in English (LTR). The design is
-        desktop-only; below 1200px the page scrolls horizontally.
+        Shell of every admin screen. At ≥ lg it matches the Figma frame
+        (sidebar 242px + workspace); below lg the sidebar becomes a drawer.
+        The sidebar is first in the DOM, so it sits on the right in Arabic
+        (RTL) and on the left in English (LTR).
     -->
-    <div class="flex min-h-screen min-w-[1200px] bg-canvas text-ink">
-        <AdminSidebar />
+    <div class="flex min-h-screen bg-canvas text-ink">
+        <AdminSidebar v-model:open="navOpen" />
         <div class="flex min-w-0 flex-1 flex-col">
-            <AdminTopBar :breadcrumbs="breadcrumbs" />
-            <main class="flex flex-1 flex-col gap-4 p-7">
+            <AdminTopBar
+                :breadcrumbs="breadcrumbs"
+                @open-nav="navOpen = true"
+            />
+            <main class="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-7">
                 <slot />
             </main>
         </div>

@@ -164,6 +164,46 @@
     --radius-bar: 5px;
 }
 
+/*
+ * مَوقِف public website tokens (Figma page "Website", 11:630).
+ * Colors come from the nav/services layer styles; the hero, footer, map and
+ * app-card tints were sampled from the frame render.
+ */
+@theme {
+    --color-site-ink: #142b45;
+    --color-site-muted: #52677b;
+    --color-site-line: #dde7eb;
+    --color-site-surface: #f3f7f8;
+    --color-site-green: #087a4c;
+    --color-site-green-soft: #e4f5ea;
+    --color-site-green-tint: #f0faf3;
+    --color-site-green-line: #c7e8d2;
+    --color-site-green-band: #dcf3e4;
+    --color-site-mint: #aef3bd;
+    --color-site-mint-fg: #8ac69c;
+    --color-site-night: #0c2035;
+    --color-site-night-raised: #18334a;
+    --color-site-night-line: #25465a;
+    --color-site-night-fg: #b8c6d3;
+    --color-site-sky: #e8f3fc;
+    --color-site-map-land: #f0f2ee;
+    --color-site-map-water: #bcdce0;
+
+    --text-site-hero: 72px;
+    --text-site-hero--line-height: 1.12;
+    --text-site-h1: 42px;
+    --text-site-h1--line-height: 1.32;
+    --text-site-h2: 45px;
+    --text-site-h2--line-height: 1.12;
+    --text-site-lead: 19px;
+    --text-site-lead--line-height: 1.32;
+    --text-site-card: 25px;
+    --text-site-card--line-height: 1.32;
+
+    --radius-site-card: 19px;
+    --radius-site-tile: 13px;
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

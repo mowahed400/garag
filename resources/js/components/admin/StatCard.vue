@@ -14,7 +14,7 @@ withDefaults(
 <template>
     <div
         :class="[
-            'flex min-w-0 flex-1 flex-col gap-1 rounded-stat p-[15px]',
+            'flex min-w-0 flex-col gap-1 rounded-stat p-[15px]',
             dark ? 'bg-navy' : 'border border-line bg-white',
         ]"
     >

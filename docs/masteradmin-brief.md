@@ -59,6 +59,29 @@ Figma account the MCP uses). Page node 16:665.
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## K. Overview & analytics (prompt 02)
+
+- Numbers: chart value labels use the locale digits (the design shows Western digits there, e.g. "1.3", "34", while the
+  rest of the page is Arabic-Indic). Amounts in millions use `t('unit.millionIqd', { value })`.
+- Record IDs in text (VI-00631, ST-0711…) go through `TextWithIds` (DataTable does it automatically) so they never break
+  at the hyphen and stay left-to-right.
+- `finance.transfers.index` exists as a placeholder so "متابعة التحويل" already links to التحويلات وتسويات الملاك.
+- Content gap is 16px on all pages (the overview frame uses 13px).
+
+## J. Responsive (rule for every page)
+
+Figma is desktop-only (1440). At ≥ 1280px (`xl`) pages must match Figma; smaller screens adapt. Check each page at ~390,
+~768 and 1440px wide, in Arabic and English, before ticking it off.
+
+- Shell: sidebar is fixed at `lg`+; below `lg` it is a drawer opened from the top-bar menu button. Top-bar search hides
+  below `md`. Content padding `p-4 sm:p-7`.
+- `PageHeader` stacks title and actions below `sm`; actions wrap.
+- KPI rows: `StatGrid` (1 → 2 at `sm` → 4 at `xl`). Side-by-side cards: `grid gap-3 lg:grid-cols-2` (or `xl:` for dense
+  ones); multi-card rows of 3–4: `grid gap-2 sm:grid-cols-2 xl:grid-cols-4`.
+- Tables: `DataTable` scrolls horizontally below its `minWidth` (default 640px); never squash columns.
+- Filter bars, tabs and steppers wrap (`flex-wrap`). Forms: field pairs `grid gap-3 md:grid-cols-2`.
+- Auth: brand panel only at `lg`+; form padding `p-8 lg:p-[84px]`.
+
 ## I. Auth (prompt 01)
 
 - `/` شاشة البداية (`auth/Splash`) → `/login` → `/two-factor-challenge` → `/dashboard`. Layout: `AuthLayout` →

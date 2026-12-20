@@ -1,96 +1,43 @@
 <script setup lang="ts">
-import { Link, router } from '@inertiajs/vue3';
-import AppIcon from '@/components/admin/AppIcon.vue';
-import BrandMark from '@/components/admin/BrandMark.vue';
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { useCurrentUrl } from '@/composables/useCurrentUrl';
+    DialogContent,
+    DialogOverlay,
+    DialogPortal,
+    DialogRoot,
+    DialogTitle,
+} from 'reka-ui';
+import AdminNavContent from '@/components/admin/AdminNavContent.vue';
 import { useI18n } from '@/i18n';
-import type { AdminNavItem } from '@/navigation/admin';
-import { adminNav } from '@/navigation/admin';
-import { dashboard, logout } from '@/routes';
 
-const { t, dir } = useI18n();
-const { currentUrl } = useCurrentUrl();
+/** Mobile drawer state (below lg); the desktop sidebar is always visible. */
+const open = defineModel<boolean>('open', { default: false });
 
-function isActive(item: AdminNavItem): boolean {
-    const prefixes = [item.href.url, ...(item.matches ?? [])];
-
-    return prefixes.some(
-        (prefix) =>
-            currentUrl.value === prefix ||
-            currentUrl.value.startsWith(`${prefix}/`),
-    );
-}
-
-function signOut(): void {
-    router.flushAll();
-    router.post(logout().url);
-}
+const { t } = useI18n();
 </script>
 
 <template>
-    <!-- التنقل الرئيسي (Figma 27:4405) -->
+    <!-- Desktop (≥ lg): fixed 242px sidebar, as in the design -->
     <aside
-        class="sticky top-0 flex h-screen w-[242px] shrink-0 flex-col gap-3 overflow-y-auto border-e border-line bg-white p-4"
-        :aria-label="t('shell.mainNav')"
+        class="sticky top-0 hidden h-screen w-[242px] shrink-0 overflow-y-auto border-e border-line bg-white lg:block"
     >
-        <!-- رأس القائمة -->
-        <Link :href="dashboard()" class="self-start p-1">
-            <BrandMark />
-        </Link>
-
-        <nav
-            v-for="group in adminNav"
-            :key="group.label"
-            class="flex flex-col gap-0.5"
-        >
-            <p class="text-caption leading-[17px] font-bold text-ink-muted">
-                {{ t(group.label) }}
-            </p>
-            <Link
-                v-for="item in group.items"
-                :key="item.label"
-                :href="item.href"
-                :class="[
-                    'flex items-center gap-[9px] rounded-chip px-[9px] py-1.5 text-label transition-colors',
-                    isActive(item)
-                        ? 'bg-brand-soft font-extrabold text-brand'
-                        : 'font-medium text-ink hover:bg-canvas',
-                ]"
-                :aria-current="isActive(item) ? 'page' : undefined"
-            >
-                <AppIcon :name="item.icon" />
-                <span class="min-w-0 flex-1">{{ t(item.label) }}</span>
-            </Link>
-        </nav>
-
-        <!-- حساب الإدارة -->
-        <DropdownMenu :dir="dir">
-            <DropdownMenuTrigger
-                class="flex w-full flex-col items-start gap-[3px] rounded-control bg-canvas p-2.5 text-start"
-            >
-                <span class="text-label font-bold text-ink">
-                    {{ t('shell.adminName') }}
-                </span>
-                <span
-                    class="text-caption leading-[17px] font-medium text-ink-muted"
-                >
-                    {{ t('shell.adminScope') }}
-                </span>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" class="w-[208px]">
-                <DropdownMenuItem
-                    class="text-label font-bold text-ink"
-                    @select="signOut"
-                >
-                    {{ t('shell.logout') }}
-                </DropdownMenuItem>
-            </DropdownMenuContent>
-        </DropdownMenu>
+        <AdminNavContent />
     </aside>
+
+    <!-- Mobile / tablet (< lg): the same navigation in a drawer at the start edge -->
+    <DialogRoot v-model:open="open">
+        <DialogPortal>
+            <DialogOverlay
+                class="fixed inset-0 z-40 bg-navy/40 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden"
+            />
+            <DialogContent
+                class="fixed inset-y-0 start-0 z-50 w-[260px] max-w-[85vw] overflow-y-auto border-e border-line bg-white shadow-lg data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden"
+                :aria-describedby="undefined"
+            >
+                <DialogTitle class="sr-only">{{
+                    t('shell.mainNav')
+                }}</DialogTitle>
+                <AdminNavContent />
+            </DialogContent>
+        </DialogPortal>
+    </DialogRoot>
 </template>
