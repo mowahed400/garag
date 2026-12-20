@@ -44,13 +44,13 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 | إضافة كراج (step 1)                                | 23:1522 | `/garages/create`                    | `garages.create`           | done   |
 | إضافة كراج · اختيار الاشتراك                        | 25:2176 | `/garages/create/plan`               | `garages.create.plan`      | done   |
 | إضافة كراج · مراجعة البيانات                       | 25:2361 | `/garages/create/review`             | `garages.create.review`    | done   |
-| الفريق والمراقبون (tab كل الفريق)                  | 23:1630 | `/team`                              | `team.index`               | todo   |
-| الفريق والمراقبون · موظفو الكراج                   | 25:2545 | `/team/garage-staff`                 | `team.staff`               | todo   |
-| الفريق والمراقبون · المراقبون                      | 25:2786 | `/team/supervisors`                  | `team.supervisors`         | todo   |
-| ملف عضو الفريق                                     | 23:1738 | `/team/{member}`                     | `team.show`                | todo   |
-| محطات الوقود (title "دليل البانزينخانات", flagged) | 31:1988 | `/fuel-stations`                     | `fuel-stations.index`      | todo   |
-| تفاصيل محطة وقود                                   | 31:2184 | `/fuel-stations/{station}`           | `fuel-stations.show`       | todo   |
-| إضافة محطة وقود                                    | 31:2380 | `/fuel-stations/create`              | `fuel-stations.create`     | todo   |
+| الفريق والمراقبون (tab كل الفريق)                  | 23:1630 | `/team`                              | `team.index`               | done   |
+| الفريق والمراقبون · موظفو الكراج                   | 25:2545 | `/team/garage-staff`                 | `team.staff`               | done   |
+| الفريق والمراقبون · المراقبون                      | 25:2786 | `/team/supervisors`                  | `team.supervisors`         | done   |
+| ملف عضو الفريق                                     | 23:1738 | `/team/{member}`                     | `team.show`                | done   |
+| محطات الوقود (title "دليل البانزينخانات", flagged) | 31:1988 | `/fuel-stations`                     | `fuel-stations.index`      | done   |
+| تفاصيل محطة وقود                                   | 31:2184 | `/fuel-stations/{station}`           | `fuel-stations.show`       | done   |
+| إضافة محطة وقود                                    | 31:2380 | `/fuel-stations/create`              | `fuel-stations.create`     | done   |
 
 ## 03 · الماليات والاشتراكات (section 23:1846)
 

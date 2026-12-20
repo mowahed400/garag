@@ -7,6 +7,8 @@ const props = defineProps<{
     options: SelectOption[];
     /** Shown (muted) while no option is chosen. */
     placeholder?: string;
+    /** 30px field with 15px text (weekly hours rows). */
+    compact?: boolean;
 }>();
 const model = defineModel<string>();
 
@@ -25,11 +27,15 @@ const selectedLabel = computed(
         picker, keyboard and screen-reader support stay intact.
     -->
     <div
-        class="relative flex min-w-0 rounded-chip border border-line bg-canvas p-2 focus-within:border-brand has-[[aria-invalid=true]]:border-danger"
+        :class="[
+            'relative flex min-w-0 rounded-chip border border-line bg-canvas focus-within:border-brand has-[[aria-invalid=true]]:border-danger',
+            compact ? 'px-2 py-[4px]' : 'p-2',
+        ]"
     >
         <span
             :class="[
-                'truncate text-body font-medium',
+                'truncate font-medium',
+                compact ? 'text-control' : 'text-body',
                 selectedLabel ? 'text-ink' : 'text-ink-muted',
             ]"
             aria-hidden="true"

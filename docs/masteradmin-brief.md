@@ -40,7 +40,9 @@ Figma account the MCP uses). Page node 16:665.
 ## E. Not designed (render the button/tab but leave it inactive, and list it in the summary)
 
 إضافة جهة، إضافة عضو، تعديل بيانات المحطة (may reuse the إضافة محطة form)، تعديل الفريق، تذكرة جديدة، إضافة مسؤول، tabs تعيينات المسؤولين / الأمان.
-(تعديل الكراج was on this list; since prompt 05 it opens the إضافة كراج wizard prefilled, see N.)
+(تعديل الكراج was on this list; since prompt 05 it opens the إضافة كراج wizard prefilled, see N. تعديل بيانات المحطة
+is live since prompt 06 and reuses the إضافة محطة وقود form, see O. "تعديل الفريق" is labelled "تعديل التعيين" in the
+ملف عضو الفريق frame and stays inactive.)
 
 ## F. Per-page workflow (every session)
 
@@ -59,6 +61,30 @@ Figma account the MCP uses). Page node 16:665.
 - `resources/js/i18n/`: `ar.ts` (source of truth), `en.ts` (same keys), `useI18n()` with `t()`, `n()`
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
+
+## O. Team and fuel stations (prompt 06)
+
+- Built from `design/الفريق والمراقبون*.png`, `ملف عضو الفريق.png`, `محطات الوقود.png`, `تفاصيل محطة وقود.png`,
+  `إضافة محطة وقود.png` plus the layer dump; checked with full-page screenshots at 1440/768/390, ar and en.
+- Team: `team.index|staff|supervisors` → `admin/team/Index` with `tab` (`all|staff|supervisors`); rows open
+  `team.show` (`/team/{member}`, ids like IN-032). Only حسن جاسم (IN-032) has a designed profile; other members show
+  their header from the list plus a "limited demo data" box (as for users). Unknown ids matching the pattern show a
+  "not found" placeholder. Inactive: إضافة عضو, تعديل التعيين.
+- Title: the Figma layer reads "دليل البانزيخانات" (no ن after ي), not "البانزينخانات" as in the prompt; the Figma
+  spelling is kept, also in "اسم البانزيخانة". Nav/breadcrumb stay "محطات الوقود".
+- Fuel: `fuel-stations.show` for `mansour|shatt|mosul`; `fuel-stations.create` is إضافة محطة وقود, and with
+  `?station=<slug>` it is تعديل بيانات المحطة (prefilled, own title/subtitle written by us; unknown slug → 404).
+  "Open now" and the KPIs are computed against the design's fixed preview moment (السبت ١٠:٣٠, توقيت بغداد).
+- Form (front-end only): a new station starts empty (like the garage wizard). Required: name, governorate, area,
+  address, at least one fuel, and for each "يعمل" day valid HH:MM times. Each day's التشغيل is يعمل / ٢٤ ساعة / مغلق;
+  the last two disable that day's times. Save shows an error toast + focuses the first invalid field, or a success toast.
+- Spacing differs per table in the design, so DataTable has variants: default (5px gaps), `largeHeader` (tab tables:
+  44px header with 16px labels, 8px gaps), `roomy` (fuel directory: 34px header, 48px rows, 7px gaps), `compact`
+  (weekly hours: 32px header, 36px rows, 4px gaps). SectionCard gained `snug` (4px gaps) and `largeSubtitle`.
+- Other component additions: StatCard `soft` + `large` (tab summary cards), StatGrid `columns` (3 or 4), FormInput /
+  FormSelect `compact` (30px), ChoiceOption `highlight` (off for the fuel checkboxes), `time()` in `useI18n`.
+- Known difference: إضافة محطة وقود is ~24px taller than the 960 frame because the content gap is 16px (this frame uses
+  13px; see K).
 
 ## N. Add / edit garage wizard (prompt 05)
 

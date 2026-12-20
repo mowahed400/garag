@@ -19,14 +19,14 @@ use Inertia\Inertia;
 Route::middleware(['auth', 'verified'])->group(function () {
     $placeholder = fn (string $navKey) => ['navKey' => $navKey];
 
-    // 01 · الدخول والقيادة
+    // 01 · Access & overview
     Route::inertia('dashboard', 'admin/Overview')->name('dashboard');
     Route::inertia('analytics', 'admin/Analytics')->name('analytics');
 
-    // 02 · الحسابات والتشغيل
+    // 02 · Accounts & operations
     Route::inertia('users', 'admin/users/Index')->name('users.index');
 
-    // ملف المستخدم: one page, one route per tab (النشاط is the default).
+    // User profile: one page, one route per tab (activity is the default).
     $userTabs = [
         'show' => '',
         'vehicles' => '/vehicles',
@@ -43,8 +43,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     }
     Route::inertia('companies', 'admin/companies/Index')->name('companies.index');
     Route::inertia('garages', 'admin/garages/Index')->name('garages.index');
-    // إضافة كراج: three-step wizard (front-end state only). ?garage=<slug>
-    // turns it into تعديل الكراج, prefilled from that garage's mock data.
+    // Add garage: three-step wizard (front-end state only). ?garage=<slug>
+    // turns it into Edit garage, prefilled from that garage's mock data.
     $wizardSteps = ['create' => ['', 'details'], 'create.plan' => ['/plan', 'plan'], 'create.review' => ['/review', 'review']];
     foreach ($wizardSteps as $name => [$suffix, $step]) {
         Route::get("garages/create{$suffix}", function (Request $request) use ($step) {
@@ -55,7 +55,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         })->name("garages.{$name}");
     }
 
-    // تفاصيل الكراج: كراج المنصور only, one route per tab (نظرة عامة is the default).
+    // Garage details: Mansour garage only, one route per tab (overview is the default).
     $garageTabs = [
         'show' => ['', 'overview'],
         'income' => ['/income', 'income'],
@@ -71,21 +71,41 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ]))->where('garage', 'mansour')->name("garages.{$name}");
     }
 
-    // ملف كراج: one template, four garages.
+    // Garage profile: one template, four garages.
     Route::get('garages/{garage}/profile', fn (string $garage) => Inertia::render('admin/garages/Profile', [
         'garage' => $garage,
     ]))->where('garage', 'karrada|jadriya|shatt|nahr')->name('garages.profile');
-    Route::inertia('fuel-stations', 'admin/Placeholder', $placeholder('nav.fuelStations'))->name('fuel-stations.index');
-    Route::inertia('team', 'admin/Placeholder', $placeholder('nav.team'))->name('team.index');
+    // Fuel stations directory → station details; Add fuel station doubles as
+    // Edit station with ?station=<slug> (front-end only form).
+    $stations = ['mansour', 'shatt', 'mosul'];
+    Route::inertia('fuel-stations', 'admin/fuel-stations/Index')->name('fuel-stations.index');
+    Route::get('fuel-stations/create', function (Request $request) use ($stations) {
+        $station = $request->query('station');
+        abort_unless($station === null || in_array($station, $stations, true), 404);
 
-    // 03 · الماليات والاشتراكات
+        return Inertia::render('admin/fuel-stations/Form', ['station' => $station]);
+    })->name('fuel-stations.create');
+    Route::get('fuel-stations/{station}', fn (string $station) => Inertia::render('admin/fuel-stations/Show', [
+        'station' => $station,
+    ]))->whereIn('station', $stations)->name('fuel-stations.show');
+
+    // Team & supervisors: one page, one route per tab (all team is the default).
+    $teamTabs = ['index' => ['', 'all'], 'staff' => ['/garage-staff', 'staff'], 'supervisors' => ['/supervisors', 'supervisors']];
+    foreach ($teamTabs as $name => [$suffix, $tab]) {
+        Route::inertia("team{$suffix}", 'admin/team/Index', ['tab' => $tab])->name("team.{$name}");
+    }
+    Route::get('team/{member}', fn (string $member) => Inertia::render('admin/team/Show', [
+        'memberId' => $member,
+    ]))->where('member', '[A-Z]{2}-[0-9]{3}')->name('team.show');
+
+    // 03 · Finance & subscriptions
     Route::inertia('finance', 'admin/Placeholder', $placeholder('nav.finance'))->name('finance.overview');
     Route::inertia('finance/transfers', 'admin/Placeholder', $placeholder('nav.finance'))->name('finance.transfers.index');
     Route::inertia('subscriptions', 'admin/Placeholder', $placeholder('nav.subscriptions'))->name('subscriptions.index');
     Route::inertia('invoices', 'admin/Placeholder', $placeholder('nav.invoices'))->name('invoices.index');
     Route::inertia('fines', 'admin/Placeholder', $placeholder('nav.fines'))->name('fines.index');
 
-    // 04 · الدعم والاتصالات والإدارة
+    // 04 · Support, communications & administration
     Route::inertia('support', 'admin/Placeholder', $placeholder('nav.support'))->name('support.index');
     Route::inertia('messages', 'admin/Placeholder', $placeholder('nav.messages'))->name('messages.index');
     Route::inertia('roles', 'admin/Placeholder', $placeholder('nav.roles'))->name('roles.index');

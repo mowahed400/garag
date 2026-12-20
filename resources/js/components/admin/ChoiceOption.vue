@@ -16,8 +16,10 @@ const props = withDefaults(
         name?: string;
         /** 30px rows (عقد الكراج) instead of 40px. */
         compact?: boolean;
+        /** Checked rows turn brand-soft (off in the add-fuel-station form). */
+        highlight?: boolean;
     }>(),
-    { type: 'radio', compact: false },
+    { type: 'radio', compact: false, highlight: true },
 );
 
 const model = defineModel<string | boolean>();
@@ -39,7 +41,9 @@ function onChange(event: Event) {
         :class="[
             'flex cursor-pointer items-center gap-2.5 rounded-chip px-2.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/40',
             compact ? 'py-1' : 'py-[9px]',
-            checked ? 'bg-brand-soft' : 'bg-canvas hover:bg-line/50',
+            checked && highlight
+                ? 'bg-brand-soft'
+                : 'bg-canvas hover:bg-line/50',
         ]"
     >
         <input

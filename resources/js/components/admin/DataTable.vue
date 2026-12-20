@@ -25,8 +25,20 @@ const props = withDefaults(
         rowKey?: keyof Row;
         /** Below this width the table scrolls horizontally (responsive). */
         minWidth?: string;
+        /** 44px header with 16px labels and 8px row gaps (team tabs). */
+        largeHeader?: boolean;
+        /** 36px rows, a 32px header and 4px gaps (weekly hours). */
+        compact?: boolean;
+        /** 48px rows, a 34px header and 7px gaps (fuel station directory). */
+        roomy?: boolean;
     }>(),
-    { striped: true, minWidth: '640px' },
+    {
+        striped: true,
+        minWidth: '640px',
+        largeHeader: false,
+        compact: false,
+        roomy: false,
+    },
 );
 
 function key(row: Row, index: number): string | number {
@@ -39,20 +51,39 @@ function key(row: Row, index: number): string | number {
         <div class="-mx-1 overflow-x-auto px-1">
             <div
                 role="table"
-                class="flex w-full flex-col gap-[5px]"
+                :class="[
+                    'flex w-full flex-col',
+                    largeHeader
+                        ? 'gap-2'
+                        : roomy
+                          ? 'gap-[7px]'
+                          : compact
+                            ? 'gap-1'
+                            : 'gap-[5px]',
+                ]"
                 :style="{ minWidth }"
             >
                 <!-- رأس الجدول -->
                 <div
                     role="row"
-                    class="flex min-h-9 items-center gap-[9px] rounded-row bg-canvas p-2"
+                    :class="[
+                        'flex items-center gap-[9px] rounded-row bg-canvas px-2',
+                        largeHeader
+                            ? 'min-h-11 py-2'
+                            : compact
+                              ? 'min-h-8 py-1.5'
+                              : roomy
+                                ? 'min-h-[34px] py-2'
+                                : 'min-h-9 py-2',
+                    ]"
                 >
                     <div
                         v-for="column in columns"
                         :key="column.key"
                         role="columnheader"
                         :class="[
-                            'min-w-0 flex-1 text-small font-medium text-ink-muted',
+                            'min-w-0 flex-1 font-medium text-ink-muted',
+                            largeHeader ? 'text-body' : 'text-small',
                             column.class,
                         ]"
                     >
@@ -67,7 +98,12 @@ function key(row: Row, index: number): string | number {
                     role="row"
                     :href="rowHref?.(row)"
                     :class="[
-                        'flex min-h-[42px] items-center gap-[9px] rounded-row p-2 text-control text-ink',
+                        'flex items-center gap-[9px] rounded-row px-2 text-control text-ink',
+                        compact
+                            ? 'min-h-9 py-1'
+                            : roomy
+                              ? 'min-h-12 py-2'
+                              : 'min-h-[42px] py-2',
                         striped && index % 2 === 1 && 'bg-canvas',
                         rowHref?.(row) &&
                             'transition-colors hover:bg-brand-soft',

@@ -78,6 +78,11 @@ export function useI18n() {
         ).format(typeof value === 'string' ? new Date(value) : value);
     }
 
+    /** "07:00" → 24-hour time with the locale's digits (Arabic-Indic in ar). */
+    function time(hhmm: string): string {
+        return hhmm.replace(/\d/g, (digit) => n(Number(digit)));
+    }
+
     /** Pick the current language from a bilingual value. */
     function tl(value: Localized | string): string {
         return typeof value === 'string' ? value : value[locale.value];
@@ -91,5 +96,5 @@ export function useI18n() {
         );
     }
 
-    return { locale, dir, t, n, money, date, tl, setLocale };
+    return { locale, dir, t, n, money, date, time, tl, setLocale };
 }
