@@ -12,14 +12,19 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     *
+     * Public registration is disabled, so this creates the single master
+     * admin account. Credentials come from ADMIN_EMAIL / ADMIN_PASSWORD.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::updateOrCreate(
+            ['email' => env('ADMIN_EMAIL', 'admin@garajy.test')],
+            [
+                'name' => env('ADMIN_NAME', 'مسؤول المنصة'),
+                'password' => env('ADMIN_PASSWORD', 'password'),
+                'email_verified_at' => now(),
+            ],
+        );
     }
 }

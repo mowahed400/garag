@@ -1,4 +1,4 @@
-import { createInertiaApp } from '@inertiajs/vue3';
+import { createInertiaApp, router } from '@inertiajs/vue3';
 import { initializeTheme } from '@/composables/useAppearance';
 import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
@@ -40,3 +40,11 @@ initializeTheme();
 
 // This will listen for flash toast data from the server...
 initializeFlashToast();
+
+// Keep <html lang/dir> in sync when the language switch changes the locale
+// without a full page load (Blade only sets them on the first visit).
+router.on('navigate', (event) => {
+    const { locale, dir } = event.detail.page.props;
+    document.documentElement.lang = locale;
+    document.documentElement.dir = dir;
+});
