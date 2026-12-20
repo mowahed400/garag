@@ -10,6 +10,7 @@ import SectionCard from '@/components/admin/SectionCard.vue';
 import StatusBadge from '@/components/admin/StatusBadge.vue';
 import { useI18n } from '@/i18n';
 import { memberProfiles, teamMembers } from '@/mocks/team';
+import { create } from '@/routes/team';
 
 /**
  * Team member profile (Figma 23:1738). Only Hassan Jassim (IN-032) is designed;
@@ -100,9 +101,9 @@ const visitRows = computed(() =>
                 })
             "
         >
-            <!-- Edit assignment: not designed as a screen -->
+            <!-- Edit assignment: the add-member form, prefilled -->
             <template #actions>
-                <AdminButton inactive>
+                <AdminButton :href="create({ query: { member: member.id } })">
                     {{ t('team.profile.editAssignment') }}
                 </AdminButton>
             </template>

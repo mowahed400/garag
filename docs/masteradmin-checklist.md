@@ -48,6 +48,7 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 | الفريق والمراقبون · موظفو الكراج                   | 25:2545 | `/team/garage-staff`                 | `team.staff`               | done   |
 | الفريق والمراقبون · المراقبون                      | 25:2786 | `/team/supervisors`                  | `team.supervisors`         | done   |
 | ملف عضو الفريق                                     | 23:1738 | `/team/{member}`                     | `team.show`                | done   |
+| إضافة عضو / تعديل التعيين (not in Figma)           | —       | `/team/create` (`?member=`)          | `team.create`              | done   |
 | محطات الوقود (title "دليل البانزينخانات", flagged) | 31:1988 | `/fuel-stations`                     | `fuel-stations.index`      | done   |
 | تفاصيل محطة وقود                                   | 31:2184 | `/fuel-stations/{station}`           | `fuel-stations.show`       | done   |
 | إضافة محطة وقود                                    | 31:2380 | `/fuel-stations/create`              | `fuel-stations.create`     | done   |

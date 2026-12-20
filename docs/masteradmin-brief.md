@@ -39,10 +39,10 @@ Figma account the MCP uses). Page node 16:665.
 
 ## E. Not designed (render the button/tab but leave it inactive, and list it in the summary)
 
-إضافة جهة، إضافة عضو، تعديل بيانات المحطة (may reuse the إضافة محطة form)، تعديل الفريق، تذكرة جديدة، إضافة مسؤول، tabs تعيينات المسؤولين / الأمان.
+إضافة جهة، تذكرة جديدة، إضافة مسؤول، tabs تعيينات المسؤولين / الأمان.
 (تعديل الكراج was on this list; since prompt 05 it opens the إضافة كراج wizard prefilled, see N. تعديل بيانات المحطة
-is live since prompt 06 and reuses the إضافة محطة وقود form, see O. "تعديل الفريق" is labelled "تعديل التعيين" in the
-ملف عضو الفريق frame and stays inactive.)
+is live since prompt 06 and reuses the إضافة محطة وقود form; إضافة عضو and تعديل التعيين (the prompt's "تعديل الفريق")
+were built on request without a Figma frame, see O.)
 
 ## F. Per-page workflow (every session)
 
@@ -69,7 +69,13 @@ is live since prompt 06 and reuses the إضافة محطة وقود form, see O.
 - Team: `team.index|staff|supervisors` → `admin/team/Index` with `tab` (`all|staff|supervisors`); rows open
   `team.show` (`/team/{member}`, ids like IN-032). Only حسن جاسم (IN-032) has a designed profile; other members show
   their header from the list plus a "limited demo data" box (as for users). Unknown ids matching the pattern show a
-  "not found" placeholder. Inactive: إضافة عضو, تعديل التعيين.
+  "not found" placeholder.
+- إضافة عضو / تعديل التعيين (not in Figma, built on the user's request): `team.create` → `admin/team/Form` (`/team/create`,
+  `?member=<id>` = edit, prefilled from the list; unknown id → 404). Same patterns as إضافة محطة وقود: two cards
+  (بيانات العضو: name, ID read-only, mobile, governorate, account status · الدور والتعيين: role radios موظف/مدير/مراقب,
+  then الكراج select for staff or مسار الجولة + النطاق for supervisors, shift start/end). Required: name, governorate,
+  role, garage or route, valid shift ending after it starts; mobile optional but must be 07xxxxxxxxx. Saving = toast.
+  All copy is ours (ar + en).
 - Title: the Figma layer reads "دليل البانزيخانات" (no ن after ي), not "البانزينخانات" as in the prompt; the Figma
   spelling is kept, also in "اسم البانزيخانة". Nav/breadcrumb stay "محطات الوقود".
 - Fuel: `fuel-stations.show` for `mansour|shatt|mosul`; `fuel-stations.create` is إضافة محطة وقود, and with

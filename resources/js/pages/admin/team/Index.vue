@@ -15,7 +15,7 @@ import StatusBadge from '@/components/admin/StatusBadge.vue';
 import TabNav from '@/components/admin/TabNav.vue';
 import { useI18n } from '@/i18n';
 import { teamKpis as kpi, teamMembers, teamStatus } from '@/mocks/team';
-import { index, show, staff, supervisors } from '@/routes/team';
+import { create, index, show, staff, supervisors } from '@/routes/team';
 
 /**
  * Team & supervisors: all team (23:1630), garage staff (25:2545),
@@ -106,9 +106,8 @@ const tableTitle = computed(
     <Head :title="t('nav.team')" />
 
     <PageHeader :title="t('nav.team')" :subtitle="t('team.subtitle')">
-        <!-- Add member: not designed as a screen -->
         <template #actions>
-            <AdminButton inactive>{{ t('team.add') }}</AdminButton>
+            <AdminButton :href="create()">{{ t('team.add') }}</AdminButton>
         </template>
     </PageHeader>
 

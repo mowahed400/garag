@@ -94,6 +94,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     foreach ($teamTabs as $name => [$suffix, $tab]) {
         Route::inertia("team{$suffix}", 'admin/team/Index', ['tab' => $tab])->name("team.{$name}");
     }
+    // Add member; ?member=<id> turns it into Edit assignment (front-end only form).
+    $members = ['SP-014', 'IN-032', 'OP-062', 'OP-081'];
+    Route::get('team/create', function (Request $request) use ($members) {
+        $member = $request->query('member');
+        abort_unless($member === null || in_array($member, $members, true), 404);
+
+        return Inertia::render('admin/team/Form', ['memberId' => $member]);
+    })->name('team.create');
     Route::get('team/{member}', fn (string $member) => Inertia::render('admin/team/Show', [
         'memberId' => $member,
     ]))->where('member', '[A-Z]{2}-[0-9]{3}')->name('team.show');
