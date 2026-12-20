@@ -43,5 +43,6 @@ withDefaults(
         >
             {{ hint }}
         </p>
+        <slot />
     </div>
 </template>

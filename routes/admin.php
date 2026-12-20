@@ -40,8 +40,30 @@ Route::middleware(['auth', 'verified'])->group(function () {
             'tab' => $tab === 'show' ? 'activity' : $tab,
         ]))->where('user', 'U-[0-9]+')->name("users.{$tab}");
     }
-    Route::inertia('companies', 'admin/Placeholder', $placeholder('nav.companies'))->name('companies.index');
-    Route::inertia('garages', 'admin/Placeholder', $placeholder('nav.garages'))->name('garages.index');
+    Route::inertia('companies', 'admin/companies/Index')->name('companies.index');
+    Route::inertia('garages', 'admin/garages/Index')->name('garages.index');
+    Route::inertia('garages/create', 'admin/Placeholder', $placeholder('nav.garages'))->name('garages.create');
+
+    // تفاصيل الكراج: كراج المنصور only, one route per tab (نظرة عامة is the default).
+    $garageTabs = [
+        'show' => ['', 'overview'],
+        'income' => ['/income', 'income'],
+        'vehicles' => ['/vehicles', 'vehicles'],
+        'vehicles.history' => ['/vehicles/history', 'vehicles-history'],
+        'staff' => ['/staff', 'staff'],
+        'billing' => ['/billing', 'billing'],
+    ];
+    foreach ($garageTabs as $name => [$suffix, $tab]) {
+        Route::get("garages/{garage}{$suffix}", fn (string $garage) => Inertia::render('admin/garages/Show', [
+            'garage' => $garage,
+            'tab' => $tab,
+        ]))->where('garage', 'mansour')->name("garages.{$name}");
+    }
+
+    // ملف كراج: one template, four garages.
+    Route::get('garages/{garage}/profile', fn (string $garage) => Inertia::render('admin/garages/Profile', [
+        'garage' => $garage,
+    ]))->where('garage', 'karrada|jadriya|shatt|nahr')->name('garages.profile');
     Route::inertia('fuel-stations', 'admin/Placeholder', $placeholder('nav.fuelStations'))->name('fuel-stations.index');
     Route::inertia('team', 'admin/Placeholder', $placeholder('nav.team'))->name('team.index');
 

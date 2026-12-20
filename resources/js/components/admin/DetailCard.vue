@@ -6,14 +6,33 @@ export type DetailRow = {
     value: string;
     /** e.g. 'ltr' for phone numbers and e-mails. */
     dir?: 'ltr' | 'rtl';
+    /** 'danger' for negative values such as "لا" in equipment lists. */
+    tone?: 'danger';
 };
 
-defineProps<{ title: string; rows: DetailRow[] }>();
+withDefaults(
+    defineProps<{
+        title?: string;
+        rows: DetailRow[];
+        /** Garage profiles use regular-weight values; user profiles bold. */
+        plain?: boolean;
+        /** Render without its own card (inside another card). */
+        bare?: boolean;
+    }>(),
+    { plain: false, bare: false },
+);
 </script>
 
 <template>
     <!-- Profile/detail card: label at the start, value at the end -->
-    <SectionCard :title="title" class="flex-1">
+    <component
+        :is="bare ? 'div' : SectionCard"
+        :title="bare ? undefined : title"
+        :class="bare ? 'flex flex-col gap-[9px]' : 'flex-1'"
+    >
+        <h3 v-if="bare && title" class="text-title font-extrabold text-ink">
+            {{ title }}
+        </h3>
         <dl class="flex flex-col gap-[9px]">
             <div
                 v-for="row in rows"
@@ -26,12 +45,18 @@ defineProps<{ title: string; rows: DetailRow[] }>();
                     {{ row.label }}
                 </dt>
                 <dd
-                    class="min-w-0 flex-1 text-end text-body font-bold text-ink"
+                    :class="[
+                        'min-w-0 flex-1 text-end',
+                        plain
+                            ? 'text-control font-medium'
+                            : 'text-body font-bold',
+                        row.tone === 'danger' ? 'text-danger' : 'text-ink',
+                    ]"
                 >
                     <bdi :dir="row.dir">{{ row.value }}</bdi>
                 </dd>
             </div>
         </dl>
         <slot />
-    </SectionCard>
+    </component>
 </template>

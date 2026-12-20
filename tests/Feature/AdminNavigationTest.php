@@ -47,4 +47,18 @@ class AdminNavigationTest extends TestCase
 
         $this->get('/users/not-an-id')->assertNotFound();
     }
+
+    public function test_garage_details_tabs_and_profiles_render()
+    {
+        $this->actingAs(User::factory()->create());
+
+        foreach (['show', 'income', 'vehicles', 'vehicles.history', 'staff', 'billing'] as $tab) {
+            $this->get(route("garages.{$tab}", 'mansour'))->assertOk();
+        }
+        foreach (['karrada', 'jadriya', 'shatt', 'nahr'] as $garage) {
+            $this->get(route('garages.profile', $garage))->assertOk();
+        }
+
+        $this->get('/garages/unknown')->assertNotFound();
+    }
 }

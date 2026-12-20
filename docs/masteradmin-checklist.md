@@ -29,18 +29,18 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 | ملف المستخدم · الغرامات                            | 23:6083 | `/users/{user}/fines`                | `users.fines`              | done   |
 | ملف المستخدم · الاشتراكات                           | 23:6305 | `/users/{user}/subscriptions`        | `users.subscriptions`      | done   |
 | ملف المستخدم · المدفوعات                           | 23:6494 | `/users/{user}/payments`             | `users.payments`           | done   |
-| الشركات والبلديات                                  | 23:1198 | `/companies`                         | `companies.index`          | todo   |
-| الكراجات                                           | 23:1306 | `/garages`                           | `garages.index`            | todo   |
-| تفاصيل الكراج (tab نظرة عامة)                      | 23:1414 | `/garages/{garage}`                  | `garages.show`             | todo   |
-| تفاصيل الكراج · الدخل                              | 25:1179 | `/garages/{garage}/income`           | `garages.income`           | todo   |
-| تفاصيل الكراج · المركبات الحالية                   | 37:2702 | `/garages/{garage}/vehicles`         | `garages.vehicles`         | todo   |
-| تفاصيل الكراج · سجل المركبات السابقة               | 25:1448 | `/garages/{garage}/vehicles/history` | `garages.vehicles.history` | todo   |
-| تفاصيل الكراج · الموظفون والمراقبون                | 25:1702 | `/garages/{garage}/staff`            | `garages.staff`            | todo   |
-| تفاصيل الكراج · الاشتراك والفواتير                  | 25:1940 | `/garages/{garage}/billing`          | `garages.billing`          | todo   |
-| ملف كراج الكرادة                                   | 25:5097 | `/garages/karrada/profile`           | `garages.profile`          | todo   |
-| ملف كراج الجادرية                                  | 25:5342 | `/garages/jadriya/profile`           | `garages.profile`          | todo   |
-| ملف كراج الشط                                      | 25:5587 | `/garages/shatt/profile`             | `garages.profile`          | todo   |
-| ملف كراج النهر                                     | 25:5826 | `/garages/nahr/profile`              | `garages.profile`          | todo   |
+| الشركات والبلديات                                  | 23:1198 | `/companies`                         | `companies.index`          | done   |
+| الكراجات                                           | 23:1306 | `/garages`                           | `garages.index`            | done   |
+| تفاصيل الكراج (tab نظرة عامة)                      | 23:1414 | `/garages/mansour`                   | `garages.show`             | done   |
+| تفاصيل الكراج · الدخل                              | 25:1179 | `/garages/{garage}/income`           | `garages.income`           | done   |
+| تفاصيل الكراج · المركبات الحالية                   | 37:2702 | `/garages/{garage}/vehicles`         | `garages.vehicles`         | done   |
+| تفاصيل الكراج · سجل المركبات السابقة               | 25:1448 | `/garages/{garage}/vehicles/history` | `garages.vehicles.history` | done   |
+| تفاصيل الكراج · الموظفون والمراقبون                | 25:1702 | `/garages/{garage}/staff`            | `garages.staff`            | done   |
+| تفاصيل الكراج · الاشتراك والفواتير                  | 25:1940 | `/garages/{garage}/billing`          | `garages.billing`          | done   |
+| ملف كراج الكرادة                                   | 25:5097 | `/garages/karrada/profile`           | `garages.profile`          | done   |
+| ملف كراج الجادرية                                  | 25:5342 | `/garages/jadriya/profile`           | `garages.profile`          | done   |
+| ملف كراج الشط                                      | 25:5587 | `/garages/shatt/profile`             | `garages.profile`          | done   |
+| ملف كراج النهر                                     | 25:5826 | `/garages/nahr/profile`              | `garages.profile`          | done   |
 | إضافة كراج (step 1)                                | 23:1522 | `/garages/create`                    | `garages.create`           | todo   |
 | إضافة كراج · اختيار الاشتراك                        | 25:2176 | `/garages/create/plan`               | `garages.create.plan`      | todo   |
 | إضافة كراج · مراجعة البيانات                       | 25:2361 | `/garages/create/review`             | `garages.create.review`    | todo   |

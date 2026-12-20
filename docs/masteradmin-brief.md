@@ -59,6 +59,18 @@ Figma account the MCP uses). Page node 16:665.
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## M. Companies & garages (prompt 04)
+
+- `design/*.png`: frame exports supplied by the user (Figma calls exhausted). Garage photos are cropped from them into
+  `resources/js/assets/garages/`; the street map is redrawn as SVG (`MapPreview`) so its label translates.
+- The saved metadata dump prints rows already in reading order: do not reverse them again (filters went wrong once).
+- تفاصيل الكراج exists for كراج المنصور only (`garages.show|income|vehicles|vehicles.history|staff|billing`,
+  `{garage}=mansour`); the other four rows open `garages.profile` (`karrada|jadriya|shatt|nahr`).
+- Design inconsistencies kept as designed: all four profiles show the same operating profile (مفتوح، ٦٠ موقفاً، علي ناصر)
+  even for الشط (قيد الاعتماد) and النهر (موقوف); the list shows الكرادة 56/80 while branch cards say 80.
+- Inactive: إضافة جهة (not designed), تعديل الكراج (to reuse the add-garage form in prompt 05).
+- `garages.create` is a placeholder until prompt 05.
+
 ## L. Users (prompt 03)
 
 - Figma calls: the Starter plan limit was reached; screens are built from `docs/figma/masteradmin-page-16-665.xml`
