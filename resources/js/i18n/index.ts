@@ -7,6 +7,9 @@ import en from './en';
 export type Locale = 'ar' | 'en';
 export type TranslationKey = keyof typeof ar;
 
+/** A piece of mock/content text in both languages. */
+export type Localized = { ar: string; en: string };
+
 const dictionaries: Record<Locale, Record<TranslationKey, string>> = { ar, en };
 
 // Arabic uses Arabic-Indic digits (٠١٢٣…); English uses Western digits.
@@ -49,9 +52,36 @@ export function useI18n() {
         return `${n(value)} ${t('currency.iqd')}`;
     }
 
-    function setLocale(next: Locale): void {
-        router.put(updateLocale().url, { locale: next }, { preserveScroll: true });
+    /**
+     * Format a date. Arabic uses the Iraqi month names from the design
+     * (e.g. "٢٤ أيار ٢٠٢٥").
+     */
+    function date(
+        value: string | Date,
+        options: Intl.DateTimeFormatOptions = {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+        },
+    ): string {
+        return new Intl.DateTimeFormat(
+            intlLocales[locale.value],
+            options,
+        ).format(typeof value === 'string' ? new Date(value) : value);
     }
 
-    return { locale, dir, t, n, money, setLocale };
+    /** Pick the current language from a bilingual value. */
+    function tl(value: Localized | string): string {
+        return typeof value === 'string' ? value : value[locale.value];
+    }
+
+    function setLocale(next: Locale): void {
+        router.put(
+            updateLocale().url,
+            { locale: next },
+            { preserveScroll: true },
+        );
+    }
+
+    return { locale, dir, t, n, money, date, tl, setLocale };
 }

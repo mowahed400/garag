@@ -1,0 +1,105 @@
+# Masteradmin Checklist
+
+Figma: https://www.figma.com/design/mO2UpUyeHVIuuVeQfRGEzi/Untitled--Copy-?node-id=16-665
+All frames are 1440×960. Status: `todo` → `done`. Route names are Laravel route names (Wayfinder: `@/routes/...`).
+`{garage}` etc. are mock slugs/IDs resolved from `resources/js/mocks`.
+
+Figma lays frames out left-to-right with right-aligned Arabic text. In code the DOM follows reading order, so every
+horizontal row is the reverse of the Figma child order (e.g. the dark KPI card is the last Figma child = right-most =
+first in RTL reading order). Bar charts keep a left-to-right time axis in both languages, as in the design.
+
+## 01 · الدخول والقيادة (section 23:661)
+
+| Frame          | Node   | URL                     | Route name                   | Status |
+| -------------- | ------ | ----------------------- | ---------------------------- | ------ |
+| شاشة البداية   | 23:662 | `/`                     | `home`                       | todo   |
+| تسجيل الدخول   | 23:693 | `/login`                | `login` (Fortify)            | todo   |
+| التحقق الثنائي | 23:730 | `/two-factor-challenge` | `two-factor.login` (Fortify) | todo   |
+| نظرة عامة      | 23:765 | `/dashboard`            | `dashboard`                  | todo   |
+| تحليلات المنصة  | 23:873 | `/analytics`            | `analytics`                  | todo   |
+
+## 02 · الحسابات والتشغيل (section 23:981)
+
+| Frame                                              | Node    | URL                                  | Route name                 | Status |
+| -------------------------------------------------- | ------- | ------------------------------------ | -------------------------- | ------ |
+| المستخدمون                                         | 23:982  | `/users`                             | `users.index`              | todo   |
+| ملف المستخدم (tab النشاط)                          | 23:1090 | `/users/{user}`                      | `users.show`               | todo   |
+| ملف المستخدم · السيارات                            | 23:5700 | `/users/{user}/vehicles`             | `users.vehicles`           | todo   |
+| ملف المستخدم · الحجوزات                            | 23:5888 | `/users/{user}/bookings`             | `users.bookings`           | todo   |
+| ملف المستخدم · الغرامات                            | 23:6083 | `/users/{user}/fines`                | `users.fines`              | todo   |
+| ملف المستخدم · الاشتراكات                           | 23:6305 | `/users/{user}/subscriptions`        | `users.subscriptions`      | todo   |
+| ملف المستخدم · المدفوعات                           | 23:6494 | `/users/{user}/payments`             | `users.payments`           | todo   |
+| الشركات والبلديات                                  | 23:1198 | `/companies`                         | `companies.index`          | todo   |
+| الكراجات                                           | 23:1306 | `/garages`                           | `garages.index`            | todo   |
+| تفاصيل الكراج (tab نظرة عامة)                      | 23:1414 | `/garages/{garage}`                  | `garages.show`             | todo   |
+| تفاصيل الكراج · الدخل                              | 25:1179 | `/garages/{garage}/income`           | `garages.income`           | todo   |
+| تفاصيل الكراج · المركبات الحالية                   | 37:2702 | `/garages/{garage}/vehicles`         | `garages.vehicles`         | todo   |
+| تفاصيل الكراج · سجل المركبات السابقة               | 25:1448 | `/garages/{garage}/vehicles/history` | `garages.vehicles.history` | todo   |
+| تفاصيل الكراج · الموظفون والمراقبون                | 25:1702 | `/garages/{garage}/staff`            | `garages.staff`            | todo   |
+| تفاصيل الكراج · الاشتراك والفواتير                  | 25:1940 | `/garages/{garage}/billing`          | `garages.billing`          | todo   |
+| ملف كراج الكرادة                                   | 25:5097 | `/garages/karrada/profile`           | `garages.profile`          | todo   |
+| ملف كراج الجادرية                                  | 25:5342 | `/garages/jadriya/profile`           | `garages.profile`          | todo   |
+| ملف كراج الشط                                      | 25:5587 | `/garages/shatt/profile`             | `garages.profile`          | todo   |
+| ملف كراج النهر                                     | 25:5826 | `/garages/nahr/profile`              | `garages.profile`          | todo   |
+| إضافة كراج (step 1)                                | 23:1522 | `/garages/create`                    | `garages.create`           | todo   |
+| إضافة كراج · اختيار الاشتراك                        | 25:2176 | `/garages/create/plan`               | `garages.create.plan`      | todo   |
+| إضافة كراج · مراجعة البيانات                       | 25:2361 | `/garages/create/review`             | `garages.create.review`    | todo   |
+| الفريق والمراقبون (tab كل الفريق)                  | 23:1630 | `/team`                              | `team.index`               | todo   |
+| الفريق والمراقبون · موظفو الكراج                   | 25:2545 | `/team/garage-staff`                 | `team.staff`               | todo   |
+| الفريق والمراقبون · المراقبون                      | 25:2786 | `/team/supervisors`                  | `team.supervisors`         | todo   |
+| ملف عضو الفريق                                     | 23:1738 | `/team/{member}`                     | `team.show`                | todo   |
+| محطات الوقود (title "دليل البانزينخانات", flagged) | 31:1988 | `/fuel-stations`                     | `fuel-stations.index`      | todo   |
+| تفاصيل محطة وقود                                   | 31:2184 | `/fuel-stations/{station}`           | `fuel-stations.show`       | todo   |
+| إضافة محطة وقود                                    | 31:2380 | `/fuel-stations/create`              | `fuel-stations.create`     | todo   |
+
+## 03 · الماليات والاشتراكات (section 23:1846)
+
+Finance tab bar (نظرة مالية، محفظة المنصة، دفعات المستخدمين، التحويلات، محافظ الكراجات، الاشتراكات): the
+الاشتراكات tab links to the standalone `subscriptions.index` page (as in the prototype). Inside a garage wallet and the
+transfer flow, the التحويلات tab points to that garage's transfers (36:2882), so the flow is nested under the garage wallet.
+
+| Frame                                  | Node    | URL                                                 | Route name                             | Status |
+| -------------------------------------- | ------- | --------------------------------------------------- | -------------------------------------- | ------ |
+| المركز المالي (tab نظرة مالية)         | 23:1847 | `/finance`                                          | `finance.overview`                     | todo   |
+| إيراد المنصة والعمولات (tab نظرة مالية) | 27:5269 | `/finance/revenue`                                  | `finance.revenue`                      | todo   |
+| محفظة المنصة                           | 27:4142 | `/finance/platform-wallet`                          | `finance.platform-wallet`              | todo   |
+| دفعات المستخدمين الإلكترونية            | 27:4303 | `/finance/payments`                                 | `finance.payments.index`               | todo   |
+| تفاصيل دفعة المستخدم                   | 27:4464 | `/finance/payments/{payment}`                       | `finance.payments.show`                | todo   |
+| التحويلات وتسويات الملاك                 | 27:4625 | `/finance/transfers`                                | `finance.transfers.index`              | todo   |
+| تفاصيل التحويل                         | 27:4786 | `/finance/transfers/{transfer}`                     | `finance.transfers.show`               | todo   |
+| محافظ الكراجات                         | 27:4947 | `/finance/garage-wallets`                           | `finance.wallets.index`                | todo   |
+| كشف محفظة كراج المنصور                 | 27:5108 | `/finance/garage-wallets/{garage}`                  | `finance.wallets.show`                 | todo   |
+| محفظة كراج المنصور · التحويلات          | 36:2882 | `/finance/garage-wallets/{garage}/transfers`        | `finance.wallets.transfers`            | todo   |
+| إنشاء تحويل مستحقات (step 1)           | 36:2142 | `/finance/garage-wallets/{garage}/transfers/create` | `finance.wallets.transfers.create`     | todo   |
+| مراجعة واعتماد تحويل (step 2)          | 36:2350 | `…/transfers/create/review`                         | `finance.wallets.transfers.review`     | todo   |
+| تأكيد اعتماد تحويل (step 3)            | 36:2557 | `…/transfers/{transfer}/processing`                 | `finance.wallets.transfers.processing` | todo   |
+| اكتمل التحويل · تأكيد البنك            | 37:2234 | `…/transfers/{transfer}/completed`                  | `finance.wallets.transfers.completed`  | todo   |
+| تعذّر التحويل · رفض البنك               | 37:2367 | `…/transfers/{transfer}/failed`                     | `finance.wallets.transfers.failed`     | todo   |
+| الاشتراكات                              | 23:1955 | `/subscriptions`                                    | `subscriptions.index`                  | todo   |
+| إعداد الباقة                           | 23:2063 | `/subscriptions/plans/{plan}`                       | `subscriptions.plans.edit`             | todo   |
+| الفواتير                               | 23:2171 | `/invoices`                                         | `invoices.index`                       | todo   |
+| تفاصيل الفاتورة                        | 23:2279 | `/invoices/{invoice}`                               | `invoices.show`                        | todo   |
+| الغرامات                               | 23:2387 | `/fines`                                            | `fines.index`                          | todo   |
+| تفاصيل المخالفة                        | 23:2495 | `/fines/{fine}`                                     | `fines.show`                           | todo   |
+
+Shell reference layers inside 27:4303 (not screens): مساحة العمل 27:4304, التنقل الرئيسي 27:4405.
+
+## 04 · الدعم والاتصالات والإدارة (section 23:2603)
+
+| Frame                                | Node    | URL                        | Route name         | Status |
+| ------------------------------------ | ------- | -------------------------- | ------------------ | ------ |
+| الدعم الفني                          | 23:2604 | `/support`                 | `support.index`    | todo   |
+| محادثة الدعم                         | 23:2712 | `/support/{ticket}`        | `support.show`     | todo   |
+| الإشعارات والرسائل (tab مركز التواصل) | 23:2820 | `/messages`                | `messages.index`   | todo   |
+| إنشاء رسالة (step 1)                 | 23:2928 | `/messages/create`         | `messages.create`  | todo   |
+| معاينة الإرسال (step 2)               | 23:3036 | `/messages/create/preview` | `messages.preview` | todo   |
+| سجل الإرسال (tab + step 3)            | 23:3144 | `/messages/log`            | `messages.log`     | todo   |
+| الأدوار والصلاحيات                     | 23:3252 | `/roles`                   | `roles.index`      | todo   |
+| سجل التدقيق                          | 23:3360 | `/audit-log`               | `audit-log`        | todo   |
+
+## Figma vs brief
+
+- 63 frames in Figma, 63 in the brief; names match one-to-one. Nothing missing or extra.
+- No prototype links in section 04, for الفواتير / الغرامات / الاشتراكات rows, or to إيراد المنصة والعمولات; these are
+  wired by the obvious row/tab click.
+- Only two Figma variables exist (`ink` #14211D, `white`); all other tokens are taken from layer styles.

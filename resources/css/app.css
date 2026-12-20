@@ -5,13 +5,10 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        'Tajawal', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -62,74 +59,97 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    /* shadcn-vue tokens, mapped onto the Garajy design palette */
+    --background: #f4f5fa;
+    --foreground: #181630;
+    --card: #ffffff;
+    --card-foreground: #181630;
+    --popover: #ffffff;
+    --popover-foreground: #181630;
+    --primary: #593ad1;
+    --primary-foreground: #ffffff;
+    --secondary: #f4f5fa;
+    --secondary-foreground: #181630;
+    --muted: #f4f5fa;
+    --muted-foreground: #565672;
+    --accent: #eeeafe;
+    --accent-foreground: #593ad1;
+    --destructive: #982845;
+    --destructive-foreground: #982845;
+    --border: #e4e4ef;
+    --input: #e4e4ef;
+    --ring: #593ad1;
+    --chart-1: #593ad1;
+    --chart-2: #896de6;
+    --chart-3: #211743;
+    --chart-4: #dbcfff;
+    --chart-5: #565672;
+    --radius: 0.5625rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #181630;
+    --sidebar-primary: #593ad1;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #eeeafe;
+    --sidebar-accent-foreground: #593ad1;
+    --sidebar-border: #e4e4ef;
+    --sidebar-ring: #593ad1;
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+/*
+ * Garajy Master Admin design tokens (Figma "Masteradmin dashboard").
+ * Only `ink` (#14211d, icon strokes) and `white` exist as Figma variables;
+ * everything else is taken from the layer styles.
+ */
+@theme {
+    /* Colors */
+    --color-ink: #181630;
+    --color-ink-muted: #565672;
+    --color-icon: #14211d;
+    --color-canvas: #f4f5fa;
+    --color-line: #e4e4ef;
+    --color-brand: #593ad1;
+    --color-brand-soft: #eeeafe;
+    --color-brand-chart: #896de6;
+    --color-navy: #211743;
+    --color-navy-fg: #dbcfff;
+    --color-success: #196247;
+    --color-success-soft: #e2f5e9;
+    --color-warning: #874c00;
+    --color-warning-soft: #fff1d9;
+    --color-danger: #982845;
+    --color-danger-soft: #fce9ef;
+
+    /* Type scale: size / line-height (Tajawal) */
+    --text-display: 34px;
+    --text-display--line-height: 45px;
+    --text-kpi: 27px;
+    --text-kpi--line-height: 36px;
+    --text-logo: 25px;
+    --text-logo--line-height: 34px;
+    --text-title: 19px;
+    --text-title--line-height: 26px;
+    --text-body: 16px;
+    --text-body--line-height: 22px;
+    --text-control: 15px;
+    --text-control--line-height: 20px;
+    --text-label: 14px;
+    --text-label--line-height: 19px;
+    --text-small: 13px;
+    --text-small--line-height: 18px;
+    --text-caption: 12px;
+    --text-caption--line-height: 16px;
+    --text-tag: 10px;
+    --text-tag--line-height: 14px;
+
+    /* Radii */
+    --radius-frame: 18px;
+    --radius-card: 14px;
+    --radius-stat: 13px;
+    --radius-info: 12px;
+    --radius-control: 9px;
+    --radius-chip: 8px;
+    --radius-row: 7px;
+    --radius-bar: 5px;
 }
 
 @layer base {
