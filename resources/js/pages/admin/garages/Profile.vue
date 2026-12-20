@@ -10,6 +10,7 @@ import SectionCard from '@/components/admin/SectionCard.vue';
 import WeekHoursCard from '@/components/admin/WeekHoursCard.vue';
 import { useI18n } from '@/i18n';
 import { garageProfiles, garageStatus } from '@/mocks/garages';
+import { create } from '@/routes/garages';
 
 /**
  * ملف كراج الكرادة / الجادرية / الشط / النهر (Figma 25:5097, 25:5342,
@@ -80,9 +81,11 @@ const equipmentRows = computed(() => {
         :title="tl(garage.name)"
         :subtitle="`${tl(garage.owner)} · ${tl(garage.address)}`"
     >
-        <!-- تعديل الكراج: will reuse the إضافة كراج form (prompt 05) -->
+        <!-- تعديل الكراج: the إضافة كراج wizard, prefilled -->
         <template #actions>
-            <AdminButton inactive>{{ t('garage.edit') }}</AdminButton>
+            <AdminButton :href="create({ query: { garage: props.garage } })">
+                {{ t('garage.edit') }}
+            </AdminButton>
         </template>
     </PageHeader>
 

@@ -11,6 +11,16 @@ export const planLabel: Record<PlanKey, TranslationKey> = {
     enterprise: 'plan.enterprise',
 };
 
+/** Plan terms (إضافة كراج · اختيار الاشتراك 25:2176). */
+export const planDetails: Record<
+    PlanKey,
+    { monthlyFee: number; cap: number; commissionRate: number }
+> = {
+    basic: { monthlyFee: 75_000, cap: 100, commissionRate: 2.5 },
+    pro: { monthlyFee: 150_000, cap: 300, commissionRate: 2 },
+    enterprise: { monthlyFee: 350_000, cap: 1_000, commissionRate: 1.5 },
+};
+
 export const owners = {
     mansour: { ar: 'شركة المنصور', en: 'Al-Mansour Company' },
     karradaMunicipality: { ar: 'بلدية الكرادة', en: 'Karrada Municipality' },

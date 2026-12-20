@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class AdminNavigationTest extends TestCase
@@ -60,5 +61,45 @@ class AdminNavigationTest extends TestCase
         }
 
         $this->get('/garages/unknown')->assertNotFound();
+    }
+
+    public function test_add_garage_wizard_steps_render()
+    {
+        $this->actingAs(User::factory()->create());
+
+        $steps = ['garages.create' => 'details', 'garages.create.plan' => 'plan', 'garages.create.review' => 'review'];
+
+        foreach ($steps as $route => $step) {
+            $this->get(route($route))
+                ->assertOk()
+                ->assertInertia(fn (Assert $page) => $page
+                    ->component('admin/garages/Create')
+                    ->where('step', $step)
+                    ->where('garage', null));
+        }
+    }
+
+    public function test_edit_garage_opens_the_wizard_prefilled_for_each_garage()
+    {
+        $this->actingAs(User::factory()->create());
+
+        foreach (['mansour', 'karrada', 'jadriya', 'shatt', 'nahr'] as $garage) {
+            foreach (['garages.create', 'garages.create.plan', 'garages.create.review'] as $route) {
+                $this->get(route($route, ['garage' => $garage]))
+                    ->assertOk()
+                    ->assertInertia(fn (Assert $page) => $page
+                        ->component('admin/garages/Create')
+                        ->where('garage', $garage));
+            }
+        }
+
+        $this->get(route('garages.create', ['garage' => 'unknown']))->assertNotFound();
+    }
+
+    public function test_add_garage_wizard_requires_login()
+    {
+        foreach (['garages.create', 'garages.create.plan', 'garages.create.review'] as $route) {
+            $this->get(route($route))->assertRedirect(route('login'));
+        }
     }
 }

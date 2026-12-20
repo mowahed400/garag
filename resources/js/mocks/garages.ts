@@ -405,3 +405,93 @@ export const mansour = {
         },
     ],
 };
+
+// إضافة كراج / تعديل الكراج wizard (23:1522, 25:2176, 25:2361).
+
+/** Managers offered in "المدير المسؤول" (names used across the garage screens). */
+export const garageManagers = {
+    omar: { ar: 'عمر كريم', en: 'Omar Karim' },
+    ali: sharedProfile.manager,
+    haider: { ar: 'حيدر كاظم', en: 'Haider Kadhim' },
+} satisfies Record<string, Localized>;
+
+export type OwnerKey = keyof typeof owners;
+export type GovernorateKey = 'baghdad' | 'basra' | 'nineveh' | 'erbil';
+export type ManagerKey = keyof typeof garageManagers;
+export type SiteType = 'private' | 'municipal';
+export type ContractMode = 'upload' | 'template' | 'none';
+export const EQUIPMENT_KEYS = ['cctv', 'ev', 'insurance', 'guards'] as const;
+export type EquipmentKey = (typeof EQUIPMENT_KEYS)[number];
+
+/** Prefill for تعديل الكراج: each garage's data as shown on its screens. */
+export type GarageWizardSeed = {
+    owner: OwnerKey;
+    name: Localized;
+    address: Localized;
+    governorate: GovernorateKey;
+    floors: number;
+    spots: number;
+    status: keyof typeof garageStatus;
+    manager: ManagerKey;
+    siteType: SiteType;
+    equipment: Record<EquipmentKey, boolean>;
+    plan: PlanKey;
+};
+
+const seed = (
+    slug: GarageSlug,
+    rest: Pick<GarageWizardSeed, 'governorate' | 'manager' | 'floors'> &
+        Partial<GarageWizardSeed>,
+): GarageWizardSeed => {
+    const row = garageDirectory.find((g) => g.slug === slug)!;
+    const profile = slug === 'mansour' ? null : garageProfiles[slug];
+    const owner = (Object.keys(owners) as OwnerKey[]).find(
+        (key) => owners[key] === row.owner,
+    )!;
+
+    return {
+        owner,
+        name: row.name,
+        address: profile?.address ?? branches.mansour.address,
+        spots: row.capacity,
+        status: row.status,
+        // Municipality-owned garages are street parking (inferred).
+        siteType: owner === 'karradaMunicipality' ? 'municipal' : 'private',
+        equipment: {
+            cctv: equipment.cctv,
+            ev: equipment.ev,
+            insurance: equipment.insurance,
+            guards: false,
+        },
+        plan: row.plan,
+        ...rest,
+    };
+};
+
+export const garageWizardSeeds: Record<GarageSlug, GarageWizardSeed> = {
+    mansour: seed('mansour', {
+        governorate: 'baghdad',
+        manager: 'haider',
+        floors: mansour.profile.floors,
+    }),
+    karrada: seed('karrada', {
+        governorate: 'baghdad',
+        manager: 'ali',
+        floors: sharedProfile.floors,
+    }),
+    jadriya: seed('jadriya', {
+        governorate: 'baghdad',
+        manager: 'ali',
+        floors: sharedProfile.floors,
+    }),
+    shatt: seed('shatt', {
+        governorate: 'basra',
+        manager: 'ali',
+        floors: sharedProfile.floors,
+    }),
+    nahr: seed('nahr', {
+        governorate: 'baghdad',
+        manager: 'ali',
+        floors: sharedProfile.floors,
+    }),
+};

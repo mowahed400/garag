@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -42,7 +43,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
     }
     Route::inertia('companies', 'admin/companies/Index')->name('companies.index');
     Route::inertia('garages', 'admin/garages/Index')->name('garages.index');
-    Route::inertia('garages/create', 'admin/Placeholder', $placeholder('nav.garages'))->name('garages.create');
+    // إضافة كراج: three-step wizard (front-end state only). ?garage=<slug>
+    // turns it into تعديل الكراج, prefilled from that garage's mock data.
+    $wizardSteps = ['create' => ['', 'details'], 'create.plan' => ['/plan', 'plan'], 'create.review' => ['/review', 'review']];
+    foreach ($wizardSteps as $name => [$suffix, $step]) {
+        Route::get("garages/create{$suffix}", function (Request $request) use ($step) {
+            $garage = $request->query('garage');
+            abort_unless($garage === null || in_array($garage, ['mansour', 'karrada', 'jadriya', 'shatt', 'nahr'], true), 404);
+
+            return Inertia::render('admin/garages/Create', ['step' => $step, 'garage' => $garage]);
+        })->name("garages.{$name}");
+    }
 
     // تفاصيل الكراج: كراج المنصور only, one route per tab (نظرة عامة is the default).
     $garageTabs = [

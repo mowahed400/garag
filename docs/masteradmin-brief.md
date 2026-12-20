@@ -39,7 +39,8 @@ Figma account the MCP uses). Page node 16:665.
 
 ## E. Not designed (render the button/tab but leave it inactive, and list it in the summary)
 
-إضافة جهة، إضافة عضو، تعديل الكراج (may reuse the إضافة كراج form prefilled)، تعديل بيانات المحطة (may reuse the إضافة محطة form)، تعديل الفريق، تذكرة جديدة، إضافة مسؤول، tabs تعيينات المسؤولين / الأمان.
+إضافة جهة، إضافة عضو، تعديل بيانات المحطة (may reuse the إضافة محطة form)، تعديل الفريق، تذكرة جديدة، إضافة مسؤول، tabs تعيينات المسؤولين / الأمان.
+(تعديل الكراج was on this list; since prompt 05 it opens the إضافة كراج wizard prefilled, see N.)
 
 ## F. Per-page workflow (every session)
 
@@ -59,17 +60,50 @@ Figma account the MCP uses). Page node 16:665.
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## N. Add / edit garage wizard (prompt 05)
+
+- Frames 23:1522 → 25:2176 → 25:2361, built from `design/إضافة كراج*.png` (exported by the user) plus the layer dump.
+  All colours are existing tokens; nothing had to be inferred: option rows `canvas`, selected row / selected plan card
+  `brand-soft` (no border), unselected plan card white with `line` border, review tiles `canvas`, status box = InfoBox.
+- Routes: `garages.create|create.plan|create.review` → `admin/garages/Create` with `step` (`details|plan|review`) and
+  `garage` (the `?garage=` query; unknown slug → 404). Step bodies: `components/admin/garage-wizard/*Step.vue`.
+- State: `composables/useGarageWizard.ts`, front-end only, one draft per wizard (`garage-wizard:new` or
+  `garage-wizard:<slug>`) in sessionStorage, so a refresh keeps it and the new-garage draft never mixes with an edit.
+  Numbers are stored with Western digits and shown with the locale's (typing ٩٠ or 90 both work).
+- A new garage starts empty (the design shows sample data for كراج الشط; the click-through test types it in). Defaults:
+  الحالة الأولية قيد الاعتماد, عقد = رفع عقد PDF, باقة أساسي شهري. Selects show "اختر…" until chosen (not in Figma).
+- Validation on "متابعة إلى الاشتراك": the * fields (name, owner, address, governorate, spots, site type) are required;
+  spots/floors must be whole numbers > 0. Errors under each field (ar/en), an error toast, focus on the first invalid
+  field; errors clear as fields are fixed. Steps 2–3 have no required input (a plan is always selected).
+- Plan cards and the "نوع الاشتراك" select are the same value; السعر الشهري / عمولة كل دفعة are read-only and follow the
+  plan (`planDetails` in `mocks/companies.ts`). "سنوي" in دورة الفوترة is an added option (Figma shows only شهري).
+- حفظ مسودة and إرسال للمراجعة only show a success toast (Toaster is now mounted in AdminLayout). Stepper steps are not
+  links. "اختيار ملف PDF" opens a file picker and keeps only the file name; the picker row shows only while "رفع عقد PDF"
+  is selected.
+- تعديل الكراج (تفاصيل الكراج + the four profiles) → `/garages/create?garage=<slug>`: title and breadcrumb "تعديل الكراج",
+  subtitle written by us. Prefill (`garageWizardSeeds` in `mocks/garages.ts`) comes from each garage's screens: owner,
+  capacity, plan, status from the directory; address, floors, manager, equipment from the profile. Inferred: نوع الموقع
+  (municipality-owned النهر = موقف شارع تابع للبلدية, others كراج خاص), حراس أمن = no.
+  Text fields keep the language the edit was opened in.
+- Review: the design has no row for the contract choice, so none is shown. Selected equipment reads "محدد في الطلب"
+  (only "غير محدد في الطلب" is in Figma). Floors use Arabic counting (طابق واحد / طابقان / ٣ طوابق / ١١ طابقاً).
+- Also fixed while checking this screen: PageHeader title line-height at ≥ sm is 45px (it was stuck at 38px, so headers
+  were 63px tall instead of 70), and `<html lang/dir>` now updates right after the language switch (the PUT fires
+  `success`, not `navigate`; English used to stay RTL until a reload).
+- Known small difference: ▾ ○ ◉ are not in Tajawal, so the browser's fallback font draws them slightly larger than Figma.
+
 ## M. Companies & garages (prompt 04)
 
 - `design/*.png`: frame exports supplied by the user (Figma calls exhausted). Garage photos are cropped from them into
   `resources/js/assets/garages/`; the street map is redrawn as SVG (`MapPreview`) so its label translates.
-- The saved metadata dump prints rows already in reading order: do not reverse them again (filters went wrong once).
+- Reading order: the saved dump lists children in Figma order, left to right (e.g. in 23:1522 الجهة المالكة is at
+  x=0 and اسم الكراج at x=560; the stepper is listed ٣ → ٢ → ١). Check the `x` values and reverse each row exactly
+  once. (This line used to say the dump was already in reading order; that was wrong.)
 - تفاصيل الكراج exists for كراج المنصور only (`garages.show|income|vehicles|vehicles.history|staff|billing`,
   `{garage}=mansour`); the other four rows open `garages.profile` (`karrada|jadriya|shatt|nahr`).
 - Design inconsistencies kept as designed: all four profiles show the same operating profile (مفتوح، ٦٠ موقفاً، علي ناصر)
   even for الشط (قيد الاعتماد) and النهر (موقوف); the list shows الكرادة 56/80 while branch cards say 80.
-- Inactive: إضافة جهة (not designed), تعديل الكراج (to reuse the add-garage form in prompt 05).
-- `garages.create` is a placeholder until prompt 05.
+- Inactive: إضافة جهة (not designed). تعديل الكراج is live since prompt 05 (N).
 
 ## L. Users (prompt 03)
 
@@ -138,6 +172,11 @@ Figma is desktop-only (1440). At ≥ 1280px (`xl`) pages must match Figma; small
   (`dropdown` adds ▾) + FilterSearch, SectionCard, DataTable (striped, `rowHref`, `#cell-<key>` slots, `#footer`), TabNav
   (route tabs, `inactive` items), Stepper (`tone` ink/brand), InfoBox, DetailCard (label/value rows), FormField + FormInput
     - FormSelect, BarChart, EmptyPlaceholder.
+- **Added in prompt 05**: ChoiceOption (radio/checkbox option row, `compact` 30px rows), FormSelect `placeholder` and the
+  design's inline "value ▾" (a transparent native `<select>` sits over the label), SectionCard `tight` (6px gap, 14px
+  vertical padding), FormInput/FormSelect red border when `aria-invalid`.
+- `cn()` (`lib/utils.ts`) knows the custom type scale: tailwind-merge used to read `text-control` as a colour and drop it
+  next to `text-white`, so every AdminButton was 16/24px and 42px tall instead of 15/20px and 38px.
 - **Routes**: `routes/admin.php`; unbuilt screens render `admin/Placeholder` with a `navKey`. Replace the placeholder route
   when building a screen. Mock data goes in `resources/js/mocks/` using `Localized` for text.
 - **Shell additions not in Figma**: language switch in the top bar; the admin box opens a menu with "تسجيل الخروج".

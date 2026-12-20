@@ -22,7 +22,14 @@ import { TODAY } from '@/mocks/common';
 import { planLabel } from '@/mocks/companies';
 import { garageStatus, mansour as garage } from '@/mocks/garages';
 import type { ParkingSession } from '@/mocks/garages';
-import { billing, income, show, staff, vehicles } from '@/routes/garages';
+import {
+    billing,
+    create,
+    income,
+    show,
+    staff,
+    vehicles,
+} from '@/routes/garages';
 import { history } from '@/routes/garages/vehicles';
 
 /**
@@ -236,9 +243,11 @@ const invoiceRows = computed(() =>
         :title="tl(garage.name)"
         :subtitle="`${garage.id} · ${tl(garage.owner)} · ${tl(garage.address)}`"
     >
-        <!-- تعديل الكراج: will reuse the إضافة كراج form (prompt 05) -->
+        <!-- تعديل الكراج: the إضافة كراج wizard, prefilled -->
         <template #actions>
-            <AdminButton inactive>{{ t('garage.edit') }}</AdminButton>
+            <AdminButton :href="create({ query: { garage: 'mansour' } })">
+                {{ t('garage.edit') }}
+            </AdminButton>
         </template>
     </PageHeader>
 

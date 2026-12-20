@@ -46,8 +46,11 @@ initializeFlashToast();
 
 // Keep <html lang/dir> in sync when the language switch changes the locale
 // without a full page load (Blade only sets them on the first visit).
-router.on('navigate', (event) => {
-    const { locale, dir } = event.detail.page.props;
-    document.documentElement.lang = locale;
-    document.documentElement.dir = dir;
-});
+// `navigate` covers GET visits and back/forward; the language switch is a
+// PUT, which only fires `success`.
+function syncHtmlLocale(page: { props: { locale: string; dir: string } }) {
+    document.documentElement.lang = page.props.locale;
+    document.documentElement.dir = page.props.dir;
+}
+router.on('navigate', (event) => syncHtmlLocale(event.detail.page));
+router.on('success', (event) => syncHtmlLocale(event.detail.page));

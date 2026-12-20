@@ -3,6 +3,8 @@ import { router } from '@inertiajs/vue3';
 import { computed, onUnmounted, ref } from 'vue';
 import AdminSidebar from '@/components/admin/AdminSidebar.vue';
 import AdminTopBar from '@/components/admin/AdminTopBar.vue';
+import { Toaster } from '@/components/ui/sonner';
+import { useI18n } from '@/i18n';
 import type { Localized, TranslationKey } from '@/i18n';
 
 /** A breadcrumb segment: a translation key, or bilingual mock text. */
@@ -14,6 +16,8 @@ const props = defineProps<{
 }>();
 
 const breadcrumbs = computed(() => props.breadcrumbs ?? []);
+
+const { dir } = useI18n();
 
 // Mobile navigation drawer; closes whenever a page is visited.
 const navOpen = ref(false);
@@ -39,5 +43,7 @@ onUnmounted(stopListening);
                 <slot />
             </main>
         </div>
+        <!-- Toasts for front-end only actions (e.g. حفظ مسودة) -->
+        <Toaster position="bottom-center" :dir="dir" rich-colors />
     </div>
 </template>

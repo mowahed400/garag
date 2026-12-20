@@ -41,9 +41,9 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 | ملف كراج الجادرية                                  | 25:5342 | `/garages/jadriya/profile`           | `garages.profile`          | done   |
 | ملف كراج الشط                                      | 25:5587 | `/garages/shatt/profile`             | `garages.profile`          | done   |
 | ملف كراج النهر                                     | 25:5826 | `/garages/nahr/profile`              | `garages.profile`          | done   |
-| إضافة كراج (step 1)                                | 23:1522 | `/garages/create`                    | `garages.create`           | todo   |
-| إضافة كراج · اختيار الاشتراك                        | 25:2176 | `/garages/create/plan`               | `garages.create.plan`      | todo   |
-| إضافة كراج · مراجعة البيانات                       | 25:2361 | `/garages/create/review`             | `garages.create.review`    | todo   |
+| إضافة كراج (step 1)                                | 23:1522 | `/garages/create`                    | `garages.create`           | done   |
+| إضافة كراج · اختيار الاشتراك                        | 25:2176 | `/garages/create/plan`               | `garages.create.plan`      | done   |
+| إضافة كراج · مراجعة البيانات                       | 25:2361 | `/garages/create/review`             | `garages.create.review`    | done   |
 | الفريق والمراقبون (tab كل الفريق)                  | 23:1630 | `/team`                              | `team.index`               | todo   |
 | الفريق والمراقبون · موظفو الكراج                   | 25:2545 | `/team/garage-staff`                 | `team.staff`               | todo   |
 | الفريق والمراقبون · المراقبون                      | 25:2786 | `/team/supervisors`                  | `team.supervisors`         | todo   |

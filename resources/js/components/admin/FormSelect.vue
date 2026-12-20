@@ -1,17 +1,49 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 export type SelectOption = { value: string; label: string };
 
-defineProps<{ options: SelectOption[] }>();
+const props = defineProps<{
+    options: SelectOption[];
+    /** Shown (muted) while no option is chosen. */
+    placeholder?: string;
+}>();
 const model = defineModel<string>();
+
+// id / aria-* go to the <select>, not the wrapper.
+defineOptions({ inheritAttrs: false });
+
+const selectedLabel = computed(
+    () => props.options.find((option) => option.value === model.value)?.label,
+);
 </script>
 
 <template>
-    <!-- Native select styled like the design's "value ▾" field -->
-    <div class="relative">
-        <select
-            v-model="model"
-            class="w-full appearance-none rounded-chip border border-line bg-canvas p-2 pe-7 text-body font-medium text-ink outline-none focus:border-brand"
+    <!--
+        The design's field reads "value ▾" (arrow right after the text). A
+        transparent native <select> covers the box, so the browser's own
+        picker, keyboard and screen-reader support stay intact.
+    -->
+    <div
+        class="relative flex min-w-0 rounded-chip border border-line bg-canvas p-2 focus-within:border-brand has-[[aria-invalid=true]]:border-danger"
+    >
+        <span
+            :class="[
+                'truncate text-body font-medium',
+                selectedLabel ? 'text-ink' : 'text-ink-muted',
+            ]"
+            aria-hidden="true"
         >
+            {{ selectedLabel ?? placeholder ?? '' }} ▾
+        </span>
+        <select
+            v-bind="$attrs"
+            v-model="model"
+            class="absolute inset-0 size-full cursor-pointer appearance-none opacity-0"
+        >
+            <option v-if="placeholder" value="" disabled>
+                {{ placeholder }}
+            </option>
             <option
                 v-for="option in options"
                 :key="option.value"
@@ -20,10 +52,5 @@ const model = defineModel<string>();
                 {{ option.label }}
             </option>
         </select>
-        <span
-            class="pointer-events-none absolute inset-y-0 end-2 flex items-center text-body text-ink"
-            aria-hidden="true"
-            >▾</span
-        >
     </div>
 </template>
