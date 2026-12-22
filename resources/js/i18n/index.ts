@@ -3,12 +3,14 @@ import { computed } from 'vue';
 import { update as updateLocale } from '@/routes/locale';
 import adminAr from './ar';
 import adminEn from './en';
+import financeAr from './finance/ar';
+import financeEn from './finance/en';
 import siteAr from './site/ar';
 import siteEn from './site/en';
 
 // Admin dashboard copy + public website (مَوقِف) copy, one key space.
-const ar = { ...adminAr, ...siteAr };
-const en = { ...adminEn, ...siteEn };
+const ar = { ...adminAr, ...siteAr, ...financeAr };
+const en = { ...adminEn, ...siteEn, ...financeEn };
 
 export type Locale = 'ar' | 'en';
 export type TranslationKey = keyof typeof ar;

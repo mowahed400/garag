@@ -62,6 +62,31 @@ were built on request without a Figma frame, see O.)
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## P. Finance, wallets and payments (prompt 07)
+
+- Eight screens implemented from the saved Figma layer tree: financial center, revenue, platform wallet,
+  user payments, PAY-07942 details, garage wallet directory, Mansour statement, and Mansour transfers.
+  No connected Figma tools or finance PNG exports were available; exact screenshot comparison remains pending.
+- `admin/finance/Index` uses typed `mocks/finance.ts` screen data, `FinanceTabs`, and `FinanceBlock`
+  (tables, detail cards, grouped cards, the booking flow and explanatory notes). Copy is in
+  `i18n/finance/ar.ts` and `en.ts`, merged into the existing dictionary. Amounts and times use existing locale formatters.
+- The overview revenue KPI opens `/finance/revenue`. PAY-07942 rows open its payment details, whose primary
+  action opens the Mansour wallet. Only PAY-07942 and Mansour have designed detail data; other payment and
+  garage rows remain unlinked, and unsupported detail URLs return 404.
+- The Transfers tab inside the Mansour wallet opens its transfer history. Global Transfers, transfer rows,
+  and Request owner transfer open the existing transfer placeholder until prompt 08. Subscriptions opens
+  the existing standalone placeholder until prompt 09.
+- Inactive: export buttons and View receipt (no export/receipt behavior specified). Filters remain static,
+  matching the other mock dashboard pages. No real finance operations or server-side mutations were added.
+- Preserved the distinct snapshots: the wallet statement closes on May 24 with 620,000 IQD available;
+  the transfer history includes the May 25 reservation of 100,000 IQD for ST-0712.
+- Validation: production build, TypeScript, repository lint/format, PHP route style, and patch whitespace passed.
+  Browser checks covered all eight pages at 1440/768/390 in Arabic and English (48 views), guest redirects,
+  payment-to-wallet navigation, finance tabs, placeholders, and invalid-record 404s; no page overflow or JS errors.
+  Desktop screenshots were reviewed against the layer structure; existing shared spacing makes the overview
+  about 24px taller than its Figma frame. PHPUnit remains blocked by missing `pdo_sqlite`. The whole-tree Arabic
+  comment check reports pre-existing comments; the staged change check passes.
+
 ## O. Team and fuel stations (prompt 06)
 
 - Built from `design/الفريق والمراقبون*.png`, `ملف عضو الفريق.png`, `محطات الوقود.png`, `تفاصيل محطة وقود.png`,

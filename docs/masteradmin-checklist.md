@@ -61,16 +61,16 @@ transfer flow, the التحويلات tab points to that garage's transfers (36:
 
 | Frame                                  | Node    | URL                                                 | Route name                             | Status |
 | -------------------------------------- | ------- | --------------------------------------------------- | -------------------------------------- | ------ |
-| المركز المالي (tab نظرة مالية)         | 23:1847 | `/finance`                                          | `finance.overview`                     | todo   |
-| إيراد المنصة والعمولات (tab نظرة مالية) | 27:5269 | `/finance/revenue`                                  | `finance.revenue`                      | todo   |
-| محفظة المنصة                           | 27:4142 | `/finance/platform-wallet`                          | `finance.platform-wallet`              | todo   |
-| دفعات المستخدمين الإلكترونية            | 27:4303 | `/finance/payments`                                 | `finance.payments.index`               | todo   |
-| تفاصيل دفعة المستخدم                   | 27:4464 | `/finance/payments/{payment}`                       | `finance.payments.show`                | todo   |
+| المركز المالي (tab نظرة مالية)         | 23:1847 | `/finance`                                          | `finance.overview`                     | done   |
+| إيراد المنصة والعمولات (tab نظرة مالية) | 27:5269 | `/finance/revenue`                                  | `finance.revenue`                      | done   |
+| محفظة المنصة                           | 27:4142 | `/finance/platform-wallet`                          | `finance.platform-wallet`              | done   |
+| دفعات المستخدمين الإلكترونية            | 27:4303 | `/finance/payments`                                 | `finance.payments.index`               | done   |
+| تفاصيل دفعة المستخدم                   | 27:4464 | `/finance/payments/{payment}`                       | `finance.payments.show`                | done   |
 | التحويلات وتسويات الملاك                 | 27:4625 | `/finance/transfers`                                | `finance.transfers.index`              | todo   |
 | تفاصيل التحويل                         | 27:4786 | `/finance/transfers/{transfer}`                     | `finance.transfers.show`               | todo   |
-| محافظ الكراجات                         | 27:4947 | `/finance/garage-wallets`                           | `finance.wallets.index`                | todo   |
-| كشف محفظة كراج المنصور                 | 27:5108 | `/finance/garage-wallets/{garage}`                  | `finance.wallets.show`                 | todo   |
-| محفظة كراج المنصور · التحويلات          | 36:2882 | `/finance/garage-wallets/{garage}/transfers`        | `finance.wallets.transfers`            | todo   |
+| محافظ الكراجات                         | 27:4947 | `/finance/garage-wallets`                           | `finance.wallets.index`                | done   |
+| كشف محفظة كراج المنصور                 | 27:5108 | `/finance/garage-wallets/{garage}`                  | `finance.wallets.show`                 | done   |
+| محفظة كراج المنصور · التحويلات          | 36:2882 | `/finance/garage-wallets/{garage}/transfers`        | `finance.wallets.transfers`            | done   |
 | إنشاء تحويل مستحقات (step 1)           | 36:2142 | `/finance/garage-wallets/{garage}/transfers/create` | `finance.wallets.transfers.create`     | todo   |
 | مراجعة واعتماد تحويل (step 2)          | 36:2350 | `…/transfers/create/review`                         | `finance.wallets.transfers.review`     | todo   |
 | تأكيد اعتماد تحويل (step 3)            | 36:2557 | `…/transfers/{transfer}/processing`                 | `finance.wallets.transfers.processing` | todo   |

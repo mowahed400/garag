@@ -107,7 +107,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     ]))->where('member', '[A-Z]{2}-[0-9]{3}')->name('team.show');
 
     // 03 · Finance & subscriptions
-    Route::inertia('finance', 'admin/Placeholder', $placeholder('nav.finance'))->name('finance.overview');
+    $financeScreens = [
+        'overview' => ['', 'overview'],
+        'revenue' => ['/revenue', 'revenue'],
+        'platform-wallet' => ['/platform-wallet', 'platform'],
+        'payments.index' => ['/payments', 'payments'],
+        'wallets.index' => ['/garage-wallets', 'wallets'],
+    ];
+    foreach ($financeScreens as $name => [$suffix, $screen]) {
+        Route::inertia("finance{$suffix}", 'admin/finance/Index', ['screen' => $screen])->name("finance.{$name}");
+    }
+    // Only the payment and garage with designed detail data are linked.
+    Route::inertia('finance/payments/{payment}', 'admin/finance/Index', ['screen' => 'payment'])
+        ->where('payment', 'PAY-07942')->name('finance.payments.show');
+    Route::inertia('finance/garage-wallets/{garage}', 'admin/finance/Index', ['screen' => 'wallet'])
+        ->where('garage', 'mansour')->name('finance.wallets.show');
+    Route::inertia('finance/garage-wallets/{garage}/transfers', 'admin/finance/Index', ['screen' => 'walletTransfers'])
+        ->where('garage', 'mansour')->name('finance.wallets.transfers');
     Route::inertia('finance/transfers', 'admin/Placeholder', $placeholder('nav.finance'))->name('finance.transfers.index');
     Route::inertia('subscriptions', 'admin/Placeholder', $placeholder('nav.subscriptions'))->name('subscriptions.index');
     Route::inertia('invoices', 'admin/Placeholder', $placeholder('nav.invoices'))->name('invoices.index');
