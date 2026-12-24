@@ -62,6 +62,45 @@ were built on request without a Figma frame, see O.)
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## R. Remaining operations and final QA (prompts 09–12)
+
+- All 63 designed frames are implemented. The users directory was already built; its stale checklist status is fixed.
+  Admin splash is `/admin` (`admin.splash`); `/` is the public website. Full results and limitations are recorded in
+  [masteradmin-qa.md](masteradmin-qa.md). Earlier milestone notes below describe their state at the time.
+- Added standalone subscriptions, plan configuration, invoices and invoice details, fines and violation details,
+  support inbox and conversation, communication center, message creation/preview/log, roles and audit log.
+  These use `mocks/operations.ts`, `i18n/operations/`, `i18n/workflows/`, and `admin/operations/*`.
+  Existing finance blocks render tables/details without adding the finance tab bar to standalone sections.
+- Plans: Basic, Professional and Enterprise cards and agreement rows open their form; Create plan starts empty.
+  Price/capacity validation accepts Arabic and Western digits; commission supports up to two decimals from 0–100%.
+  A 10,000 IQD payment preview updates immediately. Save draft and Publish store a local simulation per plan in
+  sessionStorage, with clear demo toasts. Only Professional has a designed garage limit (3); other limits start empty.
+  Static subscription cards and historical agreements retain the design snapshot.
+- Invoice INV-02541 and violation VI-00631 are the only designed detail records. Their existing garage/user rows now
+  link to those details. Unknown record URLs return 404. Invoice/fine/support search inputs filter local rows;
+  the dropdown filter chips retain the project's static behavior.
+- Support SUP-0184 accepts plain-text replies into a local thread and can be closed locally. Reply text is escaped,
+  empty replies are rejected, closure disables replying, and the conversation survives refresh in sessionStorage.
+  The historical inbox remains the design snapshot. Receipt attachment is inactive because no receipt file is provided.
+- Messaging: the form starts with the design's maintenance example, validates required content/channels and calendar
+  values, preserves drafts, and previews exactly what was entered. Confirmation appends one simulated log entry per
+  request, preventing duplicate confirmation, with no real messaging. The fixed May 2025 schedule is intentionally
+  allowed for this historical demonstration. Only Baghdad staff has a supplied recipient estimate (86); other audience
+  selections show an unknown estimate instead of inventing a count. Entered text is not translated by the UI switch.
+- Roles and audit are read-only mock screens. Administrator assignments, Security and Add administrator remain inactive.
+  The account-protection note reproduces the design, not a new enforcement mechanism; existing Fortify behavior is unchanged.
+- Final QA fixed duplicated breadcrumbs, clarified price/percentage units, marked previously inert export controls
+  inactive, and converted legacy code comments to English so the whole-tree comment check now passes.
+- Validation: lint/format, TypeScript, production build, PHP style, comment check, 11 frontend tests, and 68 PHP tests
+  (61 passed, seven intentionally skipped for disabled registration/password reset). SQLite was loaded from an isolated
+  temporary package for PHP tests; the system PHP configuration was not modified. A pre-existing demo-login test now
+  supplies matching CSRF/session tokens when it switches the app environment to local.
+- Browser QA: 372 views covering 62 frames at 1440/768/390 in Arabic and English, no page overflow or JS errors; the
+  remaining two-factor frame is covered by PHP authentication tests. All 75 discovered internal destinations resolve;
+  clicked all 15 sidebar destinations and 27 tab links, checked the mobile drawer, and exercised both old and new flows.
+  Ten pages were compared with supplied PNGs. New screens were checked against saved Figma structure/text because no
+  connected Figma tools or PNGs for those screens were available. Small typography/spacing differences remain documented.
+
 ## Q. Transfers (prompt 08)
 
 - Completed the transfer directory, ST-0708 detail, and five ST-0712 flow screens using the saved Figma layer tree.

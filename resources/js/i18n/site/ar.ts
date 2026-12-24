@@ -1,5 +1,5 @@
 /**
- * مَوقِف public website copy (Figma page "Website", 11:630).
+ * Mawqif public website copy (Figma page "Website", 11:630).
  * Arabic is exactly as in the design. Texts the Figma layer tree cut off are
  * completed here and listed in docs/website-checklist.md.
  */

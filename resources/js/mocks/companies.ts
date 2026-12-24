@@ -2,7 +2,7 @@ import type { BadgeTone } from '@/components/admin/StatusBadge.vue';
 import type { Localized, TranslationKey } from '@/i18n';
 import { governorates } from './common';
 
-// الشركات والبلديات (Figma 23:1198)
+// Companies and municipalities (Figma 23:1198)
 
 export type PlanKey = 'basic' | 'pro' | 'enterprise';
 export const planLabel: Record<PlanKey, TranslationKey> = {
@@ -11,7 +11,7 @@ export const planLabel: Record<PlanKey, TranslationKey> = {
     enterprise: 'plan.enterprise',
 };
 
-/** Plan terms (إضافة كراج · اختيار الاشتراك 25:2176). */
+/** Plan terms (add garage, subscription selection, 25:2176). */
 export const planDetails: Record<
     PlanKey,
     { monthlyFee: number; cap: number; commissionRate: number }

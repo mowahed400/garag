@@ -11,14 +11,11 @@ use Inertia\Inertia;
 |
 | Static screens built from the Figma design (see docs/masteradmin-checklist.md).
 | Only authentication is real; every page renders mock data on the frontend.
-| Pages that are not built yet render admin/Placeholder with the nav key
-| of their sidebar item.
+| All designed screens are implemented; form actions remain frontend simulations.
 |
 */
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    $placeholder = fn (string $navKey) => ['navKey' => $navKey];
-
     // 01 · Access & overview
     Route::inertia('dashboard', 'admin/Overview')->name('dashboard');
     Route::inertia('analytics', 'admin/Analytics')->name('analytics');
@@ -136,13 +133,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::inertia("finance/garage-wallets/{garage}/transfers/{transfer}/{$stage}", 'admin/finance/TransferFlow', ['stage' => $stage])
             ->where('garage', 'mansour')->where('transfer', 'ST-0712')->name("finance.wallets.transfers.{$stage}");
     }
-    Route::inertia('subscriptions', 'admin/Placeholder', $placeholder('nav.subscriptions'))->name('subscriptions.index');
-    Route::inertia('invoices', 'admin/Placeholder', $placeholder('nav.invoices'))->name('invoices.index');
-    Route::inertia('fines', 'admin/Placeholder', $placeholder('nav.fines'))->name('fines.index');
-
-    // 04 · Support, communications & administration
-    Route::inertia('support', 'admin/Placeholder', $placeholder('nav.support'))->name('support.index');
-    Route::inertia('messages', 'admin/Placeholder', $placeholder('nav.messages'))->name('messages.index');
-    Route::inertia('roles', 'admin/Placeholder', $placeholder('nav.roles'))->name('roles.index');
-    Route::inertia('audit-log', 'admin/Placeholder', $placeholder('nav.auditLog'))->name('audit-log');
+    // Standalone subscription, billing and administration screens.
+    foreach ([
+        'subscriptions' => ['subscriptions.index', 'subscriptions'],
+        'invoices' => ['invoices.index', 'invoices'],
+        'fines' => ['fines.index', 'fines'],
+        'support' => ['support.index', 'support'],
+        'messages' => ['messages.index', 'messages'],
+        'messages/log' => ['messages.log', 'messageLog'],
+        'roles' => ['roles.index', 'roles'],
+        'audit-log' => ['audit-log', 'audit'],
+    ] as $path => [$name, $screen]) {
+        Route::inertia($path, 'admin/operations/Index', ['screen' => $screen])->name($name);
+    }
+    Route::get('subscriptions/plans/{plan}', function (string $plan) {
+        return Inertia::render('admin/operations/Plan', ['plan' => $plan]);
+    })->whereIn('plan', ['create', 'basic', 'pro', 'enterprise'])->name('subscriptions.plans.edit');
+    Route::inertia('invoices/{invoice}', 'admin/operations/Index', ['screen' => 'invoice'])
+        ->where('invoice', 'INV-02541')->name('invoices.show');
+    Route::inertia('fines/{fine}', 'admin/operations/Index', ['screen' => 'fine'])
+        ->where('fine', 'VI-00631')->name('fines.show');
+    Route::inertia('support/{ticket}', 'admin/operations/SupportThread')
+        ->where('ticket', 'SUP-0184')->name('support.show');
+    Route::inertia('messages/create', 'admin/operations/MessageFlow', ['stage' => 'create'])->name('messages.create');
+    Route::inertia('messages/create/preview', 'admin/operations/MessageFlow', ['stage' => 'preview'])->name('messages.preview');
 });

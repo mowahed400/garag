@@ -2,7 +2,7 @@ import type { BadgeTone } from '@/components/admin/StatusBadge.vue';
 import type { Localized, TranslationKey } from '@/i18n';
 import { garageNames, governorates, sources } from './common';
 
-// المستخدمون (Figma 23:982) and ملف المستخدم (23:1090, 23:5700–23:6494)
+// Users (Figma 23:982) and user profile (23:1090, 23:5700–23:6494)
 
 export type UserStatus = 'active' | 'unverified' | 'suspended';
 
@@ -131,7 +131,7 @@ const plates = {
 
 const paid: Badge = { label: 'users.bookings.paid', tone: 'success' };
 
-/** Only U-10428 (نور علي حسن) has a detailed profile in the design. */
+/** Only U-10428 (Noor Ali Hassan) has a detailed profile in the design. */
 export const userProfiles: Record<string, UserProfile> = {
     'U-10428': {
         phone: '+964 770 000 1042',

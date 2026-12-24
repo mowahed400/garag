@@ -1,6 +1,6 @@
 import type ar from './ar';
 
-/** English copy for the مَوقِف website (written for this build; not in Figma). */
+/** English Mawqif website copy, written for this build rather than Figma. */
 const en: Record<keyof typeof ar, string> = {
     'site.brand': 'Mawqif',
     'site.brand.tagline': 'Your guide to parking and getting around Iraq.',

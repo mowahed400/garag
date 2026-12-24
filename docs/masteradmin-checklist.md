@@ -1,6 +1,7 @@
 # Masteradmin Checklist
 
 Figma: https://www.figma.com/design/mO2UpUyeHVIuuVeQfRGEzi/Untitled--Copy-?node-id=16-665
+Final review: all 63 designed frames are implemented; see [masteradmin-qa.md](masteradmin-qa.md).
 All frames are 1440×960. Status: `todo` → `done`. Route names are Laravel route names (Wayfinder: `@/routes/...`).
 `{garage}` etc. are mock slugs/IDs resolved from `resources/js/mocks`.
 
@@ -12,7 +13,7 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 
 | Frame          | Node   | URL                     | Route name                   | Status |
 | -------------- | ------ | ----------------------- | ---------------------------- | ------ |
-| شاشة البداية   | 23:662 | `/`                     | `home`                       | done   |
+| شاشة البداية   | 23:662 | `/admin`                | `admin.splash`               | done   |
 | تسجيل الدخول   | 23:693 | `/login`                | `login` (Fortify)            | done   |
 | التحقق الثنائي | 23:730 | `/two-factor-challenge` | `two-factor.login` (Fortify) | done   |
 | نظرة عامة      | 23:765 | `/dashboard`            | `dashboard`                  | done   |
@@ -22,7 +23,7 @@ first in RTL reading order). Bar charts keep a left-to-right time axis in both l
 
 | Frame                                              | Node    | URL                                  | Route name                 | Status |
 | -------------------------------------------------- | ------- | ------------------------------------ | -------------------------- | ------ |
-| المستخدمون                                         | 23:982  | `/users`                             | `users.index`              | todo   |
+| المستخدمون                                         | 23:982  | `/users`                             | `users.index`              | done   |
 | ملف المستخدم (tab النشاط)                          | 23:1090 | `/users/{user}`                      | `users.show`               | done   |
 | ملف المستخدم · السيارات                            | 23:5700 | `/users/{user}/vehicles`             | `users.vehicles`           | done   |
 | ملف المستخدم · الحجوزات                            | 23:5888 | `/users/{user}/bookings`             | `users.bookings`           | done   |
@@ -76,12 +77,12 @@ transfer flow, the التحويلات tab points to that garage's transfers (36:
 | تأكيد اعتماد تحويل (step 3)            | 36:2557 | `…/transfers/{transfer}/processing`                 | `finance.wallets.transfers.processing` | done   |
 | اكتمل التحويل · تأكيد البنك            | 37:2234 | `…/transfers/{transfer}/completed`                  | `finance.wallets.transfers.completed`  | done   |
 | تعذّر التحويل · رفض البنك               | 37:2367 | `…/transfers/{transfer}/failed`                     | `finance.wallets.transfers.failed`     | done   |
-| الاشتراكات                              | 23:1955 | `/subscriptions`                                    | `subscriptions.index`                  | todo   |
-| إعداد الباقة                           | 23:2063 | `/subscriptions/plans/{plan}`                       | `subscriptions.plans.edit`             | todo   |
-| الفواتير                               | 23:2171 | `/invoices`                                         | `invoices.index`                       | todo   |
-| تفاصيل الفاتورة                        | 23:2279 | `/invoices/{invoice}`                               | `invoices.show`                        | todo   |
-| الغرامات                               | 23:2387 | `/fines`                                            | `fines.index`                          | todo   |
-| تفاصيل المخالفة                        | 23:2495 | `/fines/{fine}`                                     | `fines.show`                           | todo   |
+| الاشتراكات                              | 23:1955 | `/subscriptions`                                    | `subscriptions.index`                  | done   |
+| إعداد الباقة                           | 23:2063 | `/subscriptions/plans/{plan}`                       | `subscriptions.plans.edit`             | done   |
+| الفواتير                               | 23:2171 | `/invoices`                                         | `invoices.index`                       | done   |
+| تفاصيل الفاتورة                        | 23:2279 | `/invoices/{invoice}`                               | `invoices.show`                        | done   |
+| الغرامات                               | 23:2387 | `/fines`                                            | `fines.index`                          | done   |
+| تفاصيل المخالفة                        | 23:2495 | `/fines/{fine}`                                     | `fines.show`                           | done   |
 
 Shell reference layers inside 27:4303 (not screens): مساحة العمل 27:4304, التنقل الرئيسي 27:4405.
 
@@ -89,14 +90,14 @@ Shell reference layers inside 27:4303 (not screens): مساحة العمل 27:43
 
 | Frame                                | Node    | URL                        | Route name         | Status |
 | ------------------------------------ | ------- | -------------------------- | ------------------ | ------ |
-| الدعم الفني                          | 23:2604 | `/support`                 | `support.index`    | todo   |
-| محادثة الدعم                         | 23:2712 | `/support/{ticket}`        | `support.show`     | todo   |
-| الإشعارات والرسائل (tab مركز التواصل) | 23:2820 | `/messages`                | `messages.index`   | todo   |
-| إنشاء رسالة (step 1)                 | 23:2928 | `/messages/create`         | `messages.create`  | todo   |
-| معاينة الإرسال (step 2)               | 23:3036 | `/messages/create/preview` | `messages.preview` | todo   |
-| سجل الإرسال (tab + step 3)            | 23:3144 | `/messages/log`            | `messages.log`     | todo   |
-| الأدوار والصلاحيات                     | 23:3252 | `/roles`                   | `roles.index`      | todo   |
-| سجل التدقيق                          | 23:3360 | `/audit-log`               | `audit-log`        | todo   |
+| الدعم الفني                          | 23:2604 | `/support`                 | `support.index`    | done   |
+| محادثة الدعم                         | 23:2712 | `/support/{ticket}`        | `support.show`     | done   |
+| الإشعارات والرسائل (tab مركز التواصل) | 23:2820 | `/messages`                | `messages.index`   | done   |
+| إنشاء رسالة (step 1)                 | 23:2928 | `/messages/create`         | `messages.create`  | done   |
+| معاينة الإرسال (step 2)               | 23:3036 | `/messages/create/preview` | `messages.preview` | done   |
+| سجل الإرسال (tab + step 3)            | 23:3144 | `/messages/log`            | `messages.log`     | done   |
+| الأدوار والصلاحيات                     | 23:3252 | `/roles`                   | `roles.index`      | done   |
+| سجل التدقيق                          | 23:3360 | `/audit-log`               | `audit-log`        | done   |
 
 ## Figma vs brief
 

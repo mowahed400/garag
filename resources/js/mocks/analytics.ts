@@ -1,7 +1,7 @@
 import type { Localized } from '@/i18n';
 import { governorates } from './common';
 
-// تحليلات المنصة (Figma 23:873)
+// Platform analytics (Figma 23:873)
 
 export const analyticsPeriod = { from: '2025-04-25', to: '2025-05-24' };
 

@@ -37,7 +37,7 @@ export default {
     'nav.roles': 'الأدوار والصلاحيات',
     'nav.auditLog': 'سجل التدقيق',
 
-    // Auth: brand panel (لوحة الهوية)
+    // Auth: brand panel
     'auth.brand.scope': 'GARAJY  /  PLATFORM CONTROL',
     'auth.brand.heroLine1': 'إدارة مركزية.',
     'auth.brand.heroLine2': 'رؤية أوضح.',
@@ -50,13 +50,13 @@ export default {
     'auth.brand.websiteDesc': 'التسجيل وقنوات الوصول',
     'auth.restricted': 'وصول مخصّص للمسؤولين المخوّلين فقط.',
 
-    // شاشة البداية
+    // Splash screen
     'auth.splash.title': 'منصة واحدة لإدارة المنظومة',
     'auth.splash.subtitle':
         'راقب تشغيل كراجي وتجربة السائق في مَوقِف والموقع العام من مساحة واحدة.',
     'auth.splash.start': 'ابدأ',
 
-    // تسجيل الدخول
+    // Sign in
     'auth.login.title': 'تسجيل دخول الإدارة',
     'auth.login.subtitle':
         'استخدم بريد العمل وكلمة المرور المخصّصة لمسؤول المنصة.',
@@ -68,7 +68,7 @@ export default {
     'auth.login.demoHint': 'بيئة التطوير فقط · الدخول كـ',
     'auth.login.forgot': 'نسيت كلمة المرور؟ تواصل مع مسؤول الصلاحيات.',
 
-    // التحقق الثنائي (Fortify TOTP: the design's e-mail copy is adapted)
+    // Two-factor authentication (Fortify TOTP: adapted from the email design)
     'auth.twoFactor.title': 'تحقّق من هويتك',
     'auth.twoFactor.subtitle':
         'أدخل رمز التحقق المكوّن من ٦ أرقام من تطبيق المصادقة.',
@@ -111,7 +111,7 @@ export default {
     'status.inReview': 'قيد المراجعة',
     'status.unpaid': 'غير مدفوعة',
 
-    // نظرة عامة
+    // Overview
     'overview.subtitle':
         'ابدأ بالمهام المعلّقة، ثم تابع مؤشرات مَوقِف وكراجي والموقع العام.',
     'overview.export': 'تصدير الملخص',
@@ -146,7 +146,7 @@ export default {
     'overview.trend.subtitle': 'الدخل اليومي المحصّل · آخر ٧ أيام',
     'overview.trend.unit': 'مليون د.ع',
 
-    // تحليلات المنصة
+    // Platform analytics
     'analytics.subtitle':
         'قارن التسجيلات والكراجات والإيرادات حسب المحافظة والتاريخ والمصدر.',
     'analytics.export': 'تصدير التحليلات',
@@ -169,7 +169,7 @@ export default {
     'analytics.table.occupancy': 'متوسط الإشغال',
     'analytics.table.income': 'الدخل للفترة',
 
-    // المستخدمون (23:982)
+    // Users (23:982)
     'users.subtitle': 'حسابات السائقين المسجّلين عبر مَوقِف والموقع العام.',
     'users.export': 'تصدير النتائج',
     'users.filter.search': 'بحث بالاسم أو الهاتف',
@@ -194,7 +194,7 @@ export default {
     'users.status.unverified': 'غير موثّق',
     'users.status.suspended': 'موقوف',
 
-    // ملف المستخدم (23:1090 + tabs)
+    // User profile (23:1090 + tabs)
     'users.profile': 'ملف المستخدم',
     'users.profile.subtitle': 'ملف المستخدم :id · :source · :governorate',
     'users.profile.sendNotification': 'إرسال إشعار',
@@ -492,7 +492,7 @@ export default {
     'placeholder.title': 'قيد الإنشاء',
     'placeholder.body': 'هذه الصفحة جزء من التصميم وسيتم بناؤها في مرحلة لاحقة.',
 
-    // إضافة كراج / تعديل الكراج wizard (23:1522, 25:2176, 25:2361)
+    // Add/edit garage wizard (23:1522, 25:2176, 25:2361)
     'garageWizard.crumb': 'إضافة كراج',
     'garageWizard.title': 'إضافة كراج جديد',
     'garageWizard.subtitle': 'البيانات التشغيلية والاشتراك قبل اعتماد الكراج.',

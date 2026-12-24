@@ -3,7 +3,7 @@ import type { SiteIconName } from '@/components/site/SiteIcon.vue';
 import { governorates as governorateNames } from './common';
 
 /**
- * Content of the مَوقِف public website (Figma page "Website", 11:630).
+ * Content of the Mawqif public website (Figma page "Website", 11:630).
  * Arabic is exactly as in the design; locations are the design's examples.
  */
 
@@ -158,7 +158,7 @@ export const services: Service[] = [
 
 export type Feature = { icon: SiteIconName; title: Localized; body: Localized };
 
-/** ليش الأمان ويّانا؟ (home 12:240), Arabic reading order. */
+/** Safety section (home 12:240), Arabic reading order. */
 export const trustPoints: Feature[] = [
     {
         icon: 'lock',
@@ -186,7 +186,7 @@ export const trustPoints: Feature[] = [
     },
 ];
 
-/** ليش كراجي؟ page (13:404), Arabic reading order. */
+/** Why Garajy page (13:404), Arabic reading order. */
 export const garajyFeatures: Feature[] = [
     {
         icon: 'qr',
@@ -256,7 +256,7 @@ export type App = {
     };
 };
 
-/** Arabic reading order: مَوقِف (users) first. */
+/** Arabic reading order: Mawqif (users) first. */
 export const apps: App[] = [
     {
         id: 'mawqif',
@@ -328,7 +328,7 @@ export const apps: App[] = [
 
 export type LegalSection = { id: string; title: Localized; body: Localized };
 
-/** سياسة الخصوصية (12:498). Body texts marked † are completed (cut off in Figma). */
+/** Privacy policy (12:498). Text marked with a dagger completes cropped Figma copy. */
 export const privacySections: LegalSection[] = [
     {
         id: 'browsing',
@@ -370,7 +370,7 @@ export const privacySections: LegalSection[] = [
     },
 ];
 
-/** شروط الاستخدام (12:517). Body texts marked † are completed (cut off in Figma). */
+/** Terms of use (12:517). Text marked with a dagger completes cropped Figma copy. */
 export const termsSections: LegalSection[] = [
     {
         id: 'directory',
@@ -417,7 +417,7 @@ export type AssistantTopic = {
     link: { label: Localized; route: 'explore' | 'governorates' | 'register' };
 };
 
-/** مساعد مَوقِف topics (13:455). Answers are not in the design. */
+/** Mawqif assistant topics (13:455). Answers are not in the design. */
 export const assistantTopics: AssistantTopic[] = [
     {
         id: 'find',

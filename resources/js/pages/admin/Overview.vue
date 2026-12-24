@@ -108,7 +108,7 @@ const incomeBars = computed(() =>
 
     <PageHeader :title="t('nav.overview')" :subtitle="t('overview.subtitle')">
         <template #actions>
-            <AdminButton>{{ t('overview.export') }}</AdminButton>
+            <AdminButton inactive>{{ t('overview.export') }}</AdminButton>
         </template>
     </PageHeader>
 

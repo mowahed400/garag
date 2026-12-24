@@ -512,7 +512,16 @@ const invoiceRows = computed(() =>
             />
         </div>
         <SectionCard :title="t('garage.billing.invoices')" dense>
-            <DataTable :columns="invoiceColumns" :rows="invoiceRows">
+            <DataTable
+                :columns="invoiceColumns"
+                :rows="invoiceRows"
+                :row-href="
+                    (row) =>
+                        row.ref === 'INV-02541'
+                            ? '/invoices/INV-02541'
+                            : undefined
+                "
+            >
                 <template #cell-status="{ row }">
                     <StatusBadge
                         :label="t(row.status.label)"

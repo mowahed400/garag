@@ -22,7 +22,7 @@ export type SiteLink = {
     activePrefix?: string;
 };
 
-/** روابط الموقع (Figma 12:69), Arabic reading order. */
+/** Website links (Figma 12:69), Arabic reading order. */
 export const siteNav: SiteLink[] = [
     { label: 'site.nav.home', href: home() },
     {
@@ -36,7 +36,7 @@ export const siteNav: SiteLink[] = [
     { label: 'site.nav.apps', href: apps() },
 ];
 
-/** تذييل الموقع (Figma 12:383) columns, Arabic reading order. */
+/** Website footer columns (Figma 12:383), Arabic reading order. */
 export const footerColumns: { title: TranslationKey; links: SiteLink[] }[] = [
     {
         title: 'site.footer.explore',

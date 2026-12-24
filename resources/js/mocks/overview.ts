@@ -2,7 +2,7 @@ import type { BadgeTone } from '@/components/admin/StatusBadge.vue';
 import type { Localized, TranslationKey } from '@/i18n';
 import { sources } from './common';
 
-// نظرة عامة (Figma 23:765)
+// Overview (Figma 23:765)
 
 export const overviewTasks = {
     garageApprovals: 5,

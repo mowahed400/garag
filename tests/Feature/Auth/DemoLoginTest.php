@@ -25,7 +25,9 @@ class DemoLoginTest extends TestCase
         // Routes were registered while booting as "testing"; add it as web.php does in local.
         Route::post('demo-login', [DemoLoginController::class, 'store'])->middleware(['web', 'guest']);
 
-        $this->post('/demo-login')
+        // Switching to local enables CSRF checks, so provide a real matching session token.
+        $this->withSession(['_token' => 'demo-login-test-token'])
+            ->post('/demo-login', ['_token' => 'demo-login-test-token'])
             ->assertRedirect(config('fortify.home'));
 
         $this->assertAuthenticatedAs(User::where('email', config('admin.email'))->first());

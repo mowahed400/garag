@@ -53,7 +53,7 @@ const rows = computed(() =>
 
     <PageHeader :title="t('nav.users')" :subtitle="t('users.subtitle')">
         <template #actions>
-            <AdminButton>{{ t('users.export') }}</AdminButton>
+            <AdminButton inactive>{{ t('users.export') }}</AdminButton>
         </template>
     </PageHeader>
 

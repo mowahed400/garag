@@ -9,7 +9,7 @@ import { garageNames, governorates } from './common';
 import type { PlanKey } from './companies';
 import { owners } from './companies';
 
-// الكراجات (23:1306), تفاصيل الكراج (23:1414 + tabs), ملف كراج … (25:5097–25:5826).
+// Garage directory (23:1306), details (23:1414 + tabs), profiles (25:5097–25:5826).
 // Photos are cropped from the Figma frame exports (design/*.png).
 
 type Badge = { label: TranslationKey; tone: BadgeTone };
@@ -29,7 +29,7 @@ export const garagesKpis = {
     suspended: 3,
 };
 
-/** Garage directory rows. Mansour opens تفاصيل الكراج, the others ملف كراج. */
+/** Garage directory rows. Mansour opens details; the others open profiles. */
 export const garageDirectory: {
     slug: GarageSlug;
     name: Localized;
@@ -108,7 +108,7 @@ export const DAYS: TranslationKey[] = [
     'day.fri',
 ];
 
-/** Opening hours per day (Sat → Fri); null = غير متاح. */
+/** Opening hours per day (Sat to Fri); null means unavailable. */
 export type WeekHours = ([string, string] | null)[];
 
 const week = (
@@ -183,7 +183,7 @@ export type GarageProfile = {
 
 const equipment = { covered: true, cctv: true, insurance: false, ev: false };
 
-/** ملف كراج: one template, four data variants (الشط and النهر are not operating). */
+/** Garage profiles share a template; Shatt and Nahr are not operating. */
 export const garageProfiles: Record<
     Exclude<GarageSlug, 'mansour'>,
     GarageProfile
@@ -279,7 +279,7 @@ export type ParkingSession = {
     status: Badge;
 };
 
-/** تفاصيل الكراج: كراج المنصور (G-001), the only garage with the tabbed view. */
+/** Mansour garage details (G-001), the only garage with the tabbed view. */
 export const mansour = {
     id: 'G-001',
     name: garageNames.mansour,
@@ -406,9 +406,9 @@ export const mansour = {
     ],
 };
 
-// إضافة كراج / تعديل الكراج wizard (23:1522, 25:2176, 25:2361).
+// Add/edit garage wizard (23:1522, 25:2176, 25:2361).
 
-/** Managers offered in "المدير المسؤول" (names used across the garage screens). */
+/** Manager choices use names shown across the garage screens. */
 export const garageManagers = {
     omar: { ar: 'عمر كريم', en: 'Omar Karim' },
     ali: sharedProfile.manager,
@@ -423,7 +423,7 @@ export type ContractMode = 'upload' | 'template' | 'none';
 export const EQUIPMENT_KEYS = ['cctv', 'ev', 'insurance', 'guards'] as const;
 export type EquipmentKey = (typeof EQUIPMENT_KEYS)[number];
 
-/** Prefill for تعديل الكراج: each garage's data as shown on its screens. */
+/** Edit-garage prefill uses each garage's displayed data. */
 export type GarageWizardSeed = {
     owner: OwnerKey;
     name: Localized;

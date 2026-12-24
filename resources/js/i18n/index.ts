@@ -3,6 +3,10 @@ import { computed } from 'vue';
 import { update as updateLocale } from '@/routes/locale';
 import adminAr from './ar';
 import adminEn from './en';
+import operationsAr from './operations/ar';
+import operationsEn from './operations/en';
+import workflowsAr from './workflows/ar';
+import workflowsEn from './workflows/en';
 import financeAr from './finance/ar';
 import financeEn from './finance/en';
 import siteAr from './site/ar';
@@ -10,9 +14,23 @@ import siteEn from './site/en';
 import transfersAr from './transfers/ar';
 import transfersEn from './transfers/en';
 
-// Admin dashboard copy + public website (مَوقِف) copy, one key space.
-const ar = { ...adminAr, ...siteAr, ...financeAr, ...transfersAr };
-const en = { ...adminEn, ...siteEn, ...financeEn, ...transfersEn };
+// Admin dashboard and Mawqif public website copy share one key space.
+const ar = {
+    ...adminAr,
+    ...siteAr,
+    ...financeAr,
+    ...transfersAr,
+    ...operationsAr,
+    ...workflowsAr,
+};
+const en = {
+    ...adminEn,
+    ...siteEn,
+    ...financeEn,
+    ...transfersEn,
+    ...operationsEn,
+    ...workflowsEn,
+};
 
 export type Locale = 'ar' | 'en';
 export type TranslationKey = keyof typeof ar;
@@ -22,7 +40,7 @@ export type Localized = { ar: string; en: string };
 
 const dictionaries: Record<Locale, Record<TranslationKey, string>> = { ar, en };
 
-// Arabic uses Arabic-Indic digits (٠١٢٣…); English uses Western digits.
+// Arabic uses Arabic-Indic digits; English uses Western digits.
 const intlLocales: Record<Locale, string> = {
     ar: 'ar-IQ-u-nu-arab',
     en: 'en-US',
@@ -59,14 +77,14 @@ export function useI18n() {
         );
     }
 
-    /** Format an amount in Iraqi dinar, e.g. "١٢٬٥٠٠ د.ع" / "12,500 IQD". */
+    /** Format an Iraqi dinar amount with localized digits and currency. */
     function money(value: number): string {
         return `${n(value)} ${t('currency.iqd')}`;
     }
 
     /**
      * Format a date. Arabic uses the Iraqi month names from the design
-     * (e.g. "٢٤ أيار ٢٠٢٥").
+     * (e.g. May 24, 2025, localized).
      */
     function date(
         value: string | Date,

@@ -36,7 +36,7 @@ const week = (open: string, close: string, friday?: [string, string]) =>
     });
 
 /**
- * The design's preview moment ("توقيت بغداد · السبت، ١٠:٣٠"): "open now"
+ * The design preview moment (Saturday, 10:30 Baghdad time): "open now"
  * and the KPIs are computed against it.
  */
 export const PREVIEW = { day: 0, time: '10:30' };
@@ -58,7 +58,7 @@ export type FuelStation = {
 };
 
 /**
- * محطة وقود المنصور is the designed details screen; الشط and الموصل reuse
+ * Mansour fuel station has a designed detail screen; Shatt and Mosul reuse
  * it with their directory data (weekly hours other than today inferred).
  */
 export const fuelStations: FuelStation[] = [

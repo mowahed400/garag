@@ -13,7 +13,7 @@ export type AssistantMessage = {
 };
 
 /**
- * مساعد مَوقِف (Figma 13:443): a scripted, front-end only helper.
+ * Mawqif assistant (Figma 13:443): a scripted, frontend-only helper.
  * Nothing is sent anywhere; the conversation lives for the visit
  * (kept across page navigations, reset on reload).
  */

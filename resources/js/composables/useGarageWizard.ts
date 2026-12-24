@@ -15,7 +15,7 @@ import type {
 } from '@/mocks/garages';
 
 /**
- * Front-end only state of the إضافة كراج / تعديل الكراج wizard, shared by
+ * Frontend-only state of the add/edit garage wizard, shared by
  * its three routes and kept in sessionStorage so a refresh keeps it.
  * Nothing is sent to the server.
  */
@@ -58,7 +58,7 @@ const blank = (): GarageDraft => ({
     billing: 'monthly',
 });
 
-/** تعديل الكراج: the draft starts from the garage's mock data. */
+/** Edit garage: the draft starts from the garage's mock data. */
 function fromGarage(slug: GarageSlug, locale: Locale): GarageDraft {
     const seed = garageWizardSeeds[slug];
 

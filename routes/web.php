@@ -31,7 +31,7 @@ Route::name('site.')->group(function () {
     Route::inertia('garage/login', 'site/GarageLogin')->name('garage.login');
 });
 
-// شاشة البداية (Figma 23:662): Master Admin entry point
+// Splash screen (Figma 23:662): Master Admin entry point
 Route::inertia('admin', 'auth/Splash')->name('admin.splash');
 
 Route::put('locale', [LocaleController::class, 'update'])->name('locale.update');

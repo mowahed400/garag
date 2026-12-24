@@ -4,7 +4,8 @@ Central admin panel of the Garajy garage/parking booking platform, built from th
 "Masteradmin dashboard" design. Laravel 13 + Inertia 3 + Vue 3 (TypeScript) + Tailwind 4.
 
 - Arabic (default, right-to-left) and English, switchable from the top bar or the sign-in screens.
-- Authentication is real (Laravel Fortify). Every other screen is static and renders mock data.
+- Authentication is real (Laravel Fortify). All 63 admin design frames are implemented with mock data; forms,
+  transfer simulations, support replies and messaging operate locally. See [final QA](docs/masteradmin-qa.md).
 - Design brief and per-screen checklist: [docs/masteradmin-brief.md](docs/masteradmin-brief.md),
   [docs/masteradmin-checklist.md](docs/masteradmin-checklist.md).
 
@@ -42,7 +43,7 @@ route is not registered and the button is not rendered.
 
 ## Sign-in flow
 
-`/` (شاشة البداية) → `/login` (تسجيل الدخول) → `/two-factor-challenge` (التحقق الثنائي) → `/dashboard` (نظرة عامة).
+`/admin` (شاشة البداية) → `/login` (تسجيل الدخول) → `/two-factor-challenge` (التحقق الثنائي) → `/dashboard` (نظرة عامة).
 
 Two-factor authentication uses an authenticator app (TOTP). The 2FA step only appears once
 the admin has turned it on: sign in, open `/settings/security`, enable two-factor
@@ -61,7 +62,7 @@ messages in `lang/ar`.
 ```bash
 npm run check          # lint + format
 npm run types:check
-npm run test:frontend  # transfer simulation tests (Node 22.6+)
+npm run test:frontend  # transfer, plan and message logic (Node 22.6+)
 vendor/bin/pint --test
 php artisan test       # needs the pdo_sqlite PHP extension (phpunit.xml uses in-memory SQLite)
 ```

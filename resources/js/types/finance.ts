@@ -21,7 +21,7 @@ export type FinanceBlock =
           rows: {
               cells: {
                   value: FinanceValue;
-                  tone?: 'success' | 'warning' | 'danger';
+                  tone?: 'success' | 'warning' | 'danger' | 'brand' | 'neutral';
               }[];
               href?: string;
           }[];

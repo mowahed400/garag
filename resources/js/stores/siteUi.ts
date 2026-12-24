@@ -2,7 +2,7 @@ import { router } from '@inertiajs/vue3';
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
 
-/** UI state shared by the مَوقِف website shell (header drawer). */
+/** UI state shared by the Mawqif website shell (header drawer). */
 export const useSiteUiStore = defineStore('siteUi', () => {
     const menuOpen = ref(false);
 

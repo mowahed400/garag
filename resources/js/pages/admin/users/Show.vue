@@ -212,7 +212,7 @@ const paymentRows = computed(() =>
                 })
             "
         >
-            <!-- Not designed as screens: inactive until messaging (prompt 10) -->
+            <!-- Individual-recipient messaging is not part of the bulk-message design. -->
             <template #actions>
                 <AdminButton variant="soft" inactive>
                     {{ t('users.profile.sendNotification') }}
@@ -327,6 +327,12 @@ const paymentRows = computed(() =>
                     <DataTable
                         :columns="fineColumns"
                         :rows="fineRows"
+                        :row-href="
+                            (row) =>
+                                row.id === 'VI-00631'
+                                    ? '/fines/VI-00631'
+                                    : undefined
+                        "
                         min-width="760px"
                     >
                         <template #cell-status="{ row }">
