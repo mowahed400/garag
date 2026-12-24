@@ -6,6 +6,8 @@ withDefaults(
         steps: string[];
         /** Zero-based index of the current step. */
         current: number;
+        /** Optional design numbering, e.g. bank outcomes numbered 4. */
+        numbers?: number[];
         /**
          * Add garage highlights the current step in ink; the transfer flow
          * uses brand purple text and a tighter gap.
@@ -39,7 +41,7 @@ const { n } = useI18n();
             ]"
             :aria-current="index === current ? 'step' : undefined"
         >
-            {{ n(index + 1) }}. {{ step }}
+            {{ n(numbers?.[index] ?? index + 1) }}. {{ step }}
         </li>
     </ol>
 </template>

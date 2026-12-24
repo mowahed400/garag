@@ -113,6 +113,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         'platform-wallet' => ['/platform-wallet', 'platform'],
         'payments.index' => ['/payments', 'payments'],
         'wallets.index' => ['/garage-wallets', 'wallets'],
+        'transfers.index' => ['/transfers', 'transfers'],
     ];
     foreach ($financeScreens as $name => [$suffix, $screen]) {
         Route::inertia("finance{$suffix}", 'admin/finance/Index', ['screen' => $screen])->name("finance.{$name}");
@@ -124,7 +125,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->where('garage', 'mansour')->name('finance.wallets.show');
     Route::inertia('finance/garage-wallets/{garage}/transfers', 'admin/finance/Index', ['screen' => 'walletTransfers'])
         ->where('garage', 'mansour')->name('finance.wallets.transfers');
-    Route::inertia('finance/transfers', 'admin/Placeholder', $placeholder('nav.finance'))->name('finance.transfers.index');
+    Route::inertia('finance/transfers/{transfer}', 'admin/finance/Index', ['screen' => 'transfer'])
+        ->where('transfer', 'ST-0708')->name('finance.transfers.show');
+    // Frontend-only simulation: no transfer POST endpoints or bank calls.
+    foreach (['create' => '/create', 'review' => '/create/review'] as $stage => $suffix) {
+        Route::inertia("finance/garage-wallets/{garage}/transfers{$suffix}", 'admin/finance/TransferFlow', ['stage' => $stage])
+            ->where('garage', 'mansour')->name("finance.wallets.transfers.{$stage}");
+    }
+    foreach (['processing', 'completed', 'failed'] as $stage) {
+        Route::inertia("finance/garage-wallets/{garage}/transfers/{transfer}/{$stage}", 'admin/finance/TransferFlow', ['stage' => $stage])
+            ->where('garage', 'mansour')->where('transfer', 'ST-0712')->name("finance.wallets.transfers.{$stage}");
+    }
     Route::inertia('subscriptions', 'admin/Placeholder', $placeholder('nav.subscriptions'))->name('subscriptions.index');
     Route::inertia('invoices', 'admin/Placeholder', $placeholder('nav.invoices'))->name('invoices.index');
     Route::inertia('fines', 'admin/Placeholder', $placeholder('nav.fines'))->name('fines.index');

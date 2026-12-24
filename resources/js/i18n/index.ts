@@ -7,10 +7,12 @@ import financeAr from './finance/ar';
 import financeEn from './finance/en';
 import siteAr from './site/ar';
 import siteEn from './site/en';
+import transfersAr from './transfers/ar';
+import transfersEn from './transfers/en';
 
 // Admin dashboard copy + public website (مَوقِف) copy, one key space.
-const ar = { ...adminAr, ...siteAr, ...financeAr };
-const en = { ...adminEn, ...siteEn, ...financeEn };
+const ar = { ...adminAr, ...siteAr, ...financeAr, ...transfersAr };
+const en = { ...adminEn, ...siteEn, ...financeEn, ...transfersEn };
 
 export type Locale = 'ar' | 'en';
 export type TranslationKey = keyof typeof ar;

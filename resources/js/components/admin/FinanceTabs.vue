@@ -12,7 +12,7 @@ import {
 } from '@/routes/finance/wallets';
 import { index as subscriptions } from '@/routes/subscriptions';
 
-const props = defineProps<{ screen: FinanceScreenName }>();
+const props = defineProps<{ screen: FinanceScreenName | 'transferFlow' }>();
 const { t } = useI18n();
 const tabs = computed(() => [
     {
@@ -32,10 +32,17 @@ const tabs = computed(() => [
     },
     {
         label: t('finance.transfers'),
-        href: ['wallet', 'walletTransfers'].includes(props.screen)
+        href: ['wallet', 'walletTransfers', 'transferFlow'].includes(
+            props.screen,
+        )
             ? walletTransfers('mansour')
             : transfers(),
-        active: props.screen === 'walletTransfers',
+        active: [
+            'walletTransfers',
+            'transfers',
+            'transfer',
+            'transferFlow',
+        ].includes(props.screen),
     },
     {
         label: t('finance.garage.wallets'),

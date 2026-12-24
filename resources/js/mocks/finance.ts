@@ -1,7 +1,9 @@
 import type { FinanceScreen } from '@/types/finance';
+import { transferScreens } from './transfers';
 
 // Static May 24–25, 2025 examples from the saved Figma finance frames.
 export const financeScreens = {
+    ...transferScreens,
     overview: {
         title: 'finance.financial.center',
         subtitle:
@@ -205,7 +207,7 @@ export const financeScreens = {
                                         tone: 'success',
                                     },
                                 ],
-                                href: '/finance/transfers',
+                                href: '/finance/transfers/ST-0708',
                             },
                             {
                                 cells: [
@@ -474,7 +476,7 @@ export const financeScreens = {
         actions: [
             {
                 label: 'finance.request.owner.transfer',
-                href: '/finance/transfers',
+                href: '/finance/garage-wallets/mansour/transfers/create',
             },
             {
                 label: 'finance.export.wallet.statement',
@@ -1250,7 +1252,7 @@ export const financeScreens = {
         actions: [
             {
                 label: 'finance.request.owner.transfer',
-                href: '/finance/transfers',
+                href: '/finance/garage-wallets/mansour/transfers/create',
             },
             {
                 label: 'finance.export.account.statement',
@@ -1364,7 +1366,7 @@ export const financeScreens = {
                                 },
                             },
                         ],
-                        href: '/finance/transfers',
+                        href: '/finance/transfers/ST-0708',
                     },
                     {
                         cells: [
@@ -1417,7 +1419,7 @@ export const financeScreens = {
         actions: [
             {
                 label: 'finance.request.owner.transfer',
-                href: '/finance/transfers',
+                href: '/finance/garage-wallets/mansour/transfers/create',
             },
             {
                 label: 'finance.export.garage.transfers',
@@ -1536,7 +1538,7 @@ export const financeScreens = {
                                 tone: 'success',
                             },
                         ],
-                        href: '/finance/transfers',
+                        href: '/finance/transfers/ST-0708',
                     },
                     {
                         cells: [

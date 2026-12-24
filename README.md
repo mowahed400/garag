@@ -61,6 +61,7 @@ messages in `lang/ar`.
 ```bash
 npm run check          # lint + format
 npm run types:check
+npm run test:frontend  # transfer simulation tests (Node 22.6+)
 vendor/bin/pint --test
 php artisan test       # needs the pdo_sqlite PHP extension (phpunit.xml uses in-memory SQLite)
 ```

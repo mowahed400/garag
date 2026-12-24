@@ -66,16 +66,16 @@ transfer flow, the التحويلات tab points to that garage's transfers (36:
 | محفظة المنصة                           | 27:4142 | `/finance/platform-wallet`                          | `finance.platform-wallet`              | done   |
 | دفعات المستخدمين الإلكترونية            | 27:4303 | `/finance/payments`                                 | `finance.payments.index`               | done   |
 | تفاصيل دفعة المستخدم                   | 27:4464 | `/finance/payments/{payment}`                       | `finance.payments.show`                | done   |
-| التحويلات وتسويات الملاك                 | 27:4625 | `/finance/transfers`                                | `finance.transfers.index`              | todo   |
-| تفاصيل التحويل                         | 27:4786 | `/finance/transfers/{transfer}`                     | `finance.transfers.show`               | todo   |
+| التحويلات وتسويات الملاك                 | 27:4625 | `/finance/transfers`                                | `finance.transfers.index`              | done   |
+| تفاصيل التحويل                         | 27:4786 | `/finance/transfers/{transfer}`                     | `finance.transfers.show`               | done   |
 | محافظ الكراجات                         | 27:4947 | `/finance/garage-wallets`                           | `finance.wallets.index`                | done   |
 | كشف محفظة كراج المنصور                 | 27:5108 | `/finance/garage-wallets/{garage}`                  | `finance.wallets.show`                 | done   |
 | محفظة كراج المنصور · التحويلات          | 36:2882 | `/finance/garage-wallets/{garage}/transfers`        | `finance.wallets.transfers`            | done   |
-| إنشاء تحويل مستحقات (step 1)           | 36:2142 | `/finance/garage-wallets/{garage}/transfers/create` | `finance.wallets.transfers.create`     | todo   |
-| مراجعة واعتماد تحويل (step 2)          | 36:2350 | `…/transfers/create/review`                         | `finance.wallets.transfers.review`     | todo   |
-| تأكيد اعتماد تحويل (step 3)            | 36:2557 | `…/transfers/{transfer}/processing`                 | `finance.wallets.transfers.processing` | todo   |
-| اكتمل التحويل · تأكيد البنك            | 37:2234 | `…/transfers/{transfer}/completed`                  | `finance.wallets.transfers.completed`  | todo   |
-| تعذّر التحويل · رفض البنك               | 37:2367 | `…/transfers/{transfer}/failed`                     | `finance.wallets.transfers.failed`     | todo   |
+| إنشاء تحويل مستحقات (step 1)           | 36:2142 | `/finance/garage-wallets/{garage}/transfers/create` | `finance.wallets.transfers.create`     | done   |
+| مراجعة واعتماد تحويل (step 2)          | 36:2350 | `…/transfers/create/review`                         | `finance.wallets.transfers.review`     | done   |
+| تأكيد اعتماد تحويل (step 3)            | 36:2557 | `…/transfers/{transfer}/processing`                 | `finance.wallets.transfers.processing` | done   |
+| اكتمل التحويل · تأكيد البنك            | 37:2234 | `…/transfers/{transfer}/completed`                  | `finance.wallets.transfers.completed`  | done   |
+| تعذّر التحويل · رفض البنك               | 37:2367 | `…/transfers/{transfer}/failed`                     | `finance.wallets.transfers.failed`     | done   |
 | الاشتراكات                              | 23:1955 | `/subscriptions`                                    | `subscriptions.index`                  | todo   |
 | إعداد الباقة                           | 23:2063 | `/subscriptions/plans/{plan}`                       | `subscriptions.plans.edit`             | todo   |
 | الفواتير                               | 23:2171 | `/invoices`                                         | `invoices.index`                       | todo   |

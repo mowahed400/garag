@@ -62,6 +62,27 @@ were built on request without a Figma frame, see O.)
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## Q. Transfers (prompt 08)
+
+- Completed the transfer directory, ST-0708 detail, and five ST-0712 flow screens using the saved Figma layer tree.
+  No connected Figma tools or transfer PNG exports were available; exact screenshot comparison remains pending.
+- Historical directory/detail data lives in `mocks/transfers.ts`, rendered through the existing finance components.
+  The five flow stages share `admin/finance/TransferFlow`, with Arabic/English copy in `i18n/transfers/`.
+- Frontend-only session state: amount, source, beneficiary, reason and stage survive refresh in sessionStorage.
+  Both digit systems are accepted; amounts must be whole IQD from 1 through 620,000. Review does not reserve funds;
+  approval reserves them; bank success deducts once; bank rejection releases the reservation. Retry requires approval
+  again. Direct links to another stage return to the saved stage. Finish resets the simulation.
+- The simulation is separate from the historical May 24–25 wallet snapshots. Only Mansour and ST-0712 have a designed
+  flow; only ST-0708 has historical details. Unsupported record URLs return 404. Export and settlement-download
+  actions remain inactive; filters remain static. There are no bank calls or transfer mutation endpoints.
+- Shared Stepper accepts optional numbering for the design's bank outcome step 4; FinanceTabs highlights Transfers
+  and links to Mansour history inside the flow. Existing owner-transfer actions now open the creation screen.
+- Validation: production build, TypeScript, lint/format, route style, and seven transfer logic tests passed.
+  `npm run test:frontend` runs those tests on Node 22.6+. Browser checks passed all seven screens at 1440/768/390 in
+  Arabic/English (42 views), with no overflow or JavaScript errors. Checked validation, editing, refresh, failure/retry,
+  success, finish, deep-link guards, guest redirects and invalid-ID 404s. Desktop screenshots were visually reviewed.
+  PHP tests remain blocked by missing `pdo_sqlite` (61 database errors; three tests pass).
+
 ## P. Finance, wallets and payments (prompt 07)
 
 - Eight screens implemented from the saved Figma layer tree: financial center, revenue, platform wallet,
