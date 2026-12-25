@@ -390,7 +390,7 @@ export default {
     'garage.filter.garage': 'الكراج: :name',
     'garage.filter.paymentAll': 'طريقة الدفع: الكل',
     'garage.income.parkingToday': 'دخل الوقوف اليوم',
-    'garage.income.estCommission': 'عمولة المنصة التقديرية',
+    'garage.income.estCommission': 'عمولتنا التقديرية (:rate٪): :amount',
     'garage.income.period': 'الفترة',
     'garage.income.localTime': 'التوقيت المحلي',
     'garage.income.scope': 'نطاق التقرير',

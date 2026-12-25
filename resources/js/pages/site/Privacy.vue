@@ -2,11 +2,13 @@
 import { Head } from '@inertiajs/vue3';
 import LegalArticle from '@/components/site/LegalArticle.vue';
 import PageIntro from '@/components/site/PageIntro.vue';
-import { useI18n } from '@/i18n';
-import { privacySections } from '@/mocks/site';
+import { useSiteI18n } from '@/i18n/site';
+import type { SiteSection } from '@/types/site';
 
 // Mawqif | Privacy policy (12:57)
-const { t } = useI18n();
+defineProps<{ sections: SiteSection[] }>();
+
+const { t } = useSiteI18n();
 </script>
 
 <template>
@@ -18,5 +20,5 @@ const { t } = useI18n();
         :trail="[{ label: t('site.crumb.legal') }]"
     />
 
-    <LegalArticle :sections="privacySections" />
+    <LegalArticle :sections="sections" />
 </template>

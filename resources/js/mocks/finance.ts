@@ -889,6 +889,7 @@ export const financeScreens = {
             {
                 label: 'finance.view.garage.entitlement',
                 href: '/finance/garage-wallets/mansour',
+                variant: 'secondary',
             },
             {
                 label: 'finance.view.receipt',

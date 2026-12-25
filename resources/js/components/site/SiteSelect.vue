@@ -15,10 +15,10 @@ const model = defineModel<string>({ default: '' });
     <div class="relative">
         <select
             v-model="model"
-            class="h-11 w-full appearance-none rounded-control border bg-white ps-[13px] pe-9 text-base font-medium transition-colors outline-none focus:border-site-green focus:ring-3 focus:ring-site-green/15"
+            class="h-11 w-full appearance-none rounded-control border bg-site-field ps-[13px] pe-9 text-base font-medium transition-colors outline-none focus:border-site-green focus:ring-3 focus:ring-site-green/15"
             :class="[
-                invalid ? 'border-danger' : 'border-site-line',
-                model ? 'text-site-ink' : 'text-site-muted/80',
+                invalid ? 'border-danger' : 'border-site-field-line',
+                model ? 'text-site-ink' : 'text-site-field-hint',
             ]"
             :aria-invalid="invalid || undefined"
         >

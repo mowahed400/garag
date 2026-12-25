@@ -3,6 +3,7 @@ import { computed } from 'vue';
 
 /**
  * Icons exported from the Figma "SUP/Icon" set (resources/js/assets/icons).
+ * `globe` is not in that set; it is drawn in the same style.
  * The files keep the design's stroke colour (#14211D, the `ink` variable);
  * it is swapped for currentColor here so the icon follows `text-*` classes.
  */
@@ -18,6 +19,7 @@ export type IconName =
     | 'clock'
     | 'filter'
     | 'fuel-pump'
+    | 'globe'
     | 'home'
     | 'message'
     | 'parking'

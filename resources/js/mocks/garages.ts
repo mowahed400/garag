@@ -336,7 +336,7 @@ export const mansour = {
             commission: null,
             status: {
                 label: 'status.awaitingPayment',
-                tone: 'warning',
+                tone: 'brand',
             } as Badge,
         },
     ],

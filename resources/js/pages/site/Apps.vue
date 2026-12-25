@@ -2,11 +2,13 @@
 import { Head } from '@inertiajs/vue3';
 import AppCard from '@/components/site/AppCard.vue';
 import PageIntro from '@/components/site/PageIntro.vue';
-import { useI18n } from '@/i18n';
-import { apps } from '@/mocks/site';
+import { useSiteI18n } from '@/i18n/site';
+import type { SiteApp } from '@/types/site';
 
 // Mawqif | Download the apps (14:304)
-const { t } = useI18n();
+defineProps<{ apps: SiteApp[] }>();
+
+const { t } = useSiteI18n();
 </script>
 
 <template>

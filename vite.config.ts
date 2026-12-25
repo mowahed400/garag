@@ -14,6 +14,8 @@ export default defineConfig({
             fonts: [
                 bunny('Tajawal', {
                     weights: [500, 700, 800, 900],
+                    // The plugin defaults to latin only, which left Arabic on a system font.
+                    subsets: ['arabic', 'latin'],
                 }),
             ],
         }),

@@ -12,7 +12,7 @@ import TextWithIds from '@/components/admin/TextWithIds.vue';
 import { useI18n } from '@/i18n';
 
 defineOptions({
-    layout: { breadcrumbs: ['nav.support', 'workflow.support.title'] },
+    layout: { breadcrumbs: [{ ar: 'محادثة الدعم', en: 'Support thread' }] },
 });
 const { t, time } = useI18n();
 const state = reactive<{
@@ -136,7 +136,7 @@ function close() {
             }}</AdminButton></template
         >
     </PageHeader>
-    <div class="grid items-start gap-3 xl:grid-cols-[2fr_1fr]">
+    <div class="grid items-start gap-3 xl:grid-cols-[810fr_319fr]">
         <SectionCard
             :title="t('workflow.support.thread')"
             :subtitle="t('workflow.support.today')"
@@ -155,42 +155,48 @@ function close() {
                         message.staff ? 'bg-brand-soft' : 'bg-canvas',
                     ]"
                 >
-                    <p class="mb-1 text-label font-bold">
+                    <p class="mb-1 text-body font-bold">
                         {{ message.author }}
                     </p>
-                    <p class="text-body whitespace-pre-wrap">
+                    <p
+                        class="text-control font-medium whitespace-pre-wrap text-ink-muted"
+                    >
                         <TextWithIds :text="message.text" />
                     </p>
                 </div>
             </div>
             <form
                 v-if="!state.closed"
-                class="mt-2 flex flex-col gap-3"
+                class="flex flex-col gap-3"
                 @submit.prevent="send"
             >
-                <h3 class="text-title font-bold">
-                    {{ t('workflow.support.reply') }}
-                </h3>
-                <FormField
-                    :label="t('workflow.support.message')"
-                    for="support-reply"
-                    :error="
-                        submitted && !reply.trim()
-                            ? t('workflow.form.required')
-                            : undefined
-                    "
+                <div
+                    class="flex flex-col gap-2 rounded-card border border-line p-4"
                 >
-                    <textarea
-                        id="support-reply"
-                        v-model="reply"
-                        maxlength="2000"
-                        rows="3"
-                        :placeholder="t('workflow.support.placeholder')"
-                        :aria-invalid="submitted && !reply.trim()"
-                        class="w-full rounded-chip border border-line bg-canvas p-3 text-body outline-none focus:border-brand aria-invalid:border-danger"
-                    />
-                </FormField>
-                <div class="flex flex-wrap gap-2">
+                    <h3 class="text-title font-bold">
+                        {{ t('workflow.support.reply') }}
+                    </h3>
+                    <FormField
+                        :label="t('workflow.support.message')"
+                        for="support-reply"
+                        :error="
+                            submitted && !reply.trim()
+                                ? t('workflow.form.required')
+                                : undefined
+                        "
+                    >
+                        <textarea
+                            id="support-reply"
+                            v-model="reply"
+                            maxlength="2000"
+                            rows="1"
+                            :placeholder="t('workflow.support.placeholder')"
+                            :aria-invalid="submitted && !reply.trim()"
+                            class="w-full rounded-chip border border-line bg-canvas p-3 text-body outline-none focus:border-brand aria-invalid:border-danger"
+                        />
+                    </FormField>
+                </div>
+                <div class="flex flex-wrap justify-end gap-2">
                     <AdminButton type="submit">{{
                         t('workflow.support.send')
                     }}</AdminButton>
@@ -205,6 +211,6 @@ function close() {
                 :body="t('workflow.support.closedNotice')"
             />
         </SectionCard>
-        <DetailCard :title="t('workflow.support.about')" :rows="rows" plain />
+        <DetailCard :title="t('workflow.support.about')" :rows="rows" />
     </div>
 </template>

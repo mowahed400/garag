@@ -127,7 +127,7 @@ const sourceRows = computed(() => [
     { label: t('garage.income.fines'), value: t('garage.income.finesWhere') },
 ]);
 const movementColumns = computed(() => [
-    { key: 'booking', label: t('garage.col.booking'), emphasis: true },
+    { key: 'booking', label: t('garage.col.booking') },
     { key: 'time', label: t('garage.col.time') },
     { key: 'amount', label: t('garage.col.amount') },
     { key: 'status', label: t('garage.col.settlement') },
@@ -143,7 +143,7 @@ const movementRows = computed(() =>
 
 // Vehicles (current + previous share one table layout)
 const sessionColumns = computed(() => [
-    { key: 'plate', label: t('garage.col.plate'), emphasis: true },
+    { key: 'plate', label: t('garage.col.plate') },
     { key: 'booking', label: t('garage.col.booking') },
     { key: 'entry', label: t('garage.col.entry') },
     { key: 'exit', label: t('garage.col.exit') },
@@ -175,7 +175,7 @@ const previousRows = computed(() => sessionRows(garage.previousVehicles));
 
 // Staff & supervisors
 const teamColumns = computed(() => [
-    { key: 'name', label: t('garage.staff.name'), emphasis: true },
+    { key: 'name', label: t('garage.staff.name') },
     { key: 'id', label: t('garage.staff.id') },
     { key: 'role', label: t('garage.staff.role') },
     { key: 'shift', label: t('garage.staff.shift') },
@@ -219,7 +219,7 @@ const termsRows = computed(() => [
     },
 ]);
 const invoiceColumns = computed(() => [
-    { key: 'ref', label: t('garage.billing.ref'), emphasis: true },
+    { key: 'ref', label: t('garage.billing.ref') },
     { key: 'item', label: t('garage.billing.item') },
     { key: 'due', label: t('garage.billing.due') },
     { key: 'amount', label: t('garage.billing.amount') },
@@ -289,6 +289,7 @@ const invoiceRows = computed(() =>
             <SectionCard
                 :title="t('garage.photo')"
                 :subtitle="t('garage.photoCaption')"
+                large-subtitle
             >
                 <img
                     :src="garage.photo"
@@ -299,7 +300,7 @@ const invoiceRows = computed(() =>
             <DetailCard
                 :title="t('garage.profile')"
                 :rows="profileRows"
-                plain
+                value-style="plain"
             />
         </div>
 
@@ -320,21 +321,33 @@ const invoiceRows = computed(() =>
 
         <div class="grid gap-3 sm:grid-cols-3">
             <StatCard
-                dark
+                soft
+                large
                 :label="t('garage.income.parkingToday')"
                 :value="money(garage.todayIncome)"
                 :hint="tl(garage.name)"
             >
-                <p class="text-small font-medium text-navy-fg">
-                    {{ t('garage.income.estCommission') }}
+                <p class="text-body font-medium text-success">
+                    {{
+                        t('garage.income.estCommission', {
+                            rate: garage.subscription.commissionRate,
+                            amount: money(
+                                (garage.todayIncome *
+                                    garage.subscription.commissionRate) /
+                                    100,
+                            ),
+                        })
+                    }}
                 </p>
             </StatCard>
             <StatCard
+                large
                 :label="t('garage.income.period')"
                 :value="date(TODAY)"
                 :hint="t('garage.income.localTime')"
             />
             <StatCard
+                large
                 :label="t('garage.income.scope')"
                 :value="t('garage.income.oneGarage')"
                 :hint="t('garage.income.noSubscription')"
@@ -342,11 +355,6 @@ const invoiceRows = computed(() =>
         </div>
 
         <div class="grid items-start gap-3 lg:grid-cols-2">
-            <DetailCard
-                :title="t('garage.income.sources')"
-                :rows="sourceRows"
-                plain
-            />
             <SectionCard
                 :title="t('garage.income.daily')"
                 :subtitle="t('garage.income.last7')"
@@ -357,10 +365,19 @@ const invoiceRows = computed(() =>
                     :unit="t('garage.income.unit')"
                 />
             </SectionCard>
+            <DetailCard
+                :title="t('garage.income.sources')"
+                :rows="sourceRows"
+                value-style="plain"
+            />
         </div>
 
         <SectionCard :title="t('garage.income.movements')" dense>
-            <DataTable :columns="movementColumns" :rows="movementRows">
+            <DataTable
+                large-header
+                :columns="movementColumns"
+                :rows="movementRows"
+            >
                 <template #cell-status="{ row }">
                     <StatusBadge
                         :label="t(row.status.label)"
@@ -383,7 +400,8 @@ const invoiceRows = computed(() =>
 
         <div v-if="tab === 'vehicles'" class="grid gap-3 sm:grid-cols-3">
             <StatCard
-                dark
+                soft
+                large
                 :label="t('garage.vehicles.inside')"
                 :value="t('garage.vehiclesCount', { count: garage.inside })"
                 :hint="
@@ -391,11 +409,13 @@ const invoiceRows = computed(() =>
                 "
             />
             <StatCard
+                large
                 :label="t('garage.vehicles.available')"
                 :value="t('garage.spots', { count: garage.available })"
                 :hint="t('garage.vehicles.availableHint')"
             />
             <StatCard
+                large
                 :label="t('garage.vehicles.occupancy')"
                 :value="t('unit.percent', { value: garage.occupancyPercent })"
                 :hint="t('garage.vehicles.occupancyHint')"
@@ -403,7 +423,8 @@ const invoiceRows = computed(() =>
         </div>
         <div v-else class="grid gap-3 sm:grid-cols-3">
             <StatCard
-                dark
+                soft
+                large
                 :label="t('garage.vehicles.previousCount')"
                 :value="
                     t('garage.vehicles.sessions', {
@@ -413,11 +434,13 @@ const invoiceRows = computed(() =>
                 :hint="t('garage.vehicles.sessionsHint')"
             />
             <StatCard
+                large
                 :label="t('garage.vehicles.feesSample')"
                 :value="money(garage.previousSample.fees)"
                 :hint="t('garage.vehicles.feesSampleHint')"
             />
             <StatCard
+                large
                 :label="t('garage.vehicles.commissionSample')"
                 :value="money(garage.previousSample.commission)"
                 :hint="t('garage.vehicles.commissionSampleHint')"
@@ -438,9 +461,11 @@ const invoiceRows = computed(() =>
                     { date: date(TODAY) },
                 )
             "
+            large-subtitle
             dense
         >
             <DataTable
+                large-header
                 :columns="sessionColumns"
                 :rows="tab === 'vehicles' ? currentRows : previousRows"
                 min-width="980px"
@@ -474,19 +499,21 @@ const invoiceRows = computed(() =>
         </FilterBar>
         <div class="grid gap-3 sm:grid-cols-2">
             <StatCard
-                dark
+                soft
+                large
                 :label="t('garage.staff.staff')"
                 :value="t('garage.kpi.teamValue', { count: garage.staff })"
                 :hint="t('garage.staff.staffHint')"
             />
             <StatCard
+                large
                 :label="t('garage.staff.supervisors')"
                 :value="t('garage.staff.supervisorsValue')"
                 :hint="t('garage.staff.supervisorsHint')"
             />
         </div>
         <SectionCard :title="t('garage.staff.assignments')" dense>
-            <DataTable :columns="teamColumns" :rows="teamRows">
+            <DataTable large-header :columns="teamColumns" :rows="teamRows">
                 <template #cell-status="{ row }">
                     <StatusBadge
                         :label="t(row.status.label)"
@@ -501,18 +528,19 @@ const invoiceRows = computed(() =>
     <template v-else-if="tab === 'billing'">
         <div class="grid items-start gap-3 lg:grid-cols-2">
             <DetailCard
-                :title="t('garage.billing.current')"
-                :rows="subscriptionRows"
-                plain
-            />
-            <DetailCard
                 :title="t('garage.billing.terms')"
                 :rows="termsRows"
-                plain
+                value-style="plain"
+            />
+            <DetailCard
+                :title="t('garage.billing.current')"
+                :rows="subscriptionRows"
+                value-style="plain"
             />
         </div>
         <SectionCard :title="t('garage.billing.invoices')" dense>
             <DataTable
+                large-header
                 :columns="invoiceColumns"
                 :rows="invoiceRows"
                 :row-href="

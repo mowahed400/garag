@@ -4,12 +4,14 @@ import PageIntro from '@/components/site/PageIntro.vue';
 import ServiceCard from '@/components/site/ServiceCard.vue';
 import SiteButton from '@/components/site/SiteButton.vue';
 import SiteCard from '@/components/site/SiteCard.vue';
-import { useI18n } from '@/i18n';
-import { services } from '@/mocks/site';
-import { explore } from '@/routes/site';
+import { useSiteI18n } from '@/i18n/site';
+import { index as explore } from '@/routes/site/explore';
+import type { SiteService } from '@/types/site';
 
 // Mawqif | Services (13:128)
-const { t } = useI18n();
+defineProps<{ services: SiteService[] }>();
+
+const { t } = useSiteI18n();
 </script>
 
 <template>
@@ -25,31 +27,31 @@ const { t } = useI18n();
         <div class="grid gap-4 md:grid-cols-3">
             <ServiceCard
                 v-for="service in services"
-                :key="service.kind"
+                :key="service.id"
                 :service="service"
                 detail
             >
                 <SiteButton
                     v-if="service.available"
-                    :href="explore('baghdad')"
-                    variant="soft"
+                    :href="explore()"
+                    variant="primary"
                     size="sm"
                     icon="arrow"
                 >
                     {{ t('site.servicesPage.exploreGarages') }}
                 </SiteButton>
-                <p v-else class="text-[15px] font-bold text-site-muted">
+                <p v-else class="text-[15px] font-medium text-site-muted">
                     {{ t('site.servicesPage.notListed') }}
                 </p>
             </ServiceCard>
         </div>
 
         <!-- How the website differs from the app -->
-        <SiteCard tone="surface" class="flex flex-col gap-2.5 p-[21px]">
-            <h2 class="text-[26px] leading-[1.32] font-bold text-site-ink">
+        <SiteCard class="flex flex-col gap-2.5 rounded-[17px] p-[21px]">
+            <h2 class="text-[25px] leading-[1.32] font-bold text-site-ink">
                 {{ t('site.servicesPage.diffTitle') }}
             </h2>
-            <p class="text-lg leading-[1.32] font-medium text-site-muted">
+            <p class="text-[17px] leading-[1.32] font-medium text-site-muted">
                 {{ t('site.servicesPage.diffBody') }}
             </p>
         </SiteCard>

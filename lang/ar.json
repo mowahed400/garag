@@ -1,5 +1,27 @@
 {
     "The provided password was incorrect.": "كلمة المرور غير صحيحة.",
     "The provided two factor authentication code was invalid.": "رمز التحقق غير صحيح.",
-    "The provided two factor recovery code was invalid.": "رمز الاسترداد غير صحيح."
+    "The provided two factor recovery code was invalid.": "رمز الاسترداد غير صحيح.",
+    "Website texts saved.": "تم حفظ نصوص الموقع.",
+    "Website content saved.": "تم حفظ محتوى الموقع.",
+    "Item deleted.": "تم حذف العنصر.",
+    "This governorate has garages or requests. Hide it instead.": "المحافظة مرتبطة بكراجات أو طلبات تسجيل. يمكنك إخفاؤها بدلاً من حذفها.",
+    "Language saved.": "تم حفظ اللغة.",
+    "Language deleted.": "تم حذف اللغة.",
+    "The default language cannot be deleted.": "لا يمكن حذف اللغة الافتراضية.",
+    "Another language falls back to this one.": "هناك لغة أخرى تعتمد على نصوص هذه اللغة.",
+    "A language cannot fall back to itself.": "لا يمكن أن تعتمد اللغة على نفسها.",
+    "Choose another default language first.": "اختر لغة افتراضية أخرى أولاً.",
+    "The default language must be visible.": "يجب أن تكون اللغة الافتراضية ظاهرة في الموقع.",
+    "Request status updated.": "تم تحديث حالة الطلب.",
+    "This field is required.": "هذا الحقل مطلوب.",
+    "This value is already used.": "هذه القيمة مستخدمة من قبل.",
+    "Use lowercase English letters, numbers and hyphens.": "استخدم حروفاً إنجليزية صغيرة وأرقاماً وشرطات فقط.",
+    "Enter a link starting with http:// or https://.": "أدخل رابطاً يبدأ بـ http:// أو https://.",
+    "Enter a whole number.": "أدخل رقماً صحيحاً.",
+    "This number is too small.": "الرقم أصغر من المسموح.",
+    "This number is too large.": "الرقم أكبر من المسموح.",
+    "This text is too long.": "النص أطول من المسموح.",
+    "This choice is not available.": "هذا الاختيار غير متاح.",
+    "Enter a language code such as ar-EG or en.": "أدخل رمز لغة مثل ar-EG أو en."
 }

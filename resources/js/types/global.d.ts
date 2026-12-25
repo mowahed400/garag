@@ -1,6 +1,6 @@
 import type { Directive } from 'vue';
 import type { Auth } from '@/types/auth';
-import type { Locale } from '@/i18n';
+import type { SiteProps } from '@/types/site';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -20,8 +20,11 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
-            locale: Locale;
+            /** ar | en in the dashboard, any website locale (e.g. ar-EG) on site pages. */
+            locale: string;
             dir: 'rtl' | 'ltr';
+            /** Public website pages only. */
+            site: SiteProps | null;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

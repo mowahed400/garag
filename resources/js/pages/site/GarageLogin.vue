@@ -7,7 +7,7 @@ import SiteCard from '@/components/site/SiteCard.vue';
 import SiteField from '@/components/site/SiteField.vue';
 import SiteInput from '@/components/site/SiteInput.vue';
 import { isIraqiMobile, useDemoForm } from '@/composables/useDemoForm';
-import { useI18n } from '@/i18n';
+import { useSiteI18n } from '@/i18n/site';
 import { garageRegister } from '@/navigation/site';
 
 /**
@@ -15,7 +15,7 @@ import { garageRegister } from '@/navigation/site';
  * this project, so a valid form shows a demo notice. "Forgot password?" has
  * no screen in the design and stays inactive.
  */
-const { t } = useI18n();
+const { t } = useSiteI18n();
 
 const { fields, errors, submitted, submit } = useDemoForm(
     { phone: '', password: '' },
@@ -55,7 +55,7 @@ const error = (key: keyof typeof errors) =>
         />
 
         <!-- Sign in to the garage account -->
-        <SiteCard class="p-5 md:px-[29px] md:py-[25px]">
+        <SiteCard class="rounded-[17px] p-5 md:px-[29px] md:py-[25px]">
             <form
                 class="flex flex-col gap-3.5"
                 novalidate
@@ -75,7 +75,7 @@ const error = (key: keyof typeof errors) =>
                         inputmode="tel"
                         autocomplete="tel"
                         dir="ltr"
-                        class="text-start rtl:text-right"
+                        class="text-start"
                         :placeholder="t('site.register.phonePlaceholder')"
                     />
                 </SiteField>
@@ -97,7 +97,7 @@ const error = (key: keyof typeof errors) =>
 
                 <button
                     type="button"
-                    class="cursor-not-allowed self-end text-[17px] font-bold text-site-green"
+                    class="cursor-not-allowed self-start text-base font-bold text-site-green"
                     aria-disabled="true"
                 >
                     {{ t('site.login.forgot') }}
@@ -117,12 +117,9 @@ const error = (key: keyof typeof errors) =>
 
                 <hr class="border-site-line" />
 
-                <p class="text-center text-[17px] font-medium text-site-muted">
+                <p class="text-center text-base font-bold text-site-green">
                     {{ t('site.login.noAccount') }}
-                    <Link
-                        :href="garageRegister()"
-                        class="font-bold text-site-green hover:underline"
-                    >
+                    <Link :href="garageRegister()" class="hover:underline">
                         {{ t('site.login.registerLink') }}
                     </Link>
                 </p>

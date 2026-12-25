@@ -180,6 +180,7 @@ const submit = () => toast.success(t('garageWizard.toast.submitted'));
     </SectionCard>
 
     <InfoBox
+        compact
         :title="t('garageWizard.afterSubmit')"
         :body="t('garageWizard.afterSubmit.body')"
     />

@@ -5,12 +5,14 @@ import PageIntro from '@/components/site/PageIntro.vue';
 import SiteButton from '@/components/site/SiteButton.vue';
 import SiteCard from '@/components/site/SiteCard.vue';
 import SitePill from '@/components/site/SitePill.vue';
-import { useI18n } from '@/i18n';
-import { garagesIn, governorates } from '@/mocks/site';
+import { useSiteI18n } from '@/i18n/site';
 import { explore } from '@/routes/site';
+import type { SiteGovernorate } from '@/types/site';
 
 // Mawqif | Governorates (13:44)
-const { t, tl } = useI18n();
+defineProps<{ governorates: SiteGovernorate[] }>();
+
+const { t, tn } = useSiteI18n();
 </script>
 
 <template>
@@ -24,48 +26,50 @@ const { t, tl } = useI18n();
 
     <div class="site-container flex flex-col gap-[17px] pt-[31px] pb-8">
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-[31px] leading-[1.32] font-extrabold text-site-ink">
+            <h2 class="text-[30px] leading-[1.35] font-bold text-site-ink">
                 {{ t('site.governorates.choose') }}
             </h2>
-            <SitePill tone="muted" size="md">{{ t('site.demoData') }}</SitePill>
+            <SitePill tone="white" size="md">{{ t('site.demoData') }}</SitePill>
         </div>
 
         <div class="grid gap-4 md:grid-cols-2">
             <SiteCard
                 v-for="governorate in governorates"
                 :key="governorate.slug"
-                :tone="garagesIn(governorate.slug).length ? 'green' : 'white'"
-                class="flex flex-col gap-2.5 p-[21px]"
+                class="flex flex-col gap-2.5 rounded-[17px] p-[21px]"
             >
                 <div class="flex items-center justify-between">
                     <IconTile name="pin" size="lg" />
                     <SitePill
-                        :tone="
-                            garagesIn(governorate.slug).length
-                                ? 'green'
-                                : 'muted'
-                        "
+                        :tone="governorate.garagesCount ? 'green' : 'muted'"
                         size="md"
                     >
-                        {{ tl(governorate.status) }}
+                        {{
+                            governorate.garagesCount
+                                ? tn(
+                                      'site.governorates.count',
+                                      governorate.garagesCount,
+                                  )
+                                : t('site.governorates.none')
+                        }}
                     </SitePill>
                 </div>
                 <h3
-                    class="text-[33px] leading-[1.32] font-extrabold text-site-ink"
+                    class="text-[32px] leading-[1.32] font-extrabold text-site-ink"
                 >
-                    {{ tl(governorate.name) }}
+                    {{ governorate.name }}
                 </h3>
                 <p class="text-lg leading-[1.32] font-medium text-site-muted">
-                    {{ tl(governorate.description) }}
+                    {{ governorate.description }}
                 </p>
                 <SiteButton
                     :href="explore(governorate.slug)"
-                    variant="soft"
+                    :variant="governorate.garagesCount ? 'primary' : 'muted'"
                     size="sm"
                     icon="arrow"
-                    class="mt-auto self-end"
+                    class="mt-auto self-start"
                 >
-                    {{ tl(governorate.cta) }}
+                    {{ governorate.cta || governorate.name }}
                 </SiteButton>
             </SiteCard>
         </div>

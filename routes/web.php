@@ -2,33 +2,37 @@
 
 use App\Http\Controllers\DemoLoginController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\Site\GarageApplicationController;
+use App\Http\Controllers\Site\PageController;
+use App\Http\Controllers\Site\SiteLocaleController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
-| مَوقِف public website (Figma page "Website", 11:630)
+| Mawqif public website (Figma page "Website", 11:630)
 |--------------------------------------------------------------------------
 |
-| Static pages; content comes from resources/js/mocks/site.ts. The garage
-| register/login forms are front-end only (see docs/website-checklist.md).
+| Texts, lists and languages are managed in the dashboard (routes/website.php).
+| Garage login is still front-end only (see docs/website-checklist.md).
 |
 */
-Route::inertia('/', 'site/Home')->name('home');
+Route::get('/', [PageController::class, 'home'])->name('home');
 
 Route::name('site.')->group(function () {
-    Route::redirect('explore', 'explore/baghdad')->name('explore.index');
-    Route::get('explore/{governorate}', fn (string $governorate) => Inertia::render('site/Explore', [
-        'governorate' => $governorate,
-    ]))->whereIn('governorate', ['baghdad', 'basra'])->name('explore');
-    Route::inertia('governorates', 'site/Governorates')->name('governorates');
-    Route::inertia('services', 'site/Services')->name('services');
-    Route::inertia('why-garajy', 'site/WhyGarajy')->name('why');
-    Route::inertia('apps', 'site/Apps')->name('apps');
-    Route::inertia('privacy', 'site/Privacy')->name('privacy');
-    Route::inertia('terms', 'site/Terms')->name('terms');
-    Route::inertia('garage/register', 'site/GarageRegister')->name('garage.register');
+    Route::get('explore', [PageController::class, 'exploreIndex'])->name('explore.index');
+    Route::get('explore/{governorate}', [PageController::class, 'explore'])->name('explore');
+    Route::get('governorates', [PageController::class, 'governorates'])->name('governorates');
+    Route::get('services', [PageController::class, 'servicesPage'])->name('services');
+    Route::get('why-garajy', [PageController::class, 'why'])->name('why');
+    Route::get('apps', [PageController::class, 'appsPage'])->name('apps');
+    Route::get('privacy', [PageController::class, 'privacy'])->name('privacy');
+    Route::get('terms', [PageController::class, 'terms'])->name('terms');
+    Route::get('garage/register', [GarageApplicationController::class, 'create'])->name('garage.register');
+    Route::post('garage/register', [GarageApplicationController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('garage.register.store');
     Route::inertia('garage/login', 'site/GarageLogin')->name('garage.login');
+    Route::put('site-locale', [SiteLocaleController::class, 'update'])->name('locale.update');
 });
 
 // Splash screen (Figma 23:662): Master Admin entry point
@@ -44,4 +48,5 @@ if (DemoLoginController::enabled()) {
 }
 
 require __DIR__.'/admin.php';
+require __DIR__.'/website.php';
 require __DIR__.'/settings.php';

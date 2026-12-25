@@ -160,7 +160,7 @@ const bookingRows = computed(() =>
 );
 
 const fineColumns = computed(() => [
-    { key: 'id', label: t('users.fines.number'), emphasis: true },
+    { key: 'id', label: t('users.fines.number') },
     { key: 'plate', label: t('users.fines.plate') },
     { key: 'location', label: t('users.fines.location') },
     { key: 'issued', label: t('users.fines.issued') },
@@ -179,7 +179,7 @@ const fineRows = computed(() =>
 );
 
 const paymentColumns = computed(() => [
-    { key: 'reference', label: t('users.payments.reference'), emphasis: true },
+    { key: 'reference', label: t('users.payments.reference') },
     { key: 'type', label: t('users.payments.type') },
     { key: 'booking', label: t('users.payments.booking') },
     { key: 'amount', label: t('users.payments.amount') },
@@ -353,10 +353,10 @@ const paymentRows = computed(() =>
             <!-- Subscriptions (empty state from the design) -->
             <template v-else-if="tab === 'subscriptions'">
                 <SectionCard :title="t('users.subscriptions.title')" dense>
-                    <p class="text-body font-bold text-ink">
+                    <p class="text-control font-medium text-ink">
                         {{ t('users.subscriptions.empty') }}
                     </p>
-                    <p class="text-control font-medium text-ink-muted">
+                    <p class="text-small font-medium text-ink-muted">
                         {{ t('users.subscriptions.emptyBody') }}
                     </p>
                 </SectionCard>

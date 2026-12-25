@@ -1,22 +1,24 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import type { InertiaLinkProps } from '@inertiajs/vue3';
 import { onKeyStroke } from '@vueuse/core';
 import { storeToRefs } from 'pinia';
-import { nextTick, ref, watch } from 'vue';
-import { useI18n } from '@/i18n';
-import type { AssistantTopic } from '@/mocks/site';
+import { computed, nextTick, ref, watch } from 'vue';
+import { useSiteI18n } from '@/i18n/site';
 import { garageRegister } from '@/navigation/site';
-import { explore, governorates } from '@/routes/site';
+import { apps, governorates, services } from '@/routes/site';
+import { index as explore } from '@/routes/site/explore';
 import { useAssistantStore } from '@/stores/assistant';
+import type { AssistantMessage } from '@/stores/assistant';
+import type { SiteAssistantTopic } from '@/types/site';
 import SiteIcon from './SiteIcon.vue';
 
 /**
  * Open Mawqif assistant (Figma 13:439) + Mawqif | chat assistant (13:443).
- * A scripted helper: topics answer from the mock data; typed questions get
+ * A scripted helper: topics are managed in the dashboard; typed questions get
  * a fixed reply. Nothing leaves the browser.
  */
-const { t, tl } = useI18n();
+const { t } = useSiteI18n();
 const assistant = useAssistantStore();
 const { open, messages, started } = storeToRefs(assistant);
 
@@ -25,13 +27,46 @@ const log = ref<HTMLElement | null>(null);
 const input = ref<HTMLInputElement | null>(null);
 
 const routes: Record<
-    AssistantTopic['link']['route'],
+    NonNullable<SiteAssistantTopic['link']>,
     () => NonNullable<InertiaLinkProps['href']>
 > = {
-    explore: () => explore('baghdad'),
+    explore: () => explore(),
     governorates: () => governorates(),
+    services: () => services(),
+    apps: () => apps(),
     register: () => garageRegister(),
 };
+
+const page = usePage();
+const topics = computed(() => page.props.site?.assistant ?? []);
+
+function topicOf(message: AssistantMessage): SiteAssistantTopic | undefined {
+    return 'topicId' in message
+        ? topics.value.find((topic) => topic.id === message.topicId)
+        : undefined;
+}
+
+function textOf(message: AssistantMessage): string {
+    switch (message.kind) {
+        case 'typed':
+            return message.text;
+        case 'fallback':
+            return t('site.assistant.fallback');
+        case 'question':
+            return topicOf(message)?.question ?? '';
+        case 'answer':
+            return topicOf(message)?.answer ?? '';
+    }
+}
+
+/** The page an answer points to. */
+function linkOf(message: AssistantMessage) {
+    const topic = message.kind === 'answer' ? topicOf(message) : undefined;
+
+    return topic?.link && topic.linkLabel
+        ? { href: routes[topic.link](), label: topic.linkLabel }
+        : null;
+}
 
 function send(): void {
     assistant.send(draft.value);
@@ -78,22 +113,22 @@ onKeyStroke('Escape', () => assistant.close());
             >
                 <!-- Assistant header -->
                 <header
-                    class="flex items-center justify-between gap-3 border-b border-site-line px-4 py-3.5"
+                    class="flex items-center justify-between gap-3 bg-site-ink px-4 py-3.5 text-white"
                 >
                     <div class="flex items-center gap-2.5">
                         <span
-                            class="grid size-[27px] place-items-center text-site-green"
+                            class="grid size-[27px] place-items-center text-site-mint"
                         >
                             <SiteIcon name="chat" :size="27" />
                         </span>
                         <div>
                             <p
-                                class="text-[21px] leading-[1.32] font-bold text-site-ink"
+                                class="text-[21px] leading-[1.32] font-extrabold"
                             >
                                 {{ t('site.assistant.name') }}
                             </p>
                             <p
-                                class="text-sm leading-[1.32] font-medium text-site-muted"
+                                class="text-sm leading-[1.32] font-medium text-[#c8dce9]"
                             >
                                 {{ t('site.assistant.role') }}
                             </p>
@@ -101,7 +136,7 @@ onKeyStroke('Escape', () => assistant.close());
                     </div>
                     <button
                         type="button"
-                        class="grid size-[35px] place-items-center rounded-[10px] bg-site-surface text-site-ink hover:bg-site-line"
+                        class="grid size-[35px] place-items-center rounded-control bg-[#29445e] text-white hover:bg-[#355571]"
                         :aria-label="t('site.assistant.close')"
                         @click="assistant.close()"
                     >
@@ -116,30 +151,33 @@ onKeyStroke('Escape', () => assistant.close());
                     aria-live="polite"
                 >
                     <p
-                        class="rounded-site-tile bg-site-green-tint p-3 text-base leading-[1.45] font-medium text-site-ink"
+                        class="rounded-site-tile bg-site-surface p-3 text-[17px] leading-[1.35] font-medium text-site-ink"
                     >
                         {{ t('site.assistant.welcome') }}
                     </p>
 
                     <template v-for="message in messages" :key="message.id">
                         <p
-                            v-if="message.from === 'user'"
+                            v-if="
+                                message.kind === 'question' ||
+                                message.kind === 'typed'
+                            "
                             class="max-w-[85%] self-end rounded-site-tile bg-site-green px-3 py-2 text-base leading-[1.4] font-medium text-white"
                         >
-                            {{ tl(message.text) }}
+                            {{ textOf(message) }}
                         </p>
                         <div
                             v-else
                             class="flex max-w-[90%] flex-col items-start gap-2 rounded-site-tile bg-site-surface p-3 text-base leading-[1.45] font-medium text-site-ink"
                         >
-                            <p>{{ tl(message.text) }}</p>
+                            <p>{{ textOf(message) }}</p>
                             <Link
-                                v-if="message.link"
-                                :href="routes[message.link.route]()"
+                                v-if="linkOf(message)"
+                                :href="linkOf(message)!.href"
                                 class="inline-flex items-center gap-1.5 font-bold text-site-green hover:underline"
                                 @click="assistant.close()"
                             >
-                                {{ tl(message.link.label) }}
+                                {{ linkOf(message)!.label }}
                                 <SiteIcon name="arrow" :size="16" />
                             </Link>
                         </div>
@@ -147,13 +185,13 @@ onKeyStroke('Escape', () => assistant.close());
 
                     <div class="flex flex-col gap-[11px]">
                         <button
-                            v-for="topic in assistant.topics"
+                            v-for="topic in topics"
                             :key="topic.id"
                             type="button"
-                            class="flex h-[38px] items-center justify-between gap-2 rounded-[10px] border border-site-line px-[11px] text-start text-base font-bold text-site-ink transition-colors hover:border-site-green-line hover:bg-site-green-tint"
-                            @click="assistant.ask(topic)"
+                            class="flex min-h-[38px] items-center justify-between gap-2 rounded-[10px] border border-site-line px-[11px] text-start text-base font-bold text-site-ink transition-colors hover:border-site-green-line hover:bg-site-green-tint"
+                            @click="assistant.ask(topic.id)"
                         >
-                            {{ tl(topic.question) }}
+                            {{ topic.question }}
                             <SiteIcon
                                 name="arrow"
                                 :size="16"
@@ -173,7 +211,7 @@ onKeyStroke('Escape', () => assistant.close());
 
                 <footer class="flex flex-col gap-2.5 px-4 pb-4">
                     <form
-                        class="flex h-10 items-center gap-2 rounded-[10px] border border-site-line bg-white ps-3 pe-1.5 focus-within:border-site-green"
+                        class="flex h-10 items-center gap-2 rounded-[10px] border border-transparent bg-site-surface ps-3 pe-1.5 focus-within:border-site-green"
                         @submit.prevent="send"
                     >
                         <input
@@ -187,7 +225,7 @@ onKeyStroke('Escape', () => assistant.close());
                         />
                         <button
                             type="submit"
-                            class="grid size-8 place-items-center rounded-chip text-site-green hover:bg-site-green-soft"
+                            class="grid size-8 place-items-center rounded-chip text-site-muted hover:bg-site-green-soft hover:text-site-green"
                             :aria-label="t('site.assistant.send')"
                         >
                             <SiteIcon name="send" :size="19" />

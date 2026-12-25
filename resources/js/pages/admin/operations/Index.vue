@@ -64,10 +64,13 @@ const { deliveries } = useMessageDemo();
 watchEffect(() =>
     setLayoutProps({
         breadcrumbs: [
-            page.value.navKey,
-            ...(['invoice', 'fine', 'messageLog'].includes(props.screen)
-                ? [page.value.title]
-                : []),
+            props.screen === 'invoice'
+                ? { ar: 'تفاصيل الفاتورة', en: 'Invoice details' }
+                : props.screen === 'fine'
+                  ? { ar: 'تفاصيل المخالفة', en: 'Violation details' }
+                  : props.screen === 'messageLog'
+                    ? 'workflow.messages.log'
+                    : page.value.navKey,
         ],
     }),
 );
@@ -121,7 +124,7 @@ watchEffect(() =>
     />
     <FilterBar v-if="page.filters.length || page.search">
         <FilterSearch
-            v-if="page.search"
+            v-if="page.search && screen !== 'fines'"
             v-model="search"
             :placeholder="t(page.search)"
         />
@@ -129,6 +132,12 @@ watchEffect(() =>
             v-for="filter in page.filters"
             :key="filter"
             :label="t(filter)"
+        />
+        <!-- The violations screen has its search last (Figma 23:2387) -->
+        <FilterSearch
+            v-if="page.search && screen === 'fines'"
+            v-model="search"
+            :placeholder="t(page.search)"
         />
     </FilterBar>
     <div v-if="screen === 'subscriptions'" class="grid gap-3 lg:grid-cols-3">
@@ -139,14 +148,19 @@ watchEffect(() =>
             :class="[
                 'flex min-w-0 flex-col gap-2 rounded-card border p-4 focus-visible:outline-2 focus-visible:outline-brand',
                 plan.id === 'pro'
-                    ? 'border-brand bg-brand-soft'
-                    : 'border-line bg-white',
+                    ? 'border-navy bg-navy text-white'
+                    : 'border-line bg-white text-ink',
             ]"
         >
-            <h2 class="text-title font-extrabold text-ink">
+            <h2 class="text-title font-extrabold">
                 {{ t(planLabel[plan.id]) }}
             </h2>
-            <p class="text-label text-ink-muted">
+            <p
+                :class="[
+                    'text-label',
+                    plan.id === 'pro' ? 'text-navy-fg' : 'text-ink-muted',
+                ]"
+            >
                 {{
                     t('workflow.plan.summary', {
                         capacity: n(plan.cap),
@@ -154,14 +168,19 @@ watchEffect(() =>
                     })
                 }}
             </p>
-            <p class="text-kpi font-extrabold text-ink">
+            <p class="text-kpi font-extrabold">
                 {{
                     t('workflow.plan.monthlyPrice', {
                         amount: money(plan.monthlyFee),
                     })
                 }}
             </p>
-            <p class="text-body text-ink-muted">
+            <p
+                :class="[
+                    'text-body',
+                    plan.id === 'pro' ? 'text-navy-fg' : 'text-ink-muted',
+                ]"
+            >
                 {{
                     t('workflow.plan.annualPrice', {
                         amount: money(plan.monthlyFee * 10),
@@ -208,6 +227,7 @@ watchEffect(() =>
         v-for="(block, index) in blocks"
         :key="`${screen}-${index}`"
         :block="block"
+        area="operations"
     />
     <p
         v-if="
@@ -219,7 +239,10 @@ watchEffect(() =>
     >
         {{ t('workflow.form.empty') }}
     </p>
-    <div v-if="page.footerActions.length" class="flex flex-wrap gap-2">
+    <div
+        v-if="page.footerActions.length"
+        class="flex flex-wrap justify-end gap-2"
+    >
         <AdminButton
             v-for="(action, index) in page.footerActions"
             :key="action.label"

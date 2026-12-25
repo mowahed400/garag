@@ -1,5 +1,5 @@
 import { reactive, ref } from 'vue';
-import type { TranslationKey } from '@/i18n';
+import type { SiteKey } from '@/i18n/site';
 
 /**
  * Front-end only form state for the website's static garage portal forms:
@@ -9,11 +9,11 @@ import type { TranslationKey } from '@/i18n';
 export function useDemoForm<T extends Record<string, string | boolean>>(
     initial: T,
     rules: Partial<
-        Record<keyof T, (value: T[keyof T], form: T) => TranslationKey | null>
+        Record<keyof T, (value: T[keyof T], form: T) => SiteKey | null>
     >,
 ) {
     const fields = reactive({ ...initial }) as T;
-    const errors = reactive({}) as Partial<Record<keyof T, TranslationKey>>;
+    const errors = reactive({}) as Partial<Record<keyof T, SiteKey>>;
     const submitted = ref(false);
 
     function validate(): boolean {

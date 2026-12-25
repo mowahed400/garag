@@ -6,9 +6,9 @@ import { ref } from 'vue';
  * garage in either highlights it in both.
  */
 export const useExploreStore = defineStore('explore', () => {
-    const selectedId = ref<string | null>(null);
+    const selectedId = ref<number | null>(null);
 
-    function select(id: string): void {
+    function select(id: number): void {
         selectedId.value = selectedId.value === id ? null : id;
     }
 

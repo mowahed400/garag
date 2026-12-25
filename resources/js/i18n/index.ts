@@ -9,15 +9,16 @@ import workflowsAr from './workflows/ar';
 import workflowsEn from './workflows/en';
 import financeAr from './finance/ar';
 import financeEn from './finance/en';
-import siteAr from './site/ar';
-import siteEn from './site/en';
 import transfersAr from './transfers/ar';
 import transfersEn from './transfers/en';
+import websiteAr from './website/ar';
+import websiteEn from './website/en';
 
-// Admin dashboard and Mawqif public website copy share one key space.
+// Dashboard copy, one key space. The public website has its own texts, managed
+// in the dashboard (see i18n/site.ts).
 const ar = {
     ...adminAr,
-    ...siteAr,
+    ...websiteAr,
     ...financeAr,
     ...transfersAr,
     ...operationsAr,
@@ -25,7 +26,7 @@ const ar = {
 };
 const en = {
     ...adminEn,
-    ...siteEn,
+    ...websiteEn,
     ...financeEn,
     ...transfersEn,
     ...operationsEn,
@@ -48,7 +49,9 @@ const intlLocales: Record<Locale, string> = {
 
 export function useI18n() {
     const page = usePage();
-    const locale = computed<Locale>(() => page.props.locale ?? 'ar');
+    const locale = computed<Locale>(() =>
+        page.props.locale === 'en' ? 'en' : 'ar',
+    );
     const dir = computed(() => page.props.dir ?? 'rtl');
 
     /** Translate a key, replacing `:name` placeholders with params. */

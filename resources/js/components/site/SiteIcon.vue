@@ -1,22 +1,5 @@
 <script setup lang="ts">
-import {
-    ArrowLeft,
-    ChartColumn,
-    Clock,
-    Download,
-    Globe,
-    Lock,
-    LogIn,
-    Menu,
-    MapPin,
-    MessageCircle,
-    Plus,
-    QrCode,
-    Receipt,
-    SendHorizontal,
-    Smartphone,
-    X,
-} from '@lucide/vue';
+import { Globe, Menu } from '@lucide/vue';
 import type { Component } from 'vue';
 import { computed } from 'vue';
 
@@ -42,10 +25,8 @@ export type SiteIconName =
     | 'globe';
 
 /**
- * Icons of the Mawqif website. car / bolt / fuel are the Figma exports
- * (resources/js/assets/icons/site, stroke → currentColor). The other glyphs
- * could not be exported (Figma MCP plan limit) and use the closest lucide
- * icon at the same stroke weight; see docs/website-checklist.md.
+ * Icons of the Mawqif website, exported from Figma (resources/js/assets/icons/site,
+ * stroke → currentColor). menu / globe are not in the design and use lucide.
  */
 const figmaIcons = import.meta.glob<string>('../../assets/icons/site/*.svg', {
     query: '?raw',
@@ -54,20 +35,6 @@ const figmaIcons = import.meta.glob<string>('../../assets/icons/site/*.svg', {
 });
 
 const lucide: Partial<Record<SiteIconName, Component>> = {
-    pin: MapPin,
-    arrow: ArrowLeft,
-    download: Download,
-    plus: Plus,
-    receipt: Receipt,
-    qr: QrCode,
-    lock: Lock,
-    sign: LogIn,
-    store: Smartphone,
-    chart: ChartColumn,
-    clock: Clock,
-    close: X,
-    chat: MessageCircle,
-    send: SendHorizontal,
     menu: Menu,
     globe: Globe,
 };
@@ -87,17 +54,14 @@ const svg = computed(() => {
         .replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"');
 });
 
-// Direction-aware: the design's arrows point left (forward in Arabic).
-const mirrored = computed(() => ['arrow', 'send'].includes(props.name));
+// Direction-aware: the design's arrow points left (forward in Arabic).
+const mirrored = computed(() => props.name === 'arrow');
 </script>
 
 <template>
     <span
         class="inline-flex shrink-0"
-        :class="
-            mirrored &&
-            (name === 'arrow' ? 'ltr:-scale-x-100' : 'rtl:-scale-x-100')
-        "
+        :class="mirrored && 'ltr:-scale-x-100'"
         :style="{ width: `${size}px`, height: `${size}px` }"
         aria-hidden="true"
     >

@@ -3,12 +3,25 @@ import { clsx } from 'clsx';
 import type { ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
-// The custom type scale (resources/css/app.css @theme --text-*): without it
+// The custom radii and type scale (resources/css/app.css @theme): without them
 // tailwind-merge reads e.g. `text-control` as a colour and drops it when a
 // `text-white` follows.
 const twMerge = extendTailwindMerge({
     extend: {
         theme: {
+            radius: [
+                'frame',
+                'card',
+                'cta',
+                'stat',
+                'info',
+                'control',
+                'chip',
+                'row',
+                'bar',
+                'site-card',
+                'site-tile',
+            ],
             text: [
                 'hero',
                 'headline',

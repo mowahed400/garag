@@ -14,6 +14,7 @@ import { index as subscriptions } from '@/routes/subscriptions';
 import { index as support } from '@/routes/support';
 import { index as team } from '@/routes/team';
 import { index as users } from '@/routes/users';
+import { index as website } from '@/routes/website';
 
 export type AdminNavItem = {
     label: TranslationKey;
@@ -62,6 +63,8 @@ export const adminNav: AdminNavGroup[] = [
     {
         label: 'nav.group.admin',
         items: [
+            // Not in the design: setup of the public website.
+            { label: 'nav.website', icon: 'globe', href: website.get() },
             { label: 'nav.support', icon: 'message', href: support() },
             { label: 'nav.messages', icon: 'bell', href: messages() },
             { label: 'nav.roles', icon: 'shield', href: roles() },

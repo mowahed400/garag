@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
 import PageIntro from '@/components/site/PageIntro.vue';
 import PortalAside from '@/components/site/PortalAside.vue';
 import SiteButton from '@/components/site/SiteButton.vue';
@@ -7,64 +8,41 @@ import SiteCard from '@/components/site/SiteCard.vue';
 import SiteField from '@/components/site/SiteField.vue';
 import SiteInput from '@/components/site/SiteInput.vue';
 import SiteSelect from '@/components/site/SiteSelect.vue';
-import { isIraqiMobile, useDemoForm } from '@/composables/useDemoForm';
-import { useI18n } from '@/i18n';
-import { governorates } from '@/mocks/common';
+import { useSiteI18n } from '@/i18n/site';
 import { garageLogin } from '@/navigation/site';
+import { store } from '@/routes/site/garage/register';
 
 /**
- * Mawqif | Register (12:51). Static: the request is validated in the browser
- * and a demo confirmation is shown; nothing is stored.
+ * Mawqif | Register (12:51). The request is validated by the server, with
+ * messages in the visitor's dialect, and reviewed in the dashboard.
  */
-const { t, tl } = useI18n();
+defineProps<{ governorates: { value: string; label: string }[] }>();
 
-const governorateOptions = (
-    ['baghdad', 'basra', 'nineveh', 'erbil'] as const
-).map((slug) => ({ value: slug, label: tl(governorates[slug]) }));
+const { t } = useSiteI18n();
 
-const required = (value: string | boolean) =>
-    value ? null : ('site.form.required' as const);
+const fields = useForm({
+    name: '',
+    phone: '',
+    garage_name: '',
+    governorate: '',
+    address: '',
+    password: '',
+    confirm: '',
+    agree: false,
+});
 
-const { fields, errors, submitted, submit } = useDemoForm(
-    {
-        name: '',
-        phone: '',
-        garageName: '',
-        governorate: '',
-        address: '',
-        password: '',
-        confirm: '',
-        agree: false,
-    },
-    {
-        name: required,
-        phone: (value) =>
-            !value
-                ? 'site.form.required'
-                : isIraqiMobile(String(value))
-                  ? null
-                  : 'site.form.phone',
-        garageName: required,
-        governorate: required,
-        address: required,
-        password: (value) =>
-            !value
-                ? 'site.form.required'
-                : String(value).length >= 8
-                  ? null
-                  : 'site.form.passwordLength',
-        confirm: (value, form) =>
-            !value
-                ? 'site.form.required'
-                : value === form.password
-                  ? null
-                  : 'site.form.passwordMatch',
-        agree: (value) => (value ? null : 'site.form.agree'),
-    },
-);
+const submitted = ref(false);
 
-const error = (key: keyof typeof errors) =>
-    errors[key] ? t(errors[key]!) : undefined;
+function submit(): void {
+    submitted.value = false;
+    fields.submit(store(), {
+        preserveScroll: true,
+        onSuccess: () => {
+            fields.reset();
+            submitted.value = true;
+        },
+    });
+}
 </script>
 
 <template>
@@ -88,7 +66,7 @@ const error = (key: keyof typeof errors) =>
         />
 
         <!-- Create account -->
-        <SiteCard class="p-5 md:px-[29px] md:py-[25px]">
+        <SiteCard class="rounded-[17px] p-5 md:px-[29px] md:py-[25px]">
             <form
                 class="flex flex-col gap-3.5"
                 novalidate
@@ -96,22 +74,20 @@ const error = (key: keyof typeof errors) =>
             >
                 <!-- Account type choice: one type in the design -->
                 <div
-                    class="flex items-start gap-3 rounded-site-tile border border-site-green bg-site-green-tint px-3.5 py-2.5"
+                    class="flex items-start gap-3 rounded-[10px] border border-[#75b58d] bg-site-green-soft px-3.5 py-2.5"
                 >
                     <span
-                        class="mt-1 grid size-[18px] shrink-0 place-items-center rounded-full border-2 border-site-green"
+                        class="mt-1.5 size-3.5 shrink-0 rounded-full bg-site-green"
                         aria-hidden="true"
-                    >
-                        <span class="size-2 rounded-full bg-site-green" />
-                    </span>
+                    />
                     <div>
                         <p
-                            class="text-[19px] leading-[1.32] font-bold text-site-ink"
+                            class="text-lg leading-[1.32] font-bold text-site-green"
                         >
                             {{ t('site.register.accountType') }}
                         </p>
                         <p
-                            class="text-base leading-[1.32] font-medium text-site-muted"
+                            class="text-[15px] leading-[1.32] font-medium text-site-muted"
                         >
                             {{ t('site.register.accountTypeHint') }}
                         </p>
@@ -120,7 +96,7 @@ const error = (key: keyof typeof errors) =>
 
                 <hr class="border-site-line" />
 
-                <h2 class="text-[22px] leading-[1.32] font-bold text-site-ink">
+                <h2 class="text-[21px] leading-[1.32] font-bold text-site-ink">
                     {{ t('site.register.section') }}
                 </h2>
 
@@ -128,7 +104,7 @@ const error = (key: keyof typeof errors) =>
                     <SiteField
                         v-slot="{ id, invalid, describedBy }"
                         :label="t('site.register.name')"
-                        :error="error('name')"
+                        :error="fields.errors.name"
                     >
                         <SiteInput
                             :id="id"
@@ -142,7 +118,7 @@ const error = (key: keyof typeof errors) =>
                     <SiteField
                         v-slot="{ id, invalid, describedBy }"
                         :label="t('site.register.phone')"
-                        :error="error('phone')"
+                        :error="fields.errors.phone"
                     >
                         <SiteInput
                             :id="id"
@@ -153,18 +129,18 @@ const error = (key: keyof typeof errors) =>
                             inputmode="tel"
                             autocomplete="tel"
                             dir="ltr"
-                            class="text-start rtl:text-right"
+                            class="text-start"
                             :placeholder="t('site.register.phonePlaceholder')"
                         />
                     </SiteField>
                     <SiteField
                         v-slot="{ id, invalid, describedBy }"
                         :label="t('site.register.garageName')"
-                        :error="error('garageName')"
+                        :error="fields.errors.garage_name"
                     >
                         <SiteInput
                             :id="id"
-                            v-model="fields.garageName"
+                            v-model="fields.garage_name"
                             :invalid="invalid"
                             :aria-describedby="describedBy"
                             :placeholder="
@@ -175,14 +151,14 @@ const error = (key: keyof typeof errors) =>
                     <SiteField
                         v-slot="{ id, invalid, describedBy }"
                         :label="t('site.register.governorate')"
-                        :error="error('governorate')"
+                        :error="fields.errors.governorate"
                     >
                         <SiteSelect
                             :id="id"
                             v-model="fields.governorate"
                             :invalid="invalid"
                             :aria-describedby="describedBy"
-                            :options="governorateOptions"
+                            :options="governorates"
                             :placeholder="
                                 t('site.register.governoratePlaceholder')
                             "
@@ -191,7 +167,7 @@ const error = (key: keyof typeof errors) =>
                     <SiteField
                         v-slot="{ id, invalid, describedBy }"
                         :label="t('site.register.address')"
-                        :error="error('address')"
+                        :error="fields.errors.address"
                         class="md:col-span-2"
                     >
                         <SiteInput
@@ -206,7 +182,7 @@ const error = (key: keyof typeof errors) =>
                     <SiteField
                         v-slot="{ id, invalid, describedBy }"
                         :label="t('site.register.password')"
-                        :error="error('password')"
+                        :error="fields.errors.password"
                     >
                         <SiteInput
                             :id="id"
@@ -223,7 +199,7 @@ const error = (key: keyof typeof errors) =>
                     <SiteField
                         v-slot="{ id, invalid, describedBy }"
                         :label="t('site.register.confirm')"
-                        :error="error('confirm')"
+                        :error="fields.errors.confirm"
                     >
                         <SiteInput
                             :id="id"
@@ -239,21 +215,23 @@ const error = (key: keyof typeof errors) =>
 
                 <div>
                     <label
-                        class="flex cursor-pointer items-center gap-2.5 text-base font-medium text-site-ink"
+                        class="flex cursor-pointer items-center gap-2.5 text-[15px] font-medium text-site-muted"
                     >
                         <input
                             v-model="fields.agree"
                             type="checkbox"
                             class="size-[18px] rounded-[5px] accent-site-green"
-                            :aria-invalid="Boolean(errors.agree) || undefined"
+                            :aria-invalid="
+                                Boolean(fields.errors.agree) || undefined
+                            "
                         />
                         {{ t('site.register.agree') }}
                     </label>
                     <p
-                        v-if="errors.agree"
+                        v-if="fields.errors.agree"
                         class="mt-1 text-sm font-medium text-danger"
                     >
-                        {{ t(errors.agree) }}
+                        {{ fields.errors.agree }}
                     </p>
                 </div>
 
@@ -265,16 +243,18 @@ const error = (key: keyof typeof errors) =>
                     {{ t('site.register.sent') }}
                 </p>
 
-                <SiteButton type="submit" block class="text-lg">
+                <SiteButton
+                    type="submit"
+                    block
+                    class="text-lg disabled:opacity-60"
+                    :disabled="fields.processing"
+                >
                     {{ t('site.register.submit') }}
                 </SiteButton>
 
-                <p class="text-center text-[17px] font-medium text-site-muted">
+                <p class="text-center text-base font-bold text-site-green">
                     {{ t('site.register.haveAccount') }}
-                    <Link
-                        :href="garageLogin()"
-                        class="font-bold text-site-green hover:underline"
-                    >
+                    <Link :href="garageLogin()" class="hover:underline">
                         {{ t('site.register.loginLink') }}
                     </Link>
                 </p>

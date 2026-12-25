@@ -17,7 +17,7 @@ import { normalizePlanNumber, planNumber, planEstimate } from '@/lib/planForm';
 
 const props = defineProps<{ plan: PlanKey | 'create' }>();
 const { t, money, n, locale } = useI18n();
-setLayoutProps({ breadcrumbs: ['nav.subscriptions', 'workflow.plan.title'] });
+setLayoutProps({ breadcrumbs: [{ ar: 'إعداد الباقة', en: 'Plan setup' }] });
 const form = reactive({
     name: '',
     capacity: '',
@@ -230,12 +230,8 @@ function save(publish: boolean) {
                 /></FormField>
             </SectionCard>
         </div>
-        <DetailCard
-            :title="t('workflow.plan.preview')"
-            :rows="estimateRows"
-            plain
-        />
-        <div class="flex flex-wrap gap-2">
+        <DetailCard :title="t('workflow.plan.preview')" :rows="estimateRows" />
+        <div class="flex flex-wrap justify-end gap-2">
             <AdminButton type="submit">{{
                 t('workflow.plan.publish')
             }}</AdminButton>

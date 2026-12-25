@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { useI18n } from '@/i18n';
-import type { Garage } from '@/mocks/site';
+import type { SiteGarage } from '@/types/site';
 import IconTile from './IconTile.vue';
 import SitePill from './SitePill.vue';
 
@@ -10,15 +9,13 @@ import SitePill from './SitePill.vue';
  * `selectable` turns it into a button tied to the explore store.
  */
 defineProps<{
-    garage: Garage;
+    garage: SiteGarage;
     compact?: boolean;
     selectable?: boolean;
     selected?: boolean;
 }>();
 
-defineEmits<{ select: [id: string] }>();
-
-const { tl } = useI18n();
+defineEmits<{ select: [id: number] }>();
 </script>
 
 <template>
@@ -28,12 +25,12 @@ const { tl } = useI18n();
         class="flex w-full items-center justify-between gap-3 text-start"
         :class="[
             compact
-                ? 'min-h-[63px] rounded-site-tile border px-2.5 py-2 transition-colors'
+                ? 'min-h-[63px] rounded-[10px] border px-2.5 py-2 transition-colors'
                 : 'min-h-[74px] py-3',
             compact &&
                 (selected
                     ? 'border-site-green bg-site-green-tint'
-                    : 'border-site-line hover:border-site-green-line hover:bg-site-green-tint/60'),
+                    : 'border-transparent bg-site-surface hover:border-site-green-line hover:bg-site-green-tint'),
         ]"
         :aria-pressed="selectable ? selected : undefined"
         @click="selectable && $emit('select', garage.id)"
@@ -45,19 +42,19 @@ const { tl } = useI18n();
                     class="truncate leading-[1.32] font-bold text-site-ink"
                     :class="compact ? 'text-[19px]' : 'text-[21px]'"
                 >
-                    {{ tl(garage.name) }}
+                    {{ garage.name }}
                 </p>
                 <p
                     class="truncate leading-[1.32] font-medium text-site-muted"
                     :class="compact ? 'text-[15px]' : 'text-base'"
                 >
-                    {{ tl(garage.address) }}
+                    {{ garage.address }}
                 </p>
             </div>
         </div>
         <span
             v-if="compact"
-            class="shrink-0 text-sm font-bold text-site-muted"
+            class="shrink-0 text-[13px] font-bold text-site-muted"
             dir="ltr"
         >
             {{ garage.code }}

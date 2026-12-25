@@ -94,6 +94,7 @@ const equipmentRows = computed(() => {
         <SectionCard
             :title="t('garage.photo')"
             :subtitle="t(garage.photoCaption)"
+            large-subtitle
         >
             <img
                 :src="garage.photo"
@@ -102,9 +103,13 @@ const equipmentRows = computed(() => {
             />
         </SectionCard>
 
-        <SectionCard :title="t('garage.map')" :subtitle="tl(garage.mapAddress)">
+        <SectionCard
+            :title="t('garage.map')"
+            :subtitle="tl(garage.mapAddress)"
+            large-subtitle
+        >
             <MapPreview :label="tl(garage.mapLabel)" />
-            <p class="text-control font-medium text-ink-muted">
+            <p class="text-body font-medium text-ink-muted">
                 {{ t(garage.mapNote) }}
             </p>
         </SectionCard>
@@ -113,13 +118,13 @@ const equipmentRows = computed(() => {
             <DetailCard
                 :title="t('garage.profile')"
                 :rows="profileRows"
-                plain
+                value-style="plain"
                 bare
             />
             <DetailCard
                 :title="t('garage.equipment')"
                 :rows="equipmentRows"
-                plain
+                value-style="plain"
                 bare
                 class="mt-2"
             />

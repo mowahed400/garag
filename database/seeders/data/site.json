@@ -1,0 +1,647 @@
+{
+    "governorates": [
+        {
+            "slug": "baghdad",
+            "in_directory": true,
+            "translations": {
+                "ar": {
+                    "name": "بغداد",
+                    "description": "استكشف مواقع الكراجات في الكرادة وأبو نؤاس والجادرية.",
+                    "cta": "استكشف بغداد"
+                },
+                "ar-EG": {
+                    "description": "شوف أماكن الجراجات في الكرادة وأبو نؤاس والجادرية."
+                },
+                "en": {
+                    "name": "Baghdad",
+                    "description": "Explore garage locations in Karrada, Abu Nuwas and Jadriya.",
+                    "cta": "Explore Baghdad"
+                }
+            }
+        },
+        {
+            "slug": "basra",
+            "in_directory": true,
+            "translations": {
+                "ar": {
+                    "name": "البصرة",
+                    "description": "بعد ما أضفنا كراجات مؤكدة بالبصرة إلى الدليل.",
+                    "cta": "عرض حالة البصرة"
+                },
+                "ar-EG": {
+                    "description": "لسه مضفناش جراجات مؤكدة في البصرة للدليل.",
+                    "cta": "شوف حالة البصرة"
+                },
+                "en": {
+                    "name": "Basra",
+                    "description": "We haven't added confirmed garages in Basra to the directory yet.",
+                    "cta": "View Basra status"
+                }
+            }
+        },
+        {
+            "slug": "nineveh",
+            "in_directory": false,
+            "translations": {
+                "ar": {
+                    "name": "نينوى"
+                },
+                "en": {
+                    "name": "Nineveh"
+                }
+            }
+        },
+        {
+            "slug": "erbil",
+            "in_directory": false,
+            "translations": {
+                "ar": {
+                    "name": "أربيل"
+                },
+                "en": {
+                    "name": "Erbil"
+                }
+            }
+        }
+    ],
+    "garages": [
+        {
+            "governorate": "baghdad",
+            "code": "BG-014",
+            "spots": 24,
+            "map_x": 64,
+            "map_y": 38,
+            "translations": {
+                "ar": {
+                    "name": "موقف ساحة كهرمانة",
+                    "address": "الكرادة، قرب ساحة كهرمانة"
+                },
+                "ar-EG": {
+                    "address": "الكرادة، جنب ساحة كهرمانة"
+                },
+                "en": {
+                    "name": "Kahramana Square Parking",
+                    "address": "Karrada, near Kahramana Square"
+                }
+            }
+        },
+        {
+            "governorate": "baghdad",
+            "code": "BG-022",
+            "spots": 0,
+            "map_x": 30,
+            "map_y": 56,
+            "translations": {
+                "ar": {
+                    "name": "موقف حدائق أبو نؤاس",
+                    "address": "شارع أبو نؤاس، قرب الحدائق"
+                },
+                "ar-EG": {
+                    "address": "شارع أبو نؤاس، جنب الحدائق"
+                },
+                "en": {
+                    "name": "Abu Nuwas Gardens Parking",
+                    "address": "Abu Nuwas Street, near the gardens"
+                }
+            }
+        },
+        {
+            "governorate": "baghdad",
+            "code": "BG-031",
+            "spots": 6,
+            "map_x": 46,
+            "map_y": 12,
+            "translations": {
+                "ar": {
+                    "name": "موقف الجادرية",
+                    "address": "الجادرية، قرب الجسر"
+                },
+                "ar-EG": {
+                    "address": "الجادرية، جنب الكوبري"
+                },
+                "en": {
+                    "name": "Jadriya Parking",
+                    "address": "Jadriya, near the bridge"
+                }
+            }
+        }
+    ],
+    "blocks": {
+        "services": [
+            {
+                "settings": {
+                    "icon": "car",
+                    "available": true
+                },
+                "translations": {
+                    "ar": {
+                        "title": "الكراجات ومواقف السيارات",
+                        "summary": "استكشف مواقع الكراجات وتفاصيلها، واحجز موقفك من التطبيق.",
+                        "detail": "اطّلع على الاسم والمنطقة والموقع. الحجز يتم من تطبيق مَوقِف.",
+                        "chip": "الكراجات"
+                    },
+                    "ar-EG": {
+                        "title": "الجراجات ومواقف العربيات",
+                        "summary": "شوف أماكن الجراجات وتفاصيلها، واحجز مكانك من التطبيق.",
+                        "detail": "شوف الاسم والمنطقة والمكان. الحجز بيتم من تطبيق مَوقِف.",
+                        "chip": "الجراجات"
+                    },
+                    "en": {
+                        "title": "Garages & car parks",
+                        "summary": "Explore garage locations and details, and book your spot in the app.",
+                        "detail": "See the name, area and location. Booking happens in the Mawqif app.",
+                        "chip": "Garages"
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "icon": "bolt",
+                    "available": false
+                },
+                "translations": {
+                    "ar": {
+                        "title": "شحن السيارات الكهربائية",
+                        "summary": "اعثر على محطات الشحن وتفاصيلها حسب المحافظة عند توفرها.",
+                        "detail": "دليل محطات الشحن حسب المحافظة عند توفرها.",
+                        "chip": "الشحن · قريباً"
+                    },
+                    "ar-EG": {
+                        "title": "شحن العربيات الكهربا",
+                        "summary": "هتلاقي محطات الشحن وتفاصيلها في كل محافظة أول ما تتوفر.",
+                        "detail": "دليل محطات الشحن حسب المحافظة أول ما تتوفر."
+                    },
+                    "en": {
+                        "title": "EV charging",
+                        "summary": "Find charging stations and their details by governorate once available.",
+                        "detail": "A directory of charging stations by governorate, once available.",
+                        "chip": "Charging · Soon"
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "icon": "fuel",
+                    "available": false
+                },
+                "translations": {
+                    "ar": {
+                        "title": "محطات الوقود",
+                        "summary": "تعرّف على البانزيخانات ومواقعها عند إطلاق الخدمة.",
+                        "detail": "دليل البانزيخانات حسب المحافظة عند إطلاق الخدمة.",
+                        "chip": "الوقود · قريباً"
+                    },
+                    "ar-EG": {
+                        "title": "البنزينات",
+                        "summary": "اتعرّف على البنزينات وأماكنها لما الخدمة تبدأ.",
+                        "detail": "دليل البنزينات حسب المحافظة لما الخدمة تبدأ.",
+                        "chip": "البنزين · قريباً"
+                    },
+                    "en": {
+                        "title": "Fuel stations",
+                        "summary": "Get to know petrol stations and their locations when the service launches.",
+                        "detail": "A directory of petrol stations by governorate when the service launches.",
+                        "chip": "Fuel · Soon"
+                    }
+                }
+            }
+        ],
+        "trust": [
+            {
+                "settings": {
+                    "icon": "lock"
+                },
+                "translations": {
+                    "ar": {
+                        "title": "تصفّح بدون حساب",
+                        "body": "اطّلع على الخدمات والمواقع بدون ما تدخل معلوماتك الشخصية."
+                    },
+                    "ar-EG": {
+                        "title": "اتصفّح من غير حساب",
+                        "body": "شوف الخدمات والأماكن من غير ما تدخّل بياناتك الشخصية."
+                    },
+                    "en": {
+                        "title": "Browse without an account",
+                        "body": "See services and locations without entering your personal details."
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "icon": "qr"
+                },
+                "translations": {
+                    "ar": {
+                        "title": "رمز لكل حجز",
+                        "body": "استخدم رمز الحجز من التطبيق عند الوصول للموقف."
+                    },
+                    "ar-EG": {
+                        "title": "كود لكل حجز",
+                        "body": "استخدم كود الحجز من التطبيق لما توصل الموقف."
+                    },
+                    "en": {
+                        "title": "A code for every booking",
+                        "body": "Use the booking code from the app when you arrive."
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "icon": "receipt"
+                },
+                "translations": {
+                    "ar": {
+                        "title": "تفاصيل واضحة",
+                        "body": "راجع تفاصيل الموقف والحجز وتلقَّ إيصالك الرقمي من التطبيق."
+                    },
+                    "ar-EG": {
+                        "body": "راجع تفاصيل الموقف والحجز واستلم إيصالك الرقمي من التطبيق."
+                    },
+                    "en": {
+                        "title": "Clear details",
+                        "body": "Review the parking and booking details and get your digital receipt in the app."
+                    }
+                }
+            }
+        ],
+        "garajy": [
+            {
+                "settings": {
+                    "icon": "qr"
+                },
+                "translations": {
+                    "ar": {
+                        "title": "تحقّق من الحجوزات",
+                        "body": "امسح رمز الحجز عند وصول السيارة إلى الكراج."
+                    },
+                    "ar-EG": {
+                        "title": "اتأكد من الحجوزات",
+                        "body": "امسح كود الحجز لما العربية توصل الجراج."
+                    },
+                    "en": {
+                        "title": "Verify bookings",
+                        "body": "Scan the booking code when the car arrives at the garage."
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "icon": "clock"
+                },
+                "translations": {
+                    "ar": {
+                        "title": "نظّم الدخول والخروج",
+                        "body": "استعرض حالة السيارة والجلسة من شاشة التشغيل."
+                    },
+                    "ar-EG": {
+                        "body": "شوف حالة العربية والجلسة من شاشة التشغيل."
+                    },
+                    "en": {
+                        "title": "Organise entry and exit",
+                        "body": "See the car and session status from the operations screen."
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "icon": "chart"
+                },
+                "translations": {
+                    "ar": {
+                        "title": "تابع الإشغال",
+                        "body": "اطّلع على إشغال المواقف والحجوزات القادمة."
+                    },
+                    "ar-EG": {
+                        "body": "شوف إشغال الأماكن والحجوزات الجاية."
+                    },
+                    "en": {
+                        "title": "Track occupancy",
+                        "body": "See parking occupancy and upcoming bookings."
+                    }
+                }
+            }
+        ],
+        "owner-steps": [
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "سجّل كمالك كراج",
+                        "body": "ابدأ ببيانات الحساب."
+                    },
+                    "ar-EG": {
+                        "title": "سجّل كصاحب جراج"
+                    },
+                    "en": {
+                        "title": "Sign up as a garage owner",
+                        "body": "Start with your account details."
+                    }
+                }
+            },
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "أضف بيانات الكراج",
+                        "body": "حدّد الاسم والمحافظة والعنوان."
+                    },
+                    "ar-EG": {
+                        "title": "ضيف بيانات الجراج"
+                    },
+                    "en": {
+                        "title": "Add your garage details",
+                        "body": "Set the name, governorate and address."
+                    }
+                }
+            },
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "ادخل إلى لوحة التحكم",
+                        "body": "استخدم حساب الكراج بعد تفعيله."
+                    },
+                    "ar-EG": {
+                        "title": "ادخل على لوحة التحكم",
+                        "body": "استخدم حساب الجراج بعد ما يتفعّل."
+                    },
+                    "en": {
+                        "title": "Log in to the dashboard",
+                        "body": "Use your garage account once it is activated."
+                    }
+                }
+            }
+        ],
+        "apps": [
+            {
+                "settings": {
+                    "tone": "green",
+                    "app_store_url": null,
+                    "google_play_url": null
+                },
+                "translations": {
+                    "ar": {
+                        "name": "مَوقِف",
+                        "audience": "للمستخدمين",
+                        "body": "اكتشف المواقف القريبة واحجز وتابع جلستك من الموبايل.",
+                        "preview_title": "مَوقِف",
+                        "preview_subtitle": "دليل المواقف",
+                        "preview_heading": "مواقف بغداد",
+                        "preview_row1_title": "ساحة كهرمانة",
+                        "preview_row1_subtitle": "الكرادة",
+                        "preview_row2_title": "حدائق أبو نؤاس",
+                        "preview_row2_subtitle": "شارع أبو نؤاس",
+                        "preview_row3_title": "موقف الجادرية",
+                        "preview_row3_subtitle": "قرب الجسر",
+                        "preview_action": "استكشف المواقع"
+                    },
+                    "ar-EG": {
+                        "audience": "للسوّاقين",
+                        "body": "اكتشف المواقف القريبة منك واحجز وتابع جلستك من الموبايل.",
+                        "preview_row3_subtitle": "جنب الكوبري",
+                        "preview_action": "شوف الأماكن"
+                    },
+                    "en": {
+                        "name": "Mawqif",
+                        "audience": "For drivers",
+                        "body": "Discover nearby parking, book, and follow your session from your phone.",
+                        "preview_title": "Mawqif",
+                        "preview_subtitle": "Parking guide",
+                        "preview_heading": "Baghdad parking",
+                        "preview_row1_title": "Kahramana Sq.",
+                        "preview_row1_subtitle": "Karrada",
+                        "preview_row2_title": "Abu Nuwas Gardens",
+                        "preview_row2_subtitle": "Abu Nuwas St.",
+                        "preview_row3_title": "Jadriya Parking",
+                        "preview_row3_subtitle": "Near the bridge",
+                        "preview_action": "Explore locations"
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "tone": "sky",
+                    "app_store_url": null,
+                    "google_play_url": null
+                },
+                "translations": {
+                    "ar": {
+                        "name": "كراجي",
+                        "audience": "للكراجات",
+                        "body": "تابع الحجوزات والإشغال ونظّم دخول المركبات وخروجها.",
+                        "preview_title": "كراجي",
+                        "preview_subtitle": "مساحة عمل الكراج",
+                        "preview_heading": "نظرة على الكراج",
+                        "preview_row1_title": "الحجوزات",
+                        "preview_row1_subtitle": "تابع الحجوزات القادمة",
+                        "preview_row2_title": "الإشغال",
+                        "preview_row2_subtitle": "راجع حالة المواقف",
+                        "preview_row3_title": "دخول وخروج",
+                        "preview_row3_subtitle": "إدارة المركبات",
+                        "preview_action": "عرض الحجوزات"
+                    },
+                    "ar-EG": {
+                        "audience": "للجراجات",
+                        "body": "تابع الحجوزات والإشغال ونظّم دخول العربيات وخروجها.",
+                        "preview_subtitle": "مساحة شغل الجراج",
+                        "preview_heading": "نظرة على الجراج",
+                        "preview_row1_subtitle": "تابع الحجوزات الجاية",
+                        "preview_row2_subtitle": "راجع حالة الأماكن",
+                        "preview_row3_subtitle": "إدارة العربيات",
+                        "preview_action": "شوف الحجوزات"
+                    },
+                    "en": {
+                        "name": "Garajy",
+                        "audience": "For garages",
+                        "body": "Follow bookings and occupancy, and organise vehicles coming in and out.",
+                        "preview_title": "Garajy",
+                        "preview_subtitle": "Garage workspace",
+                        "preview_heading": "Garage at a glance",
+                        "preview_row1_title": "Bookings",
+                        "preview_row1_subtitle": "Upcoming bookings",
+                        "preview_row2_title": "Occupancy",
+                        "preview_row2_subtitle": "Check parking status",
+                        "preview_row3_title": "Entry & exit",
+                        "preview_row3_subtitle": "Manage vehicles",
+                        "preview_action": "View bookings"
+                    }
+                }
+            }
+        ],
+        "privacy": [
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "التصفّح العام",
+                        "body": "يمكنك استكشاف الخدمات والمحافظات والمواقع المعروضة من دون إنشاء حساب."
+                    },
+                    "en": {
+                        "title": "Public browsing",
+                        "body": "You can explore the services, governorates and listed locations without creating an account."
+                    }
+                }
+            },
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "معلومات الحساب والكراج",
+                        "body": "قد يطلب التسجيل اسمك ورقم موبايلك وبيانات الكراج لمعالجة طلب التسجيل وإدارة الوصول إلى لوحة التحكم."
+                    },
+                    "en": {
+                        "title": "Account & garage information",
+                        "body": "Registration may ask for your name, mobile number and garage details to process the request and manage access to the dashboard."
+                    }
+                }
+            },
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "الصلاحيات في التطبيق",
+                        "body": "يُستخدم الموقع لعرض المواقف القريبة، والكاميرا عند مسح رمز الحجز. يمكنك تعديل الصلاحيات من إعدادات جهازك."
+                    },
+                    "en": {
+                        "title": "App permissions",
+                        "body": "Location is used to show nearby parking, and the camera when scanning a booking code. You can change permissions in your device settings."
+                    }
+                }
+            },
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "طلبات البيانات",
+                        "body": "قبل الإطلاق، تُحدد قناة التواصل ومدة الاحتفاظ بالبيانات وآلية طلب الوصول إليها أو تصحيحها أو حذفها."
+                    },
+                    "en": {
+                        "title": "Data requests",
+                        "body": "Before launch, the contact channel, data retention period and the process for requesting access, correction or deletion will be set."
+                    }
+                }
+            }
+        ],
+        "terms": [
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "دليل المواقع",
+                        "body": "المواقع والتغطية المعروضة أمثلة توضيحية، ولا تثبت توفر موقف أو محطة بشكل فعلي."
+                    },
+                    "en": {
+                        "title": "Location directory",
+                        "body": "The locations and coverage shown are examples and do not prove that a spot or station is actually available."
+                    }
+                }
+            },
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "الحجز والدفع",
+                        "body": "الموقع العام مخصّص للاستكشاف؛ لا تُجرى فيه حجوزات أو مدفوعات. تُنشر شروط الأسعار والإلغاء قبل إطلاق خدمة الحجز."
+                    },
+                    "en": {
+                        "title": "Booking & payment",
+                        "body": "The public website is for exploring; no bookings or payments are made here. Pricing and cancellation terms will be published before the booking service launches."
+                    }
+                }
+            },
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "حساب الكراج",
+                        "body": "قدّم معلومات صحيحة عن الكراج، وحافظ على سرّية بيانات الدخول. تُستخدم لوحة التحكم لإدارة الكراج الذي يحق لك الوصول إليه."
+                    },
+                    "en": {
+                        "title": "Garage account",
+                        "body": "Provide accurate garage information and keep your login details secret. The dashboard is used to manage the garage you are authorised to access."
+                    }
+                }
+            },
+            {
+                "settings": {},
+                "translations": {
+                    "ar": {
+                        "title": "الخدمات القادمة",
+                        "body": "لا تُعد محطات الوقود والشحن متاحة ضمن الدليل إلى أن تُؤكَّد بياناتها وتُعلن عند الإطلاق."
+                    },
+                    "en": {
+                        "title": "Upcoming services",
+                        "body": "Fuel and charging stations are not considered available in the directory until their details are confirmed and announced at launch."
+                    }
+                }
+            }
+        ],
+        "assistant": [
+            {
+                "settings": {
+                    "link": "explore"
+                },
+                "translations": {
+                    "ar": {
+                        "question": "وين ألكى كراج؟",
+                        "answer": "افتح \"استكشف المواقع\" واختَر المحافظة، وتطلعلك الكراجات المدرجة بالدليل مع عناوينها.",
+                        "link_label": "استكشف المواقع"
+                    },
+                    "ar-EG": {
+                        "question": "ألاقي جراج فين؟",
+                        "answer": "افتح \"استكشف المواقع\" واختار المحافظة، وهتلاقي الجراجات الموجودة في الدليل بعناوينها.",
+                        "link_label": "شوف الأماكن"
+                    },
+                    "en": {
+                        "question": "Where can I find a garage?",
+                        "answer": "Open \"Explore locations\" and pick a governorate to see the listed garages and their addresses.",
+                        "link_label": "Explore locations"
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "link": "governorates"
+                },
+                "translations": {
+                    "ar": {
+                        "question": "شنو المحافظات المعروضة؟",
+                        "answer": "حالياً بغداد هي المعروضة بالدليل التوضيحي. تُضاف المحافظات الأخرى عند تأكيد التغطية.",
+                        "link_label": "المحافظات"
+                    },
+                    "ar-EG": {
+                        "question": "إيه المحافظات المعروضة؟",
+                        "answer": "دلوقتي بغداد هي المعروضة في الدليل التوضيحي. هنضيف باقي المحافظات أول ما نتأكد من التغطية."
+                    },
+                    "en": {
+                        "question": "Which governorates are shown?",
+                        "answer": "Baghdad is shown in the demo directory for now. Other governorates are added once coverage is confirmed.",
+                        "link_label": "Governorates"
+                    }
+                }
+            },
+            {
+                "settings": {
+                    "link": "register"
+                },
+                "translations": {
+                    "ar": {
+                        "question": "شلون أسجّل كراجي؟",
+                        "answer": "سجّل كمالك كراج، أضف بيانات الكراج، وبعد تفعيل الحساب تدخل إلى لوحة التحكم.",
+                        "link_label": "سجّل كراجك"
+                    },
+                    "ar-EG": {
+                        "question": "أسجّل جراجي إزاي؟",
+                        "answer": "سجّل كصاحب جراج، ضيف بيانات الجراج، وبعد ما الحساب يتفعّل تدخل على لوحة التحكم.",
+                        "link_label": "سجّل جراجك"
+                    },
+                    "en": {
+                        "question": "How do I register my garage?",
+                        "answer": "Sign up as a garage owner and add your garage details. Once the account is activated you can log in to the dashboard.",
+                        "link_label": "Register your garage"
+                    }
+                }
+            }
+        ]
+    }
+}

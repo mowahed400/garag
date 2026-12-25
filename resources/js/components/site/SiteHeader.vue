@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import { storeToRefs } from 'pinia';
+import { computed } from 'vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
-import { useI18n } from '@/i18n';
+import { useSiteI18n } from '@/i18n/site';
 import { garageLogin, garageRegister, siteNav } from '@/navigation/site';
 import type { SiteLink } from '@/navigation/site';
 import { useSiteUiStore } from '@/stores/siteUi';
@@ -16,10 +17,13 @@ import SiteLogo from './SiteLogo.vue';
  * buttons in one row, as in the 1440 frame. Smaller screens: logo + menu
  * button opening a drawer (state in the siteUi store).
  */
-const { t } = useI18n();
+const { t } = useSiteI18n();
 const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
 const ui = useSiteUiStore();
 const { menuOpen } = storeToRefs(ui);
+
+const onRegister = computed(() => isCurrentUrl(garageRegister()));
+const onLogin = computed(() => isCurrentUrl(garageLogin()));
 
 const isActive = (link: SiteLink): boolean =>
     link.activePrefix
@@ -58,13 +62,14 @@ const isActive = (link: SiteLink): boolean =>
                 <LocaleSwitch class="hidden sm:inline-flex" />
                 <SiteButton
                     :href="garageRegister()"
+                    :variant="onRegister ? 'soft' : 'primary'"
                     class="hidden sm:inline-flex"
                 >
                     {{ t('site.nav.register') }}
                 </SiteButton>
                 <SiteButton
                     :href="garageLogin()"
-                    variant="outline"
+                    :variant="onLogin ? 'soft' : 'outline'"
                     class="hidden sm:inline-flex"
                 >
                     {{ t('site.nav.garageLogin') }}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { useI18n } from '@/i18n';
+import { useSiteI18n } from '@/i18n/site';
 import { home } from '@/routes';
 
 // Mawqif brand (Figma 12:75): "P" mark + wordmark.
@@ -9,7 +9,7 @@ withDefaults(defineProps<{ tone?: 'light' | 'dark'; mark?: boolean }>(), {
     mark: true,
 });
 
-const { t } = useI18n();
+const { t } = useSiteI18n();
 </script>
 
 <template>

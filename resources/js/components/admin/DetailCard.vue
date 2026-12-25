@@ -14,12 +14,16 @@ withDefaults(
     defineProps<{
         title?: string;
         rows: DetailRow[];
-        /** Garage profiles use regular-weight values; user profiles bold. */
-        plain?: boolean;
+        /**
+         * Value text: 16px bold with 15px labels (user profiles, invoices);
+         * the others have 16px labels: 15px bold (finance,
+         * fuel stations), 15px medium (garages), 13px medium (transfer flow).
+         */
+        valueStyle?: 'bold' | 'strong' | 'plain' | 'small';
         /** Render without its own card (inside another card). */
         bare?: boolean;
     }>(),
-    { plain: false, bare: false },
+    { valueStyle: 'bold', bare: false },
 );
 </script>
 
@@ -40,17 +44,27 @@ withDefaults(
                 class="flex items-center gap-3"
             >
                 <dt
-                    class="min-w-0 flex-1 text-control font-medium text-ink-muted"
+                    :class="[
+                        'min-w-0 flex-1 font-medium text-ink-muted',
+                        valueStyle === 'bold' ? 'text-control' : 'text-body',
+                    ]"
                 >
                     {{ row.label }}
                 </dt>
                 <dd
                     :class="[
                         'min-w-0 flex-1 text-end',
-                        plain
-                            ? 'text-control font-medium'
-                            : 'text-body font-bold',
-                        row.tone === 'danger' ? 'text-danger' : 'text-ink',
+                        {
+                            bold: 'text-body font-bold',
+                            strong: 'text-control font-bold',
+                            plain: 'text-control font-medium',
+                            small: 'text-small font-medium',
+                        }[valueStyle],
+                        row.tone === 'danger'
+                            ? 'text-danger'
+                            : valueStyle === 'small'
+                              ? 'text-ink-muted'
+                              : 'text-ink',
                     ]"
                 >
                     <bdi :dir="row.dir">{{ row.value }}</bdi>

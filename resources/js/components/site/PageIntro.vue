@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import type { InertiaLinkProps } from '@inertiajs/vue3';
-import { useI18n } from '@/i18n';
+import { useSiteI18n } from '@/i18n/site';
 import { home } from '@/routes';
 
 /**
@@ -15,18 +15,20 @@ defineProps<{
     trail: { label: string; href?: InertiaLinkProps['href'] }[];
 }>();
 
-const { t } = useI18n();
+const { t } = useSiteI18n();
 </script>
 
 <template>
-    <section class="border-b border-site-line bg-site-surface">
-        <div class="site-container flex flex-col gap-1 pt-7 pb-7 md:pb-[29px]">
+    <section class="bg-site-intro">
+        <div
+            class="site-container flex flex-col gap-[5px] pt-[29px] pb-7 md:pb-[29px]"
+        >
             <nav :aria-label="t('site.crumb.home')">
                 <ol
-                    class="flex flex-wrap items-center gap-x-2 text-[15px] leading-[1.32] font-medium text-site-muted"
+                    class="flex flex-wrap items-center gap-x-2 text-[15px] leading-[1.32] font-bold text-site-green"
                 >
                     <li>
-                        <Link :href="home()" class="hover:text-site-green">
+                        <Link :href="home()" class="hover:underline">
                             {{ t('site.crumb.home') }}
                         </Link>
                     </li>
@@ -39,7 +41,7 @@ const { t } = useI18n();
                         <Link
                             v-if="item.href"
                             :href="item.href"
-                            class="hover:text-site-green"
+                            class="hover:underline"
                         >
                             {{ item.label }}
                         </Link>
@@ -48,7 +50,7 @@ const { t } = useI18n();
                 </ol>
             </nav>
             <h1
-                class="mt-1 text-[32px] leading-[1.32] font-extrabold text-site-ink md:text-site-h1"
+                class="text-[34px] leading-[1.2] font-extrabold text-site-ink md:text-site-h1"
             >
                 {{ title }}
             </h1>

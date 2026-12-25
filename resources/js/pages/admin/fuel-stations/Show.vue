@@ -95,8 +95,16 @@ const hourRows = computed(() =>
 
     <!-- Identity and fuel -->
     <div class="grid items-start gap-3 lg:grid-cols-2">
-        <DetailCard :title="t('fuel.details.info')" :rows="infoRows" />
-        <DetailCard :title="t('fuel.details.fuels')" :rows="fuelRows" />
+        <DetailCard
+            :title="t('fuel.details.info')"
+            :rows="infoRows"
+            value-style="strong"
+        />
+        <DetailCard
+            :title="t('fuel.details.fuels')"
+            :rows="fuelRows"
+            value-style="strong"
+        />
     </div>
 
     <SectionCard :title="t('fuel.hours.title')" dense>

@@ -1,16 +1,21 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
-import type { Localized } from '@/i18n';
-import type { AssistantTopic } from '@/mocks/site';
-import { assistantFallback, assistantTopics } from '@/mocks/site';
 
-export type AssistantMessage = {
-    id: number;
-    from: 'bot' | 'user';
-    /** Bot copy is bilingual; what the visitor types is kept as typed. */
-    text: Localized | string;
-    link?: AssistantTopic['link'];
-};
+/**
+ * A line of the conversation. Topics are kept by id, so the conversation
+ * follows a language switch; what the visitor types is kept as typed.
+ */
+export type AssistantMessage = { id: number } & (
+    | { kind: 'question' | 'answer'; topicId: number }
+    | { kind: 'typed'; text: string }
+    | { kind: 'fallback' }
+);
+
+type NewMessage = AssistantMessage extends infer Message
+    ? Message extends AssistantMessage
+        ? Omit<Message, 'id'>
+        : never
+    : never;
 
 /**
  * Mawqif assistant (Figma 13:443): a scripted, frontend-only helper.
@@ -22,7 +27,6 @@ export const useAssistantStore = defineStore('assistant', () => {
     const messages = ref<AssistantMessage[]>([]);
     let nextId = 1;
 
-    const topics = assistantTopics;
     const started = computed(() => messages.value.length > 0);
 
     function toggle(): void {
@@ -33,13 +37,13 @@ export const useAssistantStore = defineStore('assistant', () => {
         open.value = false;
     }
 
-    function push(message: Omit<AssistantMessage, 'id'>): void {
-        messages.value.push({ id: nextId++, ...message });
+    function push(message: NewMessage): void {
+        messages.value.push({ id: nextId++, ...message } as AssistantMessage);
     }
 
-    function ask(topic: AssistantTopic): void {
-        push({ from: 'user', text: topic.question });
-        push({ from: 'bot', text: topic.answer, link: topic.link });
+    function ask(topicId: number): void {
+        push({ kind: 'question', topicId });
+        push({ kind: 'answer', topicId });
     }
 
     function send(text: string): void {
@@ -49,13 +53,13 @@ export const useAssistantStore = defineStore('assistant', () => {
             return;
         }
 
-        push({ from: 'user', text: value });
-        push({ from: 'bot', text: assistantFallback });
+        push({ kind: 'typed', text: value });
+        push({ kind: 'fallback' });
     }
 
     function reset(): void {
         messages.value = [];
     }
 
-    return { open, messages, topics, started, toggle, close, ask, send, reset };
+    return { open, messages, started, toggle, close, ask, send, reset };
 });

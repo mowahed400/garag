@@ -1,56 +1,53 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useI18n } from '@/i18n';
-import type { Garage } from '@/mocks/site';
+import { useSiteI18n } from '@/i18n/site';
+import type { SiteGarage } from '@/types/site';
 
 /**
  * Illustrative city map (Baghdad map from the Mawqif app, 12:89 / 13:247).
  * The Figma map artwork could not be exported, so the background is drawn
  * here after the frame render: land, the Tigris, main roads, district names.
- * Garage markers come from the mocks; with `selectable` they are buttons
+ * Garage markers come from the dashboard; with `selectable` they are buttons
  * and the selected one shows its name (state lives in the explore store).
  */
 const props = withDefaults(
     defineProps<{
-        garages: Garage[];
-        selectedId?: string | null;
+        garages: SiteGarage[];
+        selectedId?: number | null;
         selectable?: boolean;
+        /** The drawn river, bridge and district names are Baghdad's. */
+        city?: string;
         /** Blue "you are here" dot of the hero preview. */
         showUser?: boolean;
     }>(),
     { selectedId: null },
 );
 
-defineEmits<{ select: [id: string] }>();
+defineEmits<{ select: [id: number] }>();
 
-const { t, tl, n, locale } = useI18n();
+const { t, n } = useSiteI18n();
 
 const selected = computed(() =>
     props.garages.find((garage) => garage.id === props.selectedId),
 );
 
-const districts = computed(() =>
-    locale.value === 'ar'
-        ? {
-              karrada: 'الكرادة',
-              abuNuwas: 'شارع أبو نؤاس',
-              tigris: 'نهر دجلة',
-              bridge: 'جسر الجادرية',
-          }
-        : {
-              karrada: 'Karrada',
-              abuNuwas: 'Abu Nuwas St.',
-              tigris: 'Tigris River',
-              bridge: 'Jadriya Bridge',
-          },
-);
+const baghdad = computed(() => props.city === 'baghdad');
 
-function markerLabel(garage: Garage): string {
-    return garage.spots === 'full'
-        ? locale.value === 'ar'
-            ? 'ممتلئ'
-            : 'Full'
-        : `P ${n(garage.spots)}`;
+/** Marker colour: grey when full, amber when almost full, otherwise green. */
+function markerTone(spots: number | null): string {
+    if (spots === null || spots >= 10) {
+        return 'bg-site-green';
+    }
+
+    return spots === 0 ? 'bg-[#7e8b9d]' : 'bg-[#94610c]';
+}
+
+function markerLabel(spots: number | null): string {
+    if (spots === null) {
+        return 'P';
+    }
+
+    return spots === 0 ? t('site.map.full') : `P ${n(spots)}`;
 }
 </script>
 
@@ -86,6 +83,7 @@ function markerLabel(garage: Garage): string {
             <rect x="30" y="20" width="120" height="70" rx="6" fill="#e3eedc" />
             <!-- the Tigris -->
             <path
+                v-if="baghdad"
                 d="M-20 120 C 80 110, 120 170, 190 200 S 300 250, 330 340 L 250 360 C 230 290, 170 260, 110 240 S 10 190, -20 190 Z"
                 fill="#bcdce0"
             />
@@ -110,25 +108,31 @@ function markerLabel(garage: Garage): string {
                 <path d="M40 300 L 260 250" />
             </g>
             <!-- bridge -->
-            <path d="M60 290 L 200 170" stroke="#d9dcd5" stroke-width="10" />
+            <path
+                v-if="baghdad"
+                d="M60 290 L 200 170"
+                stroke="#d9dcd5"
+                stroke-width="10"
+            />
             <!-- labels -->
             <g
+                v-if="baghdad"
                 fill="#8a96a3"
                 font-family="Tajawal, sans-serif"
                 font-weight="700"
                 text-anchor="middle"
             >
                 <text x="455" y="88" font-size="17">
-                    {{ districts.karrada }}
+                    {{ t('site.map.karrada') }}
                 </text>
                 <text x="120" y="112" font-size="13">
-                    {{ districts.abuNuwas }}
+                    {{ t('site.map.abuNuwas') }}
                 </text>
                 <text x="75" y="172" font-size="14" fill="#6f98a0">
-                    {{ districts.tigris }}
+                    {{ t('site.map.tigris') }}
                 </text>
                 <text x="250" y="262" font-size="12">
-                    {{ districts.bridge }}
+                    {{ t('site.map.bridge') }}
                 </text>
             </g>
         </svg>
@@ -147,23 +151,19 @@ function markerLabel(garage: Garage): string {
             v-for="garage in garages"
             :key="garage.id"
             :type="selectable ? 'button' : undefined"
-            class="absolute flex h-[34px] -translate-1/2 items-center rounded-[10px] px-3 text-[15px] font-extrabold whitespace-nowrap shadow-md transition-transform"
+            class="absolute flex h-[34px] -translate-1/2 items-center rounded-[10px] px-3 text-[15px] font-extrabold whitespace-nowrap text-white shadow-md transition-transform"
             :class="[
-                garage.spots === 'full'
-                    ? 'bg-[#7e8b9d] text-white'
-                    : garage.spots < 10
-                      ? 'bg-[#94610c] text-white'
-                      : 'bg-site-green text-white',
+                markerTone(garage.spots),
                 selectable && 'hover:scale-105',
                 garage.id === selectedId && 'scale-110 ring-4 ring-site-mint',
             ]"
             :style="{ left: `${garage.map.x}%`, top: `${garage.map.y}%` }"
-            :aria-label="selectable ? tl(garage.name) : undefined"
+            :aria-label="selectable ? garage.name : undefined"
             :aria-pressed="selectable ? garage.id === selectedId : undefined"
             dir="ltr"
             @click="selectable && $emit('select', garage.id)"
         >
-            {{ markerLabel(garage) }}
+            {{ markerLabel(garage.spots) }}
         </component>
 
         <!-- selected / featured garage label -->
@@ -179,7 +179,7 @@ function markerLabel(garage: Garage): string {
                 class="size-2 rounded-full bg-site-green"
                 aria-hidden="true"
             />
-            {{ tl(selected.name) }}
+            {{ selected.name }}
         </span>
 
         <slot />

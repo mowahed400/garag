@@ -1,22 +1,22 @@
 import type { InertiaLinkProps } from '@inertiajs/vue3';
-import type { TranslationKey } from '@/i18n';
+import type { SiteKey } from '@/i18n/site';
 import { home } from '@/routes';
 import {
     apps,
-    explore,
     governorates,
     privacy,
     services,
     terms,
     why,
 } from '@/routes/site';
+import { index as explore } from '@/routes/site/explore';
 import {
     login as garageLogin,
     register as garageRegister,
 } from '@/routes/site/garage';
 
 export type SiteLink = {
-    label: TranslationKey;
+    label: SiteKey;
     href: NonNullable<InertiaLinkProps['href']>;
     /** Path prefix that also marks the link active (e.g. every /explore/…). */
     activePrefix?: string;
@@ -27,7 +27,7 @@ export const siteNav: SiteLink[] = [
     { label: 'site.nav.home', href: home() },
     {
         label: 'site.nav.explore',
-        href: explore('baghdad'),
+        href: explore(),
         activePrefix: '/explore',
     },
     { label: 'site.nav.services', href: services() },
@@ -37,7 +37,7 @@ export const siteNav: SiteLink[] = [
 ];
 
 /** Website footer columns (Figma 12:383), Arabic reading order. */
-export const footerColumns: { title: TranslationKey; links: SiteLink[] }[] = [
+export const footerColumns: { title: SiteKey; links: SiteLink[] }[] = [
     {
         title: 'site.footer.explore',
         links: [

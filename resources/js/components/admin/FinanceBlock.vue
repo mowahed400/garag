@@ -10,7 +10,14 @@ import { useFinanceFormat } from '@/composables/useFinanceFormat';
 import { useI18n } from '@/i18n';
 import type { FinanceBlock } from '@/types/finance';
 
-const props = defineProps<{ block: FinanceBlock }>();
+const props = withDefaults(
+    defineProps<{
+        block: FinanceBlock;
+        /** The two areas use slightly different text sizes in Figma. */
+        area?: 'finance' | 'operations';
+    }>(),
+    { area: 'finance' },
+);
 const { t } = useI18n();
 const { format } = useFinanceFormat();
 const columns = computed(() =>
@@ -38,6 +45,7 @@ const rows = computed(() =>
             v-for="(child, index) in block.blocks"
             :key="index"
             :block="child"
+            :area="area"
         />
     </div>
     <SectionCard
@@ -75,29 +83,33 @@ const rows = computed(() =>
                 value: format(row.value),
             }))
         "
-        plain
+        :value-style="area === 'finance' ? 'strong' : 'bold'"
     />
     <InfoBox
         v-else-if="block.kind === 'info'"
         :title="t(block.title)"
         :body="t(block.body)"
+        :small="area === 'operations'"
     />
     <p
         v-else-if="block.kind === 'caption'"
-        class="text-body font-bold text-ink"
+        class="text-body font-medium text-ink-muted"
     >
         {{ t(block.text) }}
     </p>
     <div v-else-if="block.kind === 'flow'" class="grid gap-3 lg:grid-cols-3">
-        <SectionCard
+        <div
             v-for="card in block.cards"
             :key="card.label"
-            :title="t(card.label)"
+            class="flex min-w-0 flex-col gap-[7px] rounded-info bg-brand-soft p-3.5"
         >
+            <h2 class="text-title font-extrabold text-ink">
+                {{ t(card.label) }}
+            </h2>
             <p class="text-control font-bold text-ink">
                 {{ format(card.value) }}
             </p>
             <p class="text-body text-ink-muted">{{ t(card.hint) }}</p>
-        </SectionCard>
+        </div>
     </div>
 </template>

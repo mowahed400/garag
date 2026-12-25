@@ -40,21 +40,16 @@ type Task = {
     variant: 'plain' | 'soft-border' | 'soft';
 };
 
-// Reading order (right to left in Arabic), most urgent last as in Figma.
+// Reading order (right to left in Arabic), most urgent first as in Figma.
 const actionTasks = computed<Task[]>(() => [
     {
-        title: t('overview.tasks.approvals', { count: tasks.garageApprovals }),
-        description: t('overview.tasks.approvalsDesc'),
-        action: t('overview.tasks.approvalsAction'),
-        href: garages(),
-        variant: 'plain',
-    },
-    {
-        title: t('overview.tasks.tickets', { count: tasks.pendingTickets }),
-        description: t('overview.tasks.ticketsDesc'),
-        action: t('overview.tasks.ticketsAction'),
-        href: support(),
-        variant: 'plain',
+        title: t('overview.tasks.transfer', {
+            amount: money(tasks.pendingTransfer.amount),
+        }),
+        description: `${tl(tasks.pendingTransfer.company)} · ${tasks.pendingTransfer.settlement}`,
+        action: t('overview.tasks.transferAction'),
+        href: financeTransfers(),
+        variant: 'soft',
     },
     {
         title: t('overview.tasks.invoices', { count: tasks.overdueInvoices }),
@@ -64,13 +59,18 @@ const actionTasks = computed<Task[]>(() => [
         variant: 'soft-border',
     },
     {
-        title: t('overview.tasks.transfer', {
-            amount: money(tasks.pendingTransfer.amount),
-        }),
-        description: `${tl(tasks.pendingTransfer.company)} · ${tasks.pendingTransfer.settlement}`,
-        action: t('overview.tasks.transferAction'),
-        href: financeTransfers(),
-        variant: 'soft',
+        title: t('overview.tasks.tickets', { count: tasks.pendingTickets }),
+        description: t('overview.tasks.ticketsDesc'),
+        action: t('overview.tasks.ticketsAction'),
+        href: support(),
+        variant: 'plain',
+    },
+    {
+        title: t('overview.tasks.approvals', { count: tasks.garageApprovals }),
+        description: t('overview.tasks.approvalsDesc'),
+        action: t('overview.tasks.approvalsAction'),
+        href: garages(),
+        variant: 'plain',
     },
 ]);
 

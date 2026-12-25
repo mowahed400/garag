@@ -62,6 +62,11 @@ were built on request without a Figma frame, see O.)
   (Arabic-Indic digits in ar) and `money()` (د.ع / IQD).
 - Tests: PHP here has no SQLite driver and `garage_usr` cannot create a test DB, so PHPUnit cannot run locally.
 
+## S. Website setup (not in Figma)
+
+- `/website/*` manages the public website with real data, unlike the mock screens. See "Dynamic content" in
+  [website-checklist.md](website-checklist.md).
+
 ## R. Remaining operations and final QA (prompts 09–12)
 
 - All 63 designed frames are implemented. The users directory was already built; its stale checklist status is fixed.
@@ -287,7 +292,8 @@ Figma is desktop-only (1440). At ≥ 1280px (`xl`) pages must match Figma; small
 - **Components** (`resources/js/components/admin/`): PageHeader, AdminButton (primary/secondary/soft, `inactive` for
   not-designed actions), StatCard (`dark`), StatusBadge (success/warning/danger/brand/neutral), FilterBar + FilterChip
   (`dropdown` adds ▾) + FilterSearch, SectionCard, DataTable (striped, `rowHref`, `#cell-<key>` slots, `#footer`), TabNav
-  (route tabs, `inactive` items), Stepper (`tone` ink/brand), InfoBox, DetailCard (label/value rows), FormField + FormInput
+  (route tabs, `inactive` items), Stepper (`tone` ink/brand), InfoBox (`compact` ink body, `small`
+  messages/roles/audit), DetailCard (label/value rows, `valueStyle` per area), FormField + FormInput
     - FormSelect, BarChart, EmptyPlaceholder.
 - **Added in prompt 05**: ChoiceOption (radio/checkbox option row, `compact` 30px rows), FormSelect `placeholder` and the
   design's inline "value ▾" (a transparent native `<select>` sits over the label), SectionCard `tight` (6px gap, 14px

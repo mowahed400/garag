@@ -12,7 +12,7 @@ import PageHeader from '@/components/admin/PageHeader.vue';
 import SectionCard from '@/components/admin/SectionCard.vue';
 import Stepper from '@/components/admin/Stepper.vue';
 import { useTransferSimulation } from '@/composables/useTransferSimulation';
-import type { TranslationKey } from '@/i18n';
+import type { Localized, TranslationKey } from '@/i18n';
 import { useI18n } from '@/i18n';
 import {
     normalizeTransferAmount,
@@ -168,14 +168,17 @@ watch(
         guardRoute();
     },
 );
+// Last breadcrumb segment of each stage, shorter than the page title in Figma.
+const crumbs: Record<TransferStage, Localized> = {
+    create: { ar: 'إنشاء تحويل مستحقات', en: 'Create entitlement transfer' },
+    review: { ar: 'مراجعة واعتماد تحويل', en: 'Review & approve transfer' },
+    processing: { ar: 'تأكيد اعتماد تحويل', en: 'Transfer approval confirmed' },
+    completed: { ar: 'تأكيد البنك', en: 'Bank confirmation' },
+    failed: { ar: 'تعذّر التحويل', en: 'Transfer failed' },
+};
 watchEffect(() =>
     setLayoutProps({
-        breadcrumbs: [
-            'nav.finance',
-            'finance.garage.wallets',
-            'finance.mansour.garage',
-            titles[props.stage],
-        ],
+        breadcrumbs: ['finance.transfers', crumbs[props.stage]],
     }),
 );
 function advance(next: TransferStage) {
@@ -350,12 +353,12 @@ function finish() {
             <DetailCard
                 :title="t('transfer.sourceDestination')"
                 :rows="sourceRows"
-                plain
+                value-style="small"
             />
             <DetailCard
                 :title="t('transfer.balanceMatch')"
                 :rows="reviewRows"
-                plain
+                value-style="small"
             />
         </div>
         <InfoBox :title="t('transfer.compositionTitle')" :body="composition" />
@@ -380,12 +383,12 @@ function finish() {
             <DetailCard
                 :title="t('transfer.requestDetails')"
                 :rows="requestRows"
-                plain
+                value-style="small"
             />
             <DetailCard
                 :title="t('transfer.walletEffect')"
                 :rows="balanceRows"
-                plain
+                value-style="small"
             />
         </div>
         <template v-if="stage === 'processing'">
@@ -393,10 +396,9 @@ function finish() {
                 :title="t('transfer.nextTitle')"
                 :body="t('transfer.nextBody')"
             />
-            <SectionCard
+            <InfoBox
                 :title="t('transfer.simulation')"
-                :subtitle="t('transfer.simulationBody')"
-                large-subtitle
+                :body="t('transfer.simulationBody')"
             >
                 <div class="flex flex-wrap gap-2">
                     <AdminButton
@@ -411,7 +413,7 @@ function finish() {
                         >{{ t('transfer.simulateFailure') }}</AdminButton
                     >
                 </div>
-            </SectionCard>
+            </InfoBox>
             <div class="flex flex-wrap gap-2">
                 <AdminButton :href="history('mansour')">{{
                     t('transfer.backHistory')
@@ -423,6 +425,7 @@ function finish() {
         </template>
         <template v-else>
             <InfoBox
+                :tone="stage === 'completed' ? 'success' : 'danger'"
                 :title="
                     t(
                         stage === 'completed'

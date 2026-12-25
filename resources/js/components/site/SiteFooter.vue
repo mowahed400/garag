@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { useI18n } from '@/i18n';
+import { useSiteI18n } from '@/i18n/site';
 import { footerColumns } from '@/navigation/site';
 import LocaleSwitch from './LocaleSwitch.vue';
 import SiteLogo from './SiteLogo.vue';
 
 // Site footer (Figma 12:50): brand + three link columns, then the signature row.
-const { t } = useI18n();
+const { t } = useSiteI18n();
 </script>
 
 <template>

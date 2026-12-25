@@ -40,7 +40,13 @@ export type FinanceBlock =
 export type FinanceScreen = {
     title: TranslationKey;
     subtitle: TranslationKey;
-    actions: { label: TranslationKey; href?: string; inactive?: boolean }[];
+    actions: {
+        label: TranslationKey;
+        href?: string;
+        inactive?: boolean;
+        /** Default: the last action is primary, the ones before it soft. */
+        variant?: 'primary' | 'secondary' | 'soft';
+    }[];
     filters: TranslationKey[];
     stats: FinanceStat[];
     blocks: FinanceBlock[];

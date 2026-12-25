@@ -385,7 +385,7 @@ const en: Record<keyof typeof ar, string> = {
     'garage.filter.garage': 'Garage: :name',
     'garage.filter.paymentAll': 'Payment method: All',
     'garage.income.parkingToday': 'Parking income today',
-    'garage.income.estCommission': 'Estimated platform commission',
+    'garage.income.estCommission': 'Our estimated commission (:rate%): :amount',
     'garage.income.period': 'Period',
     'garage.income.localTime': 'Local time',
     'garage.income.scope': 'Report scope',

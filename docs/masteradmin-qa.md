@@ -14,7 +14,7 @@ remain available. Admin entry is `/admin`; `/` is the public Mawqif website.
 | English-only code comments, whole tree | Passed                                                                        |
 | Frontend logic tests                   | 11 passed                                                                     |
 | PHP suite                              | 68 tests: 61 passed, seven intentionally skipped                              |
-| Responsive browser sweep               | 372 views: 62 frames × Arabic/English × 1440/768/390                          |
+| Responsive browser sweep               | 438 views: 73 website/admin routes × Arabic/English × 1440/768/390            |
 | Two-factor frame                       | Covered by PHP render/authentication tests; not included in the browser sweep |
 | Internal destinations                  | 75 resolved without HTTP errors                                               |
 | Click navigation                       | 15 sidebar destinations, 27 tabs, mobile drawer                               |
@@ -54,9 +54,24 @@ profiles, team directory, garage staff, supervisors, team member profile, and fu
 photos, maps, data, navigation, card layout and table layout match the supplied structure. Browser typography and
 some vertical spacing differ slightly; the Mansour detail page is about 35px taller than its 960px reference.
 
-No connected Figma tools or PNG exports exist in this workspace for the newly completed screens. Those screens use
-the saved Figma layer tree for exact Arabic text, data, order and dimensions, together with the established components.
-An exact pixel comparison for those frames remains unavailable. English translation, language controls, mobile
+### Figma comparison (second pass, December 24, 2026)
+
+Compared side by side with live Figma previews: 59 of the 63 frames. The remaining four
+are the two-factor page and the Jadriya, Shatt and Nahr profiles (same template as Karrada, compared earlier with PNGs). Badge texts and colors were compared by script on 35 frames and match. Fixed in this pass:
+
+- **Arabic font**: only the latin subset of Tajawal was bundled, so Arabic fell back to a system font. `vite.config.ts`
+  now requests the `arabic` subset too.
+- Breadcrumbs, primary/soft header actions, bottom button alignment, card order and value text sizes.
+- Garage income/vehicles/staff/billing tabs: soft summary cards, large table headers, estimated commission amount.
+- Transfer outcome boxes: green when completed, red when failed.
+- Badge tones: in progress (brand), cancelled (danger), draft (warning), awaiting payment on garage vehicles (brand).
+
+Kept on purpose: the message form has separate channel checkboxes and a date field (Figma shows one combined select);
+the plan form has an extra Back button; the delivery log keeps its tabs; chart values use Arabic digits.
+
+The Figma file also has a page for the garage owner dashboard (11:631, 82 frames). It is not implemented here.
+
+English translation, language controls, mobile
 layouts, inline validation, unit labels and local-demo feedback extend the desktop Arabic design.
 
 The design's historical snapshots are preserved, including the 350,000 IQD municipal invoice versus the 3,500,000 IQD

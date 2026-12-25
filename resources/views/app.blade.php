@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Http\Middleware\SetLocale::direction(app()->getLocale()) }}">
+<html lang="{{ $htmlLang ?? app()->getLocale() }}" dir="{{ $htmlDir ?? 'rtl' }}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">

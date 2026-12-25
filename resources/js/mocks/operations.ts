@@ -707,7 +707,7 @@ export const operationsScreens = {
                                 value: {
                                     text: 'ops.cancelled',
                                 },
-                                tone: 'neutral',
+                                tone: 'danger',
                             },
                         ],
                     },
@@ -986,7 +986,7 @@ export const operationsScreens = {
                                 value: {
                                     text: 'ops.in.progress',
                                 },
-                                tone: 'warning',
+                                tone: 'brand',
                             },
                             {
                                 value: {
@@ -1021,7 +1021,7 @@ export const operationsScreens = {
                                 value: {
                                     text: 'ops.in.progress',
                                 },
-                                tone: 'warning',
+                                tone: 'brand',
                             },
                             {
                                 value: {
@@ -1211,7 +1211,7 @@ export const operationsScreens = {
                                 value: {
                                     text: 'ops.draft',
                                 },
-                                tone: 'neutral',
+                                tone: 'warning',
                             },
                         ],
                     },

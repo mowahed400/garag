@@ -44,26 +44,36 @@ const label = (value: string) =>
 const options = (values: readonly string[]) =>
     values.map((value) => ({ value, label: label(value) }));
 const channelLabel = computed(() => draft.channels.map(label).join(' + '));
+const previewChannels = computed(() =>
+    draft.channels.map(label).join(t('workflow.messages.and')),
+);
 const scheduleLabel = computed(() => {
     if (draft.mode === 'now') return t('workflow.messages.now');
     const date = new Date(draft.scheduledAt + ':00Z');
-    return Number.isFinite(date.getTime())
-        ? new Intl.DateTimeFormat(
-              locale.value === 'ar' ? 'ar-IQ-u-nu-arab' : 'en-GB',
-              {
-                  day: 'numeric',
-                  month: 'long',
-                  hour: '2-digit',
-                  minute: '2-digit',
-                  timeZone: 'UTC',
-                  hourCycle: 'h23',
-              },
-          ).format(date)
-        : '—';
+    if (!Number.isFinite(date.getTime())) return '—';
+    const day = new Intl.DateTimeFormat(
+        locale.value === 'ar' ? 'ar-IQ-u-nu-arab' : 'en-GB',
+        { day: 'numeric', month: 'long', timeZone: 'UTC' },
+    ).format(date);
+    const digits = { minimumIntegerDigits: 2 };
+    const time = [date.getUTCHours() % 12 || 12, date.getUTCMinutes()]
+        .map((part) => n(part, digits))
+        .join(':');
+    const period = t(
+        date.getUTCHours() < 12
+            ? 'workflow.messages.am'
+            : 'workflow.messages.pm',
+    );
+    return `${day} · ${time} ${period}`;
 });
+const scopeLabel = computed(() =>
+    draft.governorate === 'all'
+        ? label('all')
+        : t('workflow.messages.only', { place: label(draft.governorate) }),
+);
 const summary = computed(() => [
     { label: t('ops.audience'), value: label(draft.audience) },
-    { label: t('workflow.messages.scope'), value: label(draft.governorate) },
+    { label: t('workflow.messages.scope'), value: scopeLabel.value },
     {
         label: t('workflow.messages.recipients'),
         value:
@@ -71,12 +81,12 @@ const summary = computed(() => [
                 ? n(86)
                 : '—',
     },
-    { label: t('workflow.messages.channels'), value: channelLabel.value },
+    { label: t('workflow.messages.channelsLabel'), value: channelLabel.value },
     { label: t('workflow.messages.localTime'), value: scheduleLabel.value },
 ]);
 function syncStage() {
     submitted.value = false;
-    setLayoutProps({ breadcrumbs: ['nav.messages', title.value] });
+    setLayoutProps({ breadcrumbs: [title.value] });
     if (props.stage === 'create' && draft.submittedId) reset();
     if (props.stage === 'preview' && draft.submittedId)
         router.visit('/messages/log', { replace: true });
@@ -124,12 +134,13 @@ const error = (field: string) =>
     <Head :title="t(title)" />
     <PageHeader :title="t(title)" :subtitle="t(subtitle)" />
     <Stepper
+        v-if="stage === 'create'"
         :steps="[
             t('workflow.messages.stepAudience'),
             t('workflow.messages.stepPreview'),
             t('workflow.messages.log'),
         ]"
-        :current="stage === 'create' ? 0 : 1"
+        :current="0"
         tone="brand"
     />
     <form
@@ -204,7 +215,7 @@ const error = (field: string) =>
             </div>
         </SectionCard>
         <SectionCard :title="t('workflow.messages.content')">
-            <div class="grid gap-3 md:grid-cols-2">
+            <div class="grid gap-3">
                 <FormField
                     :label="t('workflow.messages.title')"
                     for="message-title"
@@ -244,7 +255,7 @@ const error = (field: string) =>
                     v-model="draft.body"
                     required
                     maxlength="2000"
-                    rows="4"
+                    rows="2"
                     :dir="draft.language === 'ar' ? 'rtl' : 'ltr'"
                     :lang="draft.language"
                     :aria-invalid="!!error('body')"
@@ -252,7 +263,7 @@ const error = (field: string) =>
                 />
             </FormField>
         </SectionCard>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap justify-end gap-2">
             <AdminButton type="submit">{{
                 t('workflow.messages.preview')
             }}</AdminButton>
@@ -265,32 +276,39 @@ const error = (field: string) =>
     </form>
     <template v-else>
         <div class="grid items-start gap-3 lg:grid-cols-2">
-            <SectionCard
-                :title="t('workflow.messages.recipientPreview')"
-                :subtitle="channelLabel"
+            <section
+                class="flex min-w-0 flex-col gap-[9px] rounded-card bg-navy p-4"
             >
+                <h2 class="text-title font-extrabold text-white">
+                    {{ t('workflow.messages.recipientPreview') }}
+                </h2>
+                <p class="text-label font-medium text-navy-fg">
+                    {{ previewChannels }}
+                </p>
                 <div
                     :lang="draft.language"
                     :dir="draft.language === 'ar' ? 'rtl' : 'ltr'"
-                    class="rounded-info bg-canvas p-4 break-words"
+                    class="rounded-info bg-brand-soft p-4 break-words text-ink"
                 >
-                    <h2 class="text-title font-bold">{{ draft.title }}</h2>
-                    <p class="mt-3 text-body whitespace-pre-wrap">
+                    <h3 class="text-body font-bold">{{ draft.title }}</h3>
+                    <p
+                        class="mt-1.5 text-control font-medium whitespace-pre-wrap text-ink-muted"
+                    >
                         {{ draft.body }}
                     </p>
                 </div>
-            </SectionCard>
+            </section>
             <DetailCard
                 :title="t('workflow.messages.options')"
                 :rows="summary"
-                plain
             />
         </div>
         <InfoBox
+            small
             :title="t('workflow.messages.before')"
             :body="t('workflow.messages.beforeBody')"
         />
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap justify-end gap-2">
             <AdminButton :disabled="!!draft.submittedId" @click="confirm">{{
                 t(
                     draft.mode === 'later'

@@ -193,6 +193,7 @@ const tableTitle = computed(
     </SectionCard>
 
     <InfoBox
+        compact
         v-if="tab === 'supervisors'"
         :title="t('team.sup.profile')"
         :body="t('team.sup.profileBody')"
